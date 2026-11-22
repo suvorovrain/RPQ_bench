@@ -1,0 +1,9 @@
+{
+  "native_source": "Databases/pathrex/pathrex-sys/deps/LAGraph/experimental/algorithm/LAGraph_RPQMatrix.c",
+  "native_sha256": "a4a520b76bca8ce9fa001b37da2ab8740a4953a7cb58c8766bfef884aedfa2ee",
+  "cost_sha256": "0fd21d8c18ebe98bf29c12f7bbd718f6be18dc704da3ff9f0033c01253176bd1",
+  "plan_sha256": "510799dbd49868e87efa30b14040d2269639f97ad7eefe1b313fae71ab37c2cc",
+  "pathrex_commit": "50831d400210e69ce898799654217e7043e31ca9",
+  "lagraph_commit": "0c20af70c3c4a328554e698db47bf6c32f6c46f1",
+  "analysis_excluded": true
+}
