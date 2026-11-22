@@ -1,5 +1,9 @@
 # Передача контекста: pang-hybrid и проблемные замыкания
 
+Архивный контекст на 2026-11-01. Состояние Git ниже относится к той дате;
+22 ноября диагностика и компактные отчёты сохранены отдельными коммитами.
+Последующее исследование: [отчёт 15 ноября](../Results/optimizer-hypotheses-20261115/REPORT.md).
+
 Дата: 2026-11-01. Рабочий каталог: `/media/rpq/rpq/RPQ_bench`.
 
 ## Задача и текущее состояние
@@ -46,34 +50,34 @@
 
 ### Отчёты и доказательства
 
-1. [Подробный разбор оптимизатора](Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/README.md) — основная техническая записка, причины, предложения и ссылки на все пробы.
-2. [Общий отчёт полного эксперимента](Results/rpqbench-wikidata-repro-20261101/README.md) — восемь запросов, ограничения, исправление потокового протокола; [таблица исходной серии 4+1](Results/rpqbench-wikidata-repro-20261101/measured-4x1/comparison.md).
-3. [Запросы](Results/rpqbench-wikidata-repro-20261101/queries.json), [выбранные планы](Results/rpqbench-wikidata-repro-20261101/plans.json), [профиль матриц](Results/rpqbench-wikidata-repro-20261101/matrix-profile.json).
-4. [Machine-readable итог анализа](Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/summary.json), [точные поддержки/рекуррентности](Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/exact-support-profile.json).
-5. [Rust-проба стоимости](Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/cost_trace_probe.rs) и [её вывод](Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/cost-trace.log) — настоящая cost function, сравнение scores, e-graph blow-up и нормализованный старт. Модуль временно подключался только на сервере и удалён после запуска.
-6. [Проверка алгебраического равенства](Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/verify_closure_identity.py), [результаты и контрпример](Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/closure-identity-checks.json).
-7. [Full-graph результат нормализованного №4](Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/normalized-full/result.json); рядом `result.runs.json` и `run.log` с командой.
-8. [Базовые native-замеры](Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/native/summary.json), [дополнительный правый план CSC](Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/native-csc-direction/summary.json).
-9. [Rust thread audit](Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/thread-scope-audit.json), [native audit](Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/native-thread-audit.json), [GB shared-library audit](Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/gb-shared-thread-audit.json).
-10. [Исходный разбор проигрышей Wikidata](Results/wikidata/analysis/pang-hybrid-slower-than-gb-2x.md) — предыдущий контекст пользователя.
+1. [Подробный разбор оптимизатора](../Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/README.md) — основная техническая записка, причины, предложения и ссылки на все пробы.
+2. [Общий отчёт полного эксперимента](../Results/rpqbench-wikidata-repro-20261101/README.md) — восемь запросов, ограничения, исправление потокового протокола; [таблица исходной серии 4+1](../Results/rpqbench-wikidata-repro-20261101/measured-4x1/comparison.md).
+3. [Запросы](../Results/rpqbench-wikidata-repro-20261101/queries.json), [выбранные планы](../Results/rpqbench-wikidata-repro-20261101/plans.json), [профиль матриц](../Results/rpqbench-wikidata-repro-20261101/matrix-profile.json).
+4. [Machine-readable итог анализа](../Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/summary.json), [точные поддержки/рекуррентности](../Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/exact-support-profile.json).
+5. [Rust-проба стоимости](../Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/cost_trace_probe.rs) и [её вывод](../Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/cost-trace.log) — настоящая cost function, сравнение scores, e-graph blow-up и нормализованный старт. Модуль временно подключался только на сервере и удалён после запуска.
+6. [Проверка алгебраического равенства](../Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/verify_closure_identity.py), [результаты и контрпример](../Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/closure-identity-checks.json).
+7. [Full-graph результат нормализованного №4](../Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/normalized-full/result.json); рядом `result.runs.json` и `run.log` с командой.
+8. [Базовые native-замеры](../Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/native/summary.json), [дополнительный правый план CSC](../Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/native-csc-direction/summary.json).
+9. [Rust thread audit](../Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/thread-scope-audit.json), [native audit](../Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/native-thread-audit.json), [GB shared-library audit](../Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/gb-shared-thread-audit.json).
+10. [Исходный разбор проигрышей Wikidata](../Results/wikidata/analysis/pang-hybrid-slower-than-gb-2x.md) — предыдущий контекст пользователя.
 
 ### Код оптимизатора и исполнения
 
-- [cost.rs](Databases/pathrex/pathrex/src/rpq/rpqmatrix/cost.rs) — PangHybridEstimate / PangHybridCostFn, `product`, `closure_steps`, `closure` и dispatch.
-- [optimize.rs](Databases/pathrex/pathrex/src/rpq/rpqmatrix/optimize.rs) — вызов pang-hybrid extractor и передача контекста.
-- [plan.rs](Databases/pathrex/pathrex/src/rpq/rpqmatrix/plan.rs) — правила e-graph, включая построение l/r.
-- [expr.rs](Databases/pathrex/pathrex/src/rpq/rpqmatrix/expr.rs) — понижение OneOrMore в Seq/Star.
-- [eval.rs](Databases/pathrex/pathrex/src/rpq/rpqmatrix/eval.rs) — подготовка, общая оптимизация для prepare/explain, материализация DAG.
-- [graph/wrappers.rs](Databases/pathrex/pathrex/src/graph/wrappers.rs) — ThreadScope и ошибочное восстановление поточного лимита.
-- [LAGraph_RPQMatrix.c](Databases/pathrex/pathrex-sys/deps/LAGraph/experimental/algorithm/LAGraph_RPQMatrix.c) — настоящий Star/LStar/RStar, порядок умножений, маски и кеширование узлов.
-- [bm_baselineGB.hpp](Databases/rpq-matrix_GB/include/bm_baselineGB.hpp) — сравниваемый GB loader/closure.
+- [cost.rs](../Databases/pathrex/pathrex/src/rpq/rpqmatrix/cost.rs) — PangHybridEstimate / PangHybridCostFn, `product`, `closure_steps`, `closure` и dispatch.
+- [optimize.rs](../Databases/pathrex/pathrex/src/rpq/rpqmatrix/optimize.rs) — вызов pang-hybrid extractor и передача контекста.
+- [plan.rs](../Databases/pathrex/pathrex/src/rpq/rpqmatrix/plan.rs) — правила e-graph, включая построение l/r.
+- [expr.rs](../Databases/pathrex/pathrex/src/rpq/rpqmatrix/expr.rs) — понижение OneOrMore в Seq/Star.
+- [eval.rs](../Databases/pathrex/pathrex/src/rpq/rpqmatrix/eval.rs) — подготовка, общая оптимизация для prepare/explain, материализация DAG.
+- [graph/wrappers.rs](../Databases/pathrex/pathrex/src/graph/wrappers.rs) — ThreadScope и ошибочное восстановление поточного лимита.
+- [LAGraph_RPQMatrix.c](../Databases/pathrex/pathrex-sys/deps/LAGraph/experimental/algorithm/LAGraph_RPQMatrix.c) — настоящий Star/LStar/RStar, порядок умножений, маски и кеширование узлов.
+- [bm_baselineGB.hpp](../Databases/rpq-matrix_GB/include/bm_baselineGB.hpp) — сравниваемый GB loader/closure.
 
 ### Воспроизведение и состояние исходников
 
-- [reproduce_wikidata_on_rpqbench.py](Scripts/benchmarks/reproduce_wikidata_on_rpqbench.py) — подготовка восьми аналогов, oracle, полный стенд, cgroup и сводка.
-- [pang_hybrid_native_probe.c](Scripts/benchmarks/pang_hybrid_native_probe.c) — принудительные физические планы на двух матрицах. Эта копия включает дополнительный `q4_r_inner`; старая копия внутри каталога результатов может его не содержать.
-- [analyze_pang_hybrid_plans.py](Scripts/benchmarks/analyze_pang_hybrid_plans.py) — driver native-пробы; дополнительный `q4_r_inner` запускался отдельно через выбор cases.
-- [source-manifest.json](Results/rpqbench-wikidata-repro-20261101/source-manifest.json), [source-patches](Results/rpqbench-wikidata-repro-20261101/source-patches), [verification.json](Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/verification.json) — происхождение исходников, диагностические патчи и контрольные суммы неизменённых cost/plan/wrappers.
+- [reproduce_wikidata_on_rpqbench.py](../Scripts/benchmarks/reproduce_wikidata_on_rpqbench.py) — подготовка восьми аналогов, oracle, полный стенд, cgroup и сводка.
+- [pang_hybrid_native_probe.c](../Scripts/benchmarks/pang_hybrid_native_probe.c) — принудительные физические планы на двух матрицах. Эта копия включает дополнительный `q4_r_inner`; старая копия внутри каталога результатов может его не содержать.
+- [analyze_pang_hybrid_plans.py](../Scripts/benchmarks/analyze_pang_hybrid_plans.py) — driver native-пробы; дополнительный `q4_r_inner` запускался отдельно через выбор cases.
+- [source-manifest.json](../Results/rpqbench-wikidata-repro-20261101/source-manifest.json), [source-patches](../Results/rpqbench-wikidata-repro-20261101/source-patches), [verification.json](../Results/rpqbench-wikidata-repro-20261101/optimizer-analysis/verification.json) — происхождение исходников, диагностические патчи и контрольные суммы неизменённых cost/plan/wrappers.
 
 ## Git, проверки, сервер
 
