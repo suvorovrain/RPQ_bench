@@ -1,0 +1,9 @@
+{
+  "status": "ok",
+  "native_jobs": 139,
+  "native_measured": 55,
+  "native_smoke": 84,
+  "extra_depth_jobs": 24,
+  "model_cases": 206,
+  "sampling_trials": 9120
+}
