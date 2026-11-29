@@ -1,0 +1,170 @@
+\documentclass{beamer}
+%Для защит онлайн лучше использовать разрешение 16x9
+%\documentclass[aspectratio=169]{beamer}
+
+\input{preamble.tex}
+
+% То, что в квадратных скобках, отображается внизу по центру каждого слайда. 
+\title[Pathrex enhancement]{Улучшение алгоритма исполнения запросов с регулярными ограничениями}
+
+% То, что в квадратных скобках, отображается в левом нижнем углу. 
+\institute[СПбГУ]{}
+
+% То, что в квадратных скобках, отображается в левом нижнем углу.
+\author[Суворов Родион]{Суворов Родион, группа 23.Б11-мм}
+ 
+\begin{document}
+{
+\setbeamertemplate{footline}{}
+% Лого университета или организации, отображается в шапке титульного листа
+\begin{frame}
+  \includegraphics[width=1.4cm]{pictures/SPbGU_Logo.png}
+\vspace{-35pt}
+\hspace{-10pt}
+\begin{center}
+   \begin{tabular}{c}
+        \scriptsize{Санкт-Петербургский государственный университет} \\
+        \scriptsize{Кафедра системного программирования}
+    \end{tabular}
+\titlepage
+\end{center}
+
+\btVFill
+
+{\scriptsize
+  % У научного руководителя должна быть указана научная степень
+   \textbf{Научный руководитель:} к.ф.-м.н. С. В. Григорьев, доцент кафедры системного программирования \\
+ 
+ }
+\begin{center}
+  \vspace{5pt}
+  \scriptsize{Санкт-Петербург\\
+                 2026}
+  \end{center}
+
+\end{frame}
+}
+
+\begin{frame}[fragile]
+  \frametitle{Введение\footnote{Источник изображения: \href{https://link.springer.com/article/10.1007/s10115-020-01536-2}{https://link.springer.com/article/10.1007/s10115-020-01536-2}}}
+
+  \small
+
+  \begin{itemize}
+    \item Графовые базы данных используются в биологии, анализе кода, семантической сети
+
+    \item \textbf{Регулярные запросы (RPQ)} реализованы в языках \texttt{SPARQL}, описаны в стандарте языка \texttt{GQL\footnote{\url{https://www.iso.org/standard/76120.html}}}, частично поддерживаются в \texttt{Cypher}
+  \end{itemize}
+
+  \begin{columns}[t,onlytextwidth] % важно: onlytextwidth убирает лишние отступы beamer
+    % Левая часть — текст
+    \begin{column}{0.55\textwidth}
+    Примеры запросов:
+    \begin{itemize}
+      \item Где находятся знакомые Бена:\\
+      \textit{Ben knows/locatedIn ?x}
+
+      \item Кто находится в США:\\
+      \textit{?x locatedIn USA}
+
+      \item Кого знают друзья Son:\\
+      \textit{Son friend/knows ?x}
+    \end{itemize}
+    \end{column}
+
+    % Правая часть — граф
+    \begin{column}{0.43\textwidth}
+    \hspace{-0.8em} % лёгкое смещение влево
+    \begin{center}
+    \includegraphics[width=\linewidth]{pictures/rpqexample.png}\\[0.3em]
+    \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+
+\begin{frame}  
+  \frametitle{Введение}
+  \begin{itemize}
+    \item Существующие алгоритмы выполнения запросов недостаточно эффективны
+    \item Существует ряд СУБД, использующих in-memory хранение графов: FalkorDB\footnote{\url{https://github.com/FalkorDB/FalkorDB}}, Memgraph\footnote{\url{https://memgraph.com/}}, Tarantool Graph DB\footnote{\url{https://www.tarantool.io/ru/graph-db/}}
+    \item Эффективное выполнение регулярных запросов позволяет решить крупный класс промышленных аналитических задач
+  \end{itemize}
+ 
+\end{frame}
+     
+\begin{frame}
+  \frametitle{Введение}
+  \scriptsize
+  \begin{columns}[t]
+
+  \begin{column}{0.48\textwidth}
+  \textbf{LARPQ}
+  \begin{itemize}
+      \item Алгоритм, разработанный на кафедре Системного Программирования
+      \item Основан на одновременном обходе графа и конечного автомата 
+      \item Подходит для поиска всех путей и достижимости
+      \item Реализован в коллекции алгоритмов \texttt{LAGraph}
+  \end{itemize}
+
+  \vspace{0.5em}
+  \begin{center}
+  \includegraphics[width=0.65\linewidth]{pictures/larpq.png}\\[0.3em]
+  \end{center}
+  \end{column}
+
+  \begin{column}{0.48\textwidth}
+  \textbf{RPQ-matrix}
+  \begin{itemize}
+      \item Алгоритм Diego Arroyuelo
+      \item Основан на обходе дерева разбора регулярного выражения для ограничения
+      \item Поддерживает только достижимость
+      \item Своя реализация разреженных матриц
+  \end{itemize}
+
+  \vspace{0.5em}
+  \begin{center}
+  \includegraphics[width=0.65\linewidth]{pictures/rpqmat.png}\\[0.3em]
+  \textbf{Рис.}: {\scriptsize Дерево разбора для \texttt{?x walk/(S/(walk*)) Empire State}}
+  \end{center}
+  \end{column}
+
+  \end{columns}
+
+  \vspace{0.5em}
+  \begin{center}
+  
+  \end{center}
+\end{frame}
+
+
+
+\begin{frame}  
+  \frametitle{Введение}
+  \begin{itemize}
+    \item Ранее была представлена библиотека pathrex
+    \item В рамках экспериментального сравнения она превзошла самые быстрые решатели RPQ
+    \item Однако на определенных запросах оптимизатор выбирал не оптимальный план исполнения
+  \end{itemize}
+ 
+\end{frame}
+
+
+% Обязательный слайд: четкая формулировка цели данной работы и постановка задачи
+% Описание выносимых на защиту результатов, процесса или особенностей их достижения и т.д.
+\begin{frame}
+  \frametitle{Постановка задачи}
+  \textbf{Целью} работы является улучшение алгоритма исполнения запросов с регулярными огрнаичениями.
+
+  \textbf{Задачи}:
+  \begin{itemize}
+    \item Повысить точность оптимизатора
+    \item Добавить поддержку физического плана исполнения и интеграцию с алгоритмом LARPQ
+    \item Сравнить скорость работы алгоритма с современными решениями из индустрии
+  \end{itemize}
+\end{frame}
+            
+%Идеально, если есть по одному слайду на каждую поставленную задачу            
+
+\end{document}

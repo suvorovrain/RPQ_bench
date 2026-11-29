@@ -1,0 +1,20 @@
+% !TeX spellcheck = ru_RU
+% !TEX root = vkr.tex
+
+\section*{Заключение}
+
+В ходе реализации алгоритма достижимости с регулярными ограничениями в библиотеке LAGraph были получены следующие результаты.
+\begin{itemize}
+    \item Разработана версия алгоритма RPQ-matrix, использующая примитивы разрежённой линейной алгебры библиотеки SuiteSparse:GraphBLAS.
+    \item Создана базовая версия алгоритма RPQ-matrix без оптимизаций, открытая для дальнейших модификаций и экспериментов.
+    \item Исправлены ошибки в исходной реализации алгоритма RPQ-matrix; в оригинальный репозиторий был отправлен запрос на внесение изменений\footnote{\url{https://github.com/adriangbrandon/rpq-matrix/pull/1}}.
+    \item Полученные результаты использованы в статье \textit{Single-Source Regular Path Querying in Terms of Linear Algebra}~\cite{belyanin2025single}, представленной на воркшопе \textit{Large Scale Graph Data Analytics}\footnote{\url{https://www.vldb.org/2025/Workshops/VLDB-Workshops-2025/LSGDA/LSGDA25_12.pdf}
+    }, проходившем в рамках 51-й международной конференции \textit{Very Large Data Bases (VLDB)}.
+\end{itemize}
+
+Исходный код решения доступен в открытом репозитории: \url{https://github.com/SparseLinearAlgebra/LAGraph/tree/rpq-matrix}.
+
+\subsubsection*{Дальнейшие направления исследования}
+\begin{itemize}
+    \item В дальнейшей работе планируется создать оптимизатор, который будет находить наиболее эффективный план выполнения запросов. Этот оптимизатор и реализованный в библиотеке LAGraph алгоритм вместе будут представлять собой самостоятельный инструмент, что позволит обеспечить наиболее эффективное вычисление RPQ.
+\end{itemize}
