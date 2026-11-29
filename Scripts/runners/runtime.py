@@ -42,14 +42,15 @@ class Benchmark:
             "options": self.options, "commands": [], "checks": [], "measurements": {},
         }
 
-    def run(self, args, timeout=None, input=None, cwd=ROOT):
+    def run(self, args, timeout=None, input=None, cwd=ROOT, *, unlimited=False):
         command = list(map(str, args))
         self.result["commands"].append({"argv": command, "cwd": str(cwd)})
         print("$", shlex.join(command), file=self.log, flush=True)
         env = {**os.environ, "OMP_NUM_THREADS": str(self.threads),
                "OMP_DYNAMIC": "FALSE", "OMP_PROC_BIND": "FALSE"}
+        limit = None if unlimited else (self.args.timeout_s if timeout is None else timeout)
         completed = subprocess.run(command, cwd=cwd, env=env, input=input,
-                                   text=True, capture_output=True, timeout=timeout or self.args.timeout_s)
+                                   text=True, capture_output=True, timeout=limit)
         self.log.write(completed.stdout + completed.stderr)
         self.log.flush()
         if completed.returncode:
