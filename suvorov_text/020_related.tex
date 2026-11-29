@@ -1,0 +1,395 @@
+% !TeX spellcheck = ru_RU
+% !TEX root = vkr.tex
+
+\section{Обзор}
+\label{sec:relatedworks}
+В данном разделе представлена математическая теория, необходимая для понимания работы алгоритмов вычисления RPQ, а также описание работы исследуемых алгоритмов.
+
+\subsection{Определения}
+
+\textbf{Определение 2.1 (Граф с метками).} Четвёрка 
+$\mathcal{G} = \langle V, E, L, \lambda_\mathcal{G} \rangle$ 
+называется \textit{графом с метками} (или просто графом), если:
+\begin{itemize}
+  \item $V$ --- конечное множество вершин;
+  \item $E \subseteq V \times V$ --- конечное множество рёбер;
+  \item $L$ --- конечное множество меток;
+  \item $\lambda_\mathcal{G} : E \mapsto 2^L$ задаёт разметку рёбер.
+\end{itemize}
+
+Любое конечное множество можно перенумеровать натуральными числами от $1$ до $n$. В дальнейшем будем считать, что вершины графа $\mathcal{G} = \langle V, E, L, \lambda_\mathcal{G} \rangle$ перенумерованы, и без потери общности $V = \{1,2,\dots, |V|\}$.
+
+Пусть $\mathcal{G} = \langle V, E, L, \lambda_\mathcal{G} \rangle$ --- граф с метками. Введём следующие обозначения:
+\begin{itemize}
+  \item Для $a \in L$: $a^- \notin L$, $(a^-)^- = a$, и $a = b \Leftrightarrow a^- = b^-$;
+  \item Для $e = (u,v)$: $e^- = (v,u)$;
+  \item $E^- = \{e^- \mid e \in E\}$;
+  \item $L^- = \{a^- \mid a \in L\}$;
+  \item $\lambda_\mathcal{G}^- : E^- \mapsto 2^{L^-}$, причём $\lambda_\mathcal{G}^-(e^-) = \{a^- \mid a \in \lambda_\mathcal{G}(e)\}$.
+\end{itemize}
+
+Эти конструкции нужны, чтобы обобщить определение ориентированного графа и допустить движение по рёбрам в обе стороны:
+\begin{itemize}
+  \item $E^{\leftrightarrow} = E \cup E^-$;
+  \item $L^{\leftrightarrow} = L \cup L^-$;
+  \item $\lambda_\mathcal{G}^{\leftrightarrow} : E^{\leftrightarrow} \mapsto 2^{L^{\leftrightarrow}}$, где $\lambda_\mathcal{G}^{\leftrightarrow}(e) = \lambda_\mathcal{G}(e) \cup \lambda_\mathcal{G}^-(e)$;
+  \item $\mathcal{G}^{\leftrightarrow} = \langle V, E^{\leftrightarrow}, L^{\leftrightarrow}, \lambda_\mathcal{G}^{\leftrightarrow} \rangle$.
+\end{itemize}
+
+\textbf{Определение 2.2 (Путь).} \textit{Путём} от $u_1$ до $v_n$ длины $n$ в графе $\mathcal{G} = \langle V,E,L,\lambda_\mathcal{G}\rangle$ называют $\pi = (e_1, e_2, \dots, e_n)$, где 
+каждое ребро $e_i = (u_i, v_i) \in E$ и $v_i = u_{i+1}$ при $1 \leq i \leq n-1$.  
+
+Существуют также \textit{пути нулевой длины} --- пустая последовательность от $v$ до $v$ для любого $v \in V$.
+
+\textbf{Определение 2.3 (Простой путь).} Пусть $\pi = (e_1,\dots,e_n)$ и $e_i=(u_i,v_i)$.  
+Путь $\pi$ называется простым, если $\forall i,j \leq n: v_i = u_j \Rightarrow j = i+1$.  
+Иными словами, простой путь не содержит повторяющихся вершин, кроме, возможно, первой и последней.
+
+\textbf{Определение 2.4 (Цепь).} Напомним, что путь $\pi=(e_1,\dots,e_n)$ называется 
+\textit{цепью}, если $\forall i,j \leq n: e_i = e_j \Rightarrow i=j$. То есть цепь не содержит повторяющихся рёбер.
+
+\textbf{Определение 2.5 (Двунаправленный путь).} Пусть $\pi = (e_1,\dots,e_n)$ --- путь в графе 
+$\mathcal{G}^{\leftrightarrow} = \langle V,E^{\leftrightarrow}, L^{\leftrightarrow}, \lambda_\mathcal{G}^{\leftrightarrow}\rangle$.  
+Такой путь называется \textit{двунаправленным} (2-путь).  
+
+Понятия двунаправленного простого пути (2-простой путь) и двунаправленной цепи (2-цепь) вводятся аналогично.
+
+Отображение $\omega$ переводит путь в слово:
+
+\begin{itemize}
+    \item $\omega_\mathcal{G}(\pi) = \{a_1 \cdot a_2 \cdots a_n \mid a_i \in \lambda_\mathcal{G}(e_i)\}$  для пути $\pi = (e_1,\dots,e_n)$ в $\mathcal{G}$.  
+    \item$\omega_\mathcal{G}^{\leftrightarrow}(\pi) = \{a_1 \cdot a_2 \cdots a_n \mid a_i \in \lambda_\mathcal{G}^{\leftrightarrow}(e_i)\}$ для 2-пути $\pi = (e_1,\dots,e_n)$ в $\mathcal{G}$.
+\end{itemize}
+
+Где $\cdot$ обозначает конкатенацию.
+
+\textbf{Определение 2.6 (Двунаправленные расширенные регулярные выражения).}  
+\textit{Двунаправленные (расширенные) регулярные выражения} (2RE) над алфавитом $\Sigma$ определяются индуктивно:
+\begin{itemize}
+  \item $\varepsilon$ --- это 2RE;
+  \item $a$ --- 2RE, если $a \in \Sigma^{\leftrightarrow} = \Sigma \cup \Sigma^-$;
+  \item если $R_1$ и $R_2$ --- 2RE, то $R_1 R_2$ (конкатенация) также 2RE;
+  \item если $R_1$ и $R_2$ --- 2RE, то $R_1 \mid R_2$ (объединение) также 2RE;
+  \item если $R$ --- 2RE, то $R^*$ --- 2RE;
+  \item если $R$ --- 2RE, то $R^+$ --- 2RE.
+\end{itemize}
+
+Эти выражения порождают регулярные языки над $\Sigma^{\leftrightarrow}$ рекурсивно через отображение $\sigma$:
+\begin{itemize}
+    \item $\sigma(\varepsilon) = \{\varepsilon\}$ 
+    \item $\sigma(a) = \{a\}$ для $a \in \Sigma^{\leftrightarrow}$
+    \item $\sigma(R_1R_2) = \{r_1r_2 \mid r_1 \in \sigma(R_1), r_2 \in \sigma(R_2)\}$
+    \item $\sigma(R_1 \mid R_2) = \sigma(R_1) \cup \sigma(R_2)$
+    \item $\sigma(R^*) = \bigcup_{n=0}^{\infty} \sigma(R^n)$
+    \item $\sigma(R^+) = \bigcup_{n=1}^{\infty} \sigma(R^n)$
+\end{itemize}
+
+Где $\sigma(R^n) = \sigma(R\,R\,\dots\,R),$ и $\sigma(R^0) = {\varepsilon}$
+
+\textbf{Определение 2.7 (Двунаправленный NFA).}  
+
+\textit{Двунаправленный недетерминированный конечный автомат} (2-NFA) --- это кортеж 
+$\mathcal{N} = \langle Q, \Sigma, \Delta, \lambda_\mathcal{N}, Q_S, Q_F\rangle$, где:
+\begin{itemize}
+  \item $Q$ — конечный набор состояний;
+  \item $\Sigma$ — конечный алфавит;
+  \item $\Delta \subseteq Q \times Q$ --- переходы;
+  \item $\lambda_\mathcal{N}: \Delta \mapsto 2^{\Sigma^{\leftrightarrow}}$ --- отображение из переходов в метки;
+  \item $Q_S \subseteq Q$ --- множество стартовых состояний;
+  \item $Q_F \subseteq Q$ --- множество конечных состояний.
+\end{itemize}
+
+\textbf{Определение 2.8 (Двунаправленный DFA).}  
+
+\textit{Двунаправленный детерминированный конечный автомат}
+2-DFA --- это частный случай 2-NFA, где $|Q_S|=1$ и переходы детерминированы:
+если $(q,q')\in\Delta$ и $(q,q'')\in\Delta$, $q'\neq q''$, то 
+$\lambda_\mathcal{N}((q,q')) \cap \lambda_\mathcal{N}((q,q'')) = \varnothing$.
+\\
+\\
+\indent Заметим, что 2-NFA может рассматриваться как граф 
+$\mathcal{G}_{\mathcal{N}} = \langle Q, \Delta, \Sigma^{\leftrightarrow}, \lambda_{\mathcal{N}} \rangle$, 
+оснащённый множеством начальных состояний $Q_S \subseteq Q$ и множеством конечных состояний $Q_F \subseteq Q$. 
+Аналогично вводятся множества $\Delta^-$, $\lambda_{\mathcal{N}}^-$ и отображение
+$
+\omega_{\mathcal{N}} = \{ a_1 \cdot a_2 \cdot \ldots \cdot a_n \mid a_i \in \lambda_{\mathcal{N}}(\delta_i) \}
+$
+для путей $\pi = (\delta_1, \delta_2, \ldots, \delta_n)$ в графе $\mathcal{G}_{\mathcal{N}}$.
+
+В обратную сторону граф $G = \langle V, E, L, \lambda_G \rangle$, оснащённый некоторым множеством $V_S \subseteq V$, 
+может рассматриваться как 2-NFA
+$
+\mathcal{N}_G = \langle V, L, E, \lambda_G^{\leftrightarrow}, V_S, V \rangle.
+$
+Такой 2-NFA принимает язык:
+\[
+[\![ \mathcal{N}_G ]\!] = \bigcup\limits_{\substack{\text{2-путь } \pi_g \text{ в } G \\ \text{из } v_S \in V_S}} \omega_G^{\leftrightarrow}(\pi_g)
+\]
+
+Теперь у нас есть все необходимые предварительные сведения, чтобы сформулировать задачу, решаемую алгоритмом 2-RPQ.
+
+\textbf{Определение 2.9 (Двунаправленный запрос с регулярными ограничениями).}  
+Напомним, что 2-RPQ --- это тройка $\langle \mathcal{G}, \mathcal{R}, v_s \rangle$, где
+\begin{itemize}
+  \item $\mathcal{G} = \langle V,E,L,\lambda_\mathcal{G}\rangle$ — граф,
+  \item $\mathcal{R}$ --- регулярный язык над алфавитом $L^{\leftrightarrow}$,
+  \item $v_s \in V$ --- стартовая вершина.
+\end{itemize}
+
+Опишем способ вычисления запросов. Для 2-RPQ $\mathcal{Q}=\langle\mathcal{G},\mathcal{R},v_s\rangle$ нас интересует эффективный способ вычисления следующих множеств.
+
+Возможные варианты:
+\begin{itemize}
+  \item \textbf{Достижимость из стартовой вершины:}
+  \[
+  [\mathcal{Q}]_{SSR} = \{u \in V \mid \exists 2\text{-путь } \pi \text{ из } v_s \text{ в } u, \ \omega_\mathcal{G}^{\leftrightarrow}(\pi) \cap \mathcal{R} \neq \varnothing \}.
+  \]
+  \item \textbf{Достижимость до конечной вершины:}
+  \[
+  [\mathcal{Q}]_{SDR} = \{u \in V \mid \exists 2\text{-путь } \pi \text{ из } u \text{ в } v_s, \ \omega_\mathcal{G}^{\leftrightarrow}(\pi) \cap \mathcal{R} \neq \varnothing \}.
+  \]
+  \item \textbf{Все простые пути из стартовой вершины:}
+  \[
+  [\mathcal{Q}]_{SSASP} = \{\pi \mid \pi \text{ — 2-простой путь из } v_s, \ \omega_\mathcal{G}^{\leftrightarrow}(\pi) \cap \mathcal{R} \neq \varnothing \}.
+  \]
+  \item \textbf{Все простые пути до конечной вершины:}
+  \[
+  [\mathcal{Q}]_{SDASP} = \{\pi \mid \pi \text{ — 2-простой путь до } v_s, \ \omega_\mathcal{G}^{\leftrightarrow}(\pi) \cap \mathcal{R} \neq \varnothing \}.
+  \]
+  \item \textbf{Все цепи для стартовой вершины:}
+  \[
+  [\mathcal{Q}]_{SSAT} = \{\pi \mid \pi \text{ — 2-маршрут из } v_s, \ \omega_\mathcal{G}^{\leftrightarrow}(\pi) \cap \mathcal{R} \neq \varnothing \}.
+  \]
+  \item \textbf{Все цепи для конечной вершины:}
+  \[
+  [\mathcal{Q}]_{SDAT} = \{\pi \mid \pi \text{ — 2-маршрут до } v_s, \ \omega_\mathcal{G}^{\leftrightarrow}(\pi) \cap \mathcal{R} \neq \varnothing \}.
+  \]
+\end{itemize}
+
+\indent Чтобы использовать линейную алгебру для работы с графами, надо понять, как графы могут быть представлены Булевыми матрицами.
+\indent Для начала, свяжем отношения с булевыми матрицами.  
+Пусть $A = \{1,2,\dots,n\}$ и $B = \{1,2,\dots,m\}$ --- конечные множества.  
+Тогда бинарная матрица $T$ размера $|A| \times |B|$ может представлять отношение 
+$T \subseteq A \times B$, где $T_{ij}=1 \Leftrightarrow (i,j)\in T$.  
+
+Такую матрицу будем называть \textit{матрицей отношения} $T$.
+
+Пусть $\mathcal{G} = \langle V,E,L,\lambda_\mathcal{G}\rangle$ --- граф, а $\mathcal{N} = \langle Q,\Sigma,\Delta,\lambda_\mathcal{N},Q_S,Q_F\rangle$ --- 2-NFA.  
+Введём множества:
+\begin{itemize}
+  \item $E^a = \{e \in E \mid a \in \lambda_\mathcal{G}^{\leftrightarrow}(e)\}$ для всех $a \in L^{\leftrightarrow}$;
+  \item $\Delta^a = \{\delta \in \Delta \mid a \in \lambda_\mathcal{N}(\delta)\}$ для всех $a \in \Sigma^{\leftrightarrow}$.
+\end{itemize}
+
+Эти множества состоят из рёбер графа $\mathcal{G}$ и переходов 2-NFA $\mathcal{N}$. Их можно рассматривать как бинарные отношения: $E^a$ --- над $V$, а $\Delta^a$ --- над $Q$.
+
+\textbf{Определение 2.10 (Матрица смежности для метки).}  
+Пусть $G^a$ --- матрица, представляющая бинарное отношение $E^a$.  
+Тогда $G^a$ называется \textit{матрицей смежности для метки $a$}.
+
+\textbf{Определение 2.11 (Булева декомпозиция матрицы смежности).}  
+Булева декомпозиция матрицы смежности $G$ — это множество булевых матриц $\{G^a \mid a \in L\}$.
+
+Такая декомпозиция представляет собой набор разреженных матриц, что позволяет эффективно хранить и использовать их в алгоритмах на основе разреженных матриц.  
+
+Также отметим: для графа $\mathcal{G}=\langle V,E,L,\lambda_\mathcal{G}\rangle$ верны соотношения 
+$E^{a^-} = (E^a)^-$ и $G^{a^-} = (G^a)^T$.
+
+Для работы с булевыми матрицами определим стандартные операции. Пусть $A=(a_{ij})$, $B=(b_{ij})$, $C=(c_{ij})$ — матрицы над булевой алгеброй $\langle \mathcal{B}= \{0,1\}\,\lor,\land,\lnot,0,1 \rangle$:
+
+\begin{itemize}
+  \item \textbf{Сумма:} $A_{n\times m} \oplus B_{n\times m} = (a_{ij}\lor b_{ij})_{n\times m}$;
+  \item \textbf{Произведение:} $(A_{n\times m} \otimes B_{m\times k}) = \bigvee_{k=1}^m (a_{ik}\land b_{kj})_{n\times k}$;
+  \item \textbf{Транспонирование:} $A_{n\times m}^T = (a_{ji})_{m\times n}$;
+  \item \textbf{Нулевая матрица:} $0_{n\times m} = (0)_{n\times m}$;
+  \item \textbf{Маска:} $A_{n\times m} \langle C_{n\times m}\rangle = (a_{ij} \land c_{ij})_{n\times m}$;
+  \item \textbf{Дополнение:} $\neg A_{n\times m} = (\neg a_{ij})_{n\times m}$.
+\end{itemize}
+
+\subsection{Алгоритм вычисления 2-RPQ, основанный на BFS.}
+
+Алгоритм \textit{LARPQ}, основанный на BFS, был представлен Георгием Беляниным~\cite{belyanin2024single}. LARPQ способен решать задачи поиска всех путей, всех простых путей и всех цепей в 2-RPQ задачах. Данный алгоритм реализован в библиотеке LAGraph\footnote{\url{https://github.com/GraphBLAS/LAGraph/blob/stable/experimental/algorithm/LAGraph_RegularPathQuery.c}}
+\begin{figure}[H]
+\begin{algorithm}[H]
+\caption{Single Source 2-RPQ using linear algebra}
+\label{lst:Single Source 2-RPQ linear algebra}
+\begin{algorithmic}[1]
+\Procedure{SingleSource2RPQ}{$\mathcal{N}, \mathcal{G}, v_s$}
+    \State \textbf{input:} $\mathcal{N} = \langle Q, \Sigma, \Delta, \lambda_{\mathcal{N}}, Q_S, Q_F \rangle$, 
+    $\mathcal{G} = \langle V, E, L, \lambda_G \rangle$, $v_s \in V$
+    \State \textbf{output:} Vector $P^F$ of size $1 \times |V|$
+    \Statex
+    \State $\{N^a\} \gets$ Boolean decomposition of the $\mathcal{N}$ adjacency matrix
+    \State $\{G^a\} \gets$ Boolean decomposition of the $\mathcal{G}$ adjacency matrix
+    \State $P_{|Q|\times|V|} \gets 0_{|Q|\times|V|}$
+    \State $M_{|Q|\times|V|} \gets M$ s.t. $M_{qv} = 1$ if $q \in Q_S, v = v_s$, otherwise $0$
+    \State $F_{1\times|Q|} \gets F$ s.t. $F_{1q} = 1$ if $q \in Q_F$, otherwise $0$
+    \While{$M \neq 0$}
+        \State $M \gets \bigoplus\limits_{a \in \Sigma^{\leftrightarrow} \cap L^{\leftrightarrow}}
+            \Big((N^a)^T \otimes M \otimes G^a \Big) \langle \neg P \rangle$ 
+            \Comment{Update $M$}
+        \State $P \gets P \oplus M$
+    \EndWhile
+    \State \Return $P^F = F \otimes P$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+\end{figure}
+
+Результатом алгоритма является вектор, обладающий следующими свойствами:
+\[
+\left\{
+\begin{array}{l}
+P_{q_F v} = 1 \\
+q_F \in Q_F
+\end{array}
+\right.
+\;\;\;\Longleftrightarrow\;\;\;
+\left\{
+\begin{array}{l}
+\exists \pi_G \text{ in } \mathcal{G} \text{ from } v_s \text{ to } v \\
+\omega^{\leftrightarrow}_{\mathcal{G}}(\pi_G) \cap \mathcal{R} \neq \varnothing
+\end{array}
+\right.
+\]
+
+Несмотря на то, что в сравнении с современными СУБД LARPQ показал значительное преимущество в скорости выполнения 2-RPQ~\cite{belyanin2024single}, на простых запросах с сильно разреженными матрицами данный алгоритм показывает снижение производительности. Причиной этому является неспособность библиотеки SuiteSparse:GraphBLAS грамотно произвести параллельные вычисления на сильно разреженных матрицах. В рамках недавней работы~\cite{belyanin2025single} была представлена новая версия данного алгоритма.
+
+\begin{figure}[H]
+\begin{algorithm}[H]
+\caption{Single Source 2-RPQ using linear algebra without an extra traversal matrix}
+\label{lst:Single Source 2-RPQ}
+\begin{algorithmic}[1]
+\Procedure{SingleSource2RPQ}{$\mathcal{N}, \mathcal{G}, v_s$}
+    \State \textbf{input:} $\mathcal{N} = \langle Q, \Sigma, \Delta, \lambda_{\mathcal{N}}, Q_S, Q_F \rangle$, 
+    $\mathcal{G} = \langle V, E, L, \lambda_G \rangle$, $v_s \in V$
+    \State \textbf{output:} Vector $P^F$ of size $1 \times |V|$
+    \Statex
+    \State $\{N^a\} \gets$ Boolean decomposition of the $\mathcal{N}$ adjacency matrix
+    \State $\{G^a\} \gets$ Boolean decomposition of the $\mathcal{G}$ adjacency matrix
+    \State $P_{|Q|\times|V|} \gets P$ s.t. $P_{qv} = 1$ if $q \in Q_S$, $v = v_s$, otherwise $0$
+    \State $F_{1\times|Q|} \gets F$ s.t. $F_{1q} = 1$ if $q \in Q_F$, otherwise $0$
+    \While{$P$ changes}
+        \State $P \gets P \oplus \bigoplus\limits_{a \in \Sigma^{\leftrightarrow} \cap L^{\leftrightarrow}}
+        \big( (N^a)^T \otimes P \otimes G^a \big)$ \Comment{Update $P$}
+    \EndWhile
+    \State \Return $P^F = F \otimes P$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+\end{figure}
+
+
+Хотя может показаться, что этот алгоритм выполняет дополнительные вычисления, 
+так как $P$ содержит больше элементов, чем $M$ на каждом шаге алгоритма 1, 
+такой способ использует меньше матриц и лучше задействует кэши процессора.
+
+Алгоритм поддерживает немного иной инвариант по сравнению с исходным при 
+выполнении основного цикла обхода.
+
+\[
+(q, v) \in \mathcal{P}_n \;\;\Longleftrightarrow\;\;
+\left\{
+\begin{array}{l}
+\exists \text{ 2-путь } \pi_{\mathcal{G}} \text{ длины } \leq n \text{ в } \mathcal{G} 
+\text{ из } v_s \text{ в } v, \\[4pt]
+\exists \text{ путь } \pi_{\mathcal{N}} \text{ длины } \leq n \text{ в } \mathcal{N} 
+\text{ из } q_s \in Q_S \text{ в } q, \\[4pt]
+\omega^{\leftrightarrow}_{\mathcal{G}}(\pi_{\mathcal{G}}) 
+\cap \omega_{\mathcal{N}}(\pi_{\mathcal{N}}) \neq \varnothing.
+\end{array}
+\right.
+\]
+
+Теперь для вычисления 2-RPQ необходимо сначала запустить алгоритм 2, а затем 
+переключиться на алгоритм 1, когда матрица $P$ становится достаточно плотной. 
+Наиболее простой эвристикой для определения точного момента переключения является 
+ситуация, когда $P$ достигает некоторого количества ненулевых элементов.
+
+\subsection{Алгоритм достижимости RPQ-matrix.}
+
+В работе~\cite{arroyuelo2025evaluating} был предложен ещё один алгоритм вычисления 2-RPQ на основе линейной алгебры, названный \textit{RPQ-matrix}. Он использует прямое преобразование регулярного выражения в операции над булевыми матрицами.  
+
+Авторы вводят рекурсивную схему $\mathcal{T}$ для перевода 2-RPQ 
+$Q = \langle \mathcal{G}, \mathcal{R}, V_s, V_f \rangle$ над графом 
+$\mathcal{G} = \langle V,E,L,\lambda_\mathcal{G}\rangle$ 
+в операции над матрицами следующим образом:
+
+\[
+\begin{aligned}
+\mathcal{T}(\varepsilon) &= I, \\
+\mathcal{T}(a) &= G^a, \quad a \in L, \\
+\mathcal{T}(a^-) &= G^{a^-}, \quad a \in L, \\
+\mathcal{T}(R_1 \mid R_2) &= \mathcal{T}(R_1) \oplus \mathcal{T}(R_2), \\
+\mathcal{T}(R_1 R_2) &= \mathcal{T}(R_1) \otimes \mathcal{T}(R_2), \\
+\mathcal{T}(R^+) &= \mathcal{T}(R)^+, \\
+\mathcal{T}(R^*) &= I + \mathcal{T}(R)^+,
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+\mathcal{T}(Q) &= \mathcal{T}(\mathcal{R}), && \text{если } V_s=V, V_f=V, \\
+\mathcal{T}(Q) &= \langle x \rangle \mathcal{T}(\mathcal{R}), && \text{если } V_s=\{x\}, V_f=V, \\
+\mathcal{T}(Q) &= \mathcal{T}(\mathcal{R}) \langle y \rangle, && \text{если } V_s=V, V_f=\{y\}, \\
+\mathcal{T}(Q) &= \langle x \rangle \mathcal{T}(\mathcal{R}) \langle y \rangle, && \text{если } V_s=\{x\}, V_f=\{y\}.
+\end{aligned}
+\]
+
+Также авторами был предложен ряд оптимизаций. Первая оптимизация заключается в преобразованиях плана исполнения, которые переносят ограничения по строкам и столбцам на максимально ранние шаги вычислений.
+
+\[
+\langle r \rangle (M \oplus M)\langle c \rangle 
+= \langle r \rangle M \oplus \langle r \rangle M \langle c \rangle,
+\]
+\[
+\langle r \rangle (M \otimes M)\langle c \rangle
+= (\langle r \rangle M) \otimes (M\langle c \rangle),
+\]
+
+\[
+M_1^+ \otimes M_2\langle c \rangle = (M_1 \otimes \dots (M_1 \otimes (M_1 \otimes M_2\langle c \rangle)) \dots),
+\]
+
+\[
+\langle r \rangle M_1 \otimes M_2^+ = (\dots((\langle r \rangle M_1 \otimes M_2)\otimes M_2)\dots \otimes M_2).
+\]
+
+Вторая оптимизация изменяет порядок выполнения матричных операций в зависимости от разрежённости матриц.  
+
+Для булевых матриц операция сложения коммутативна и ассоциативна:
+\[
+(A \oplus B)\oplus C = A \oplus (B \oplus C),
+\]
+а операция умножения ассоциативна, но некоммутативна. Так как вычислительная сложность зависит от числа ненулевых элементов, порядок выполнения операций выбирается так, чтобы минимизировать размеры промежуточных матриц.
+
+\textbf{Сложение:} для матриц $E_1 \oplus \dots \oplus E_m$:
+\begin{enumerate}
+  \item Инициализация: $M = \{A_1,\dots,A_m\}$, где $A_i = \mathcal{T}(E_i)$;
+  \item Пока $|M|>1$:
+  \begin{itemize}
+    \item выбрать $A,B \in M$ с минимальным $|A|+|B|$;
+    \item вычислить $C = A \oplus B$;
+    \item заменить $M \leftarrow (M \setminus \{A,B\}) \cup \{C\}$.
+  \end{itemize}
+\end{enumerate}
+
+\textbf{Умножение:} для матриц $E_1 \otimes \dots \otimes E_m$:
+\begin{enumerate}
+  \item Инициализация: $M = \{A_1,\dots,A_m\}$, где $A_i = \mathcal{T}(E_i)$;
+  \item Пока $|M|>1$:
+  \begin{itemize}
+    \item выбрать соседние $A_i, A_{i+1}$ с минимальным $|A_i|+|A_{i+1}|$;
+    \item вычислить $C = A_i \otimes A_{i+1}$;
+    \item заменить $M \leftarrow (M \setminus \{A_i,A_{i+1}\}) \cup \{C\}$.
+  \end{itemize}
+\end{enumerate}
+
+В итоге алгоритм включает следующие шаги:
+\begin{enumerate}
+  \item Построить абстрактное синтаксическое дерево (план вычислений), где листья соответствуют меткам, а внутренние узлы — операциям конктенации, объединения и т.п.
+  \item Сопоставить узлы дерева с матрицами: листу — матрица смежности для соответствующей метки, внутреннему узлу — матрица, получаемая по операциям над матрицами потомков.
+  \item Вычислить матрицу корня с применением вышеописанных оптимизаций в процессе выполнения запроса.
+\end{enumerate}
+
+Алгоритм RPQ-matrix использует собственную реализацию разреженной линейной алгебры\footnote{\url{https://github.com/adriangbrandon/rpq-matrix}}.
