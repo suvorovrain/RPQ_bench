@@ -39,7 +39,8 @@ def run(s):
     exe = s.runtime / "build/millenniumdb/bin/mdb"
     state = s.folder / f"millenniumdb-db-{time.time_ns()}"
     s.result["version"] = s.run([exe, "--help"]).splitlines()[0]
-    s.run([exe, "import", s.data / "rdf/graph.nt", state, "--buffer-strings", "256MB", "--buffer-tensors", "256MB"])
+    s.run([exe, "import", s.data / "rdf/graph.nt", state,
+           "--buffer-strings", "256MB", "--buffer-tensors", "256MB"], unlimited=True)
     log_path = s.folder / "server.log"
     log = log_path.open("w")
     requests = []
