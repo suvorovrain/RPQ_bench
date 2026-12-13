@@ -63,6 +63,7 @@ def pathrex(dest, name, rev):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--vendor", type=Path, help="Prebuilt GraphBLAS/LAGraph vendor directory")
     opt = parser.parse_args()
     dest = opt.directory.resolve()
     data = (dest / "data-root").resolve(strict=True)
@@ -71,7 +72,7 @@ if __name__ == "__main__":
                                      ("gb", "rpq-matrix_GB", "baselineGB_query")):
         build = dest / "build" / name
         command("cmake", "-S", ROOT / "Databases" / folder, "-B", build,
-                "-DCMAKE_POLICY_VERSION_MINIMUM=3.5", "-DRPQ_BENCH_VENDOR_DIR=" + str(data / "vendor"))
+                "-DCMAKE_POLICY_VERSION_MINIMUM=3.5", "-DRPQ_BENCH_VENDOR_DIR=" + str(opt.vendor or data / "vendor"))
         command("cmake", "--build", build, "--target", executable, "-j", "8")
         shutil.copy2(build / executable, dest / "bin" / name)
     sys.path.insert(0, str(ROOT))
