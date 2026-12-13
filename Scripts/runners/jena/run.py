@@ -10,7 +10,7 @@ def run(s):
                        "/work/Scripts/runners/jena/JenaBench.java"])
     output=java_command(s,["java",s.options.get("heap", "-Xmx768m"),"-cp",f"/tools/apache-jena-6.2.0/lib/*:{classes}",
         "JenaBench","/input/rdf/graph.nt",docker_folder/"jena-tdb",docker_folder/inputs.name,
-        "/graph/vertices.txt",s.args.runs,s.args.warmups,s.manifest["base_iri"]])
+        "/graph/vertices.txt",s.args.runs,s.args.warmups,s.manifest["base_iri"],s.args.timeout_s])
     queries = {q["id"]: q for q in s.queries}
     parsing = {qid: [] for qid in queries}
     txn = {qid: [] for qid in queries}

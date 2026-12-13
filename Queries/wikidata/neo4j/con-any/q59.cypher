@@ -1,0 +1,19 @@
+MATCH (n0:Node {id: 587})
+WITH DISTINCT n0
+MATCH (n0)-[:P31]->(n1:Node)
+WITH DISTINCT n1
+MATCH (n1)-[:P279]->(n2:Node)
+WITH DISTINCT n2
+MATCH (n2)-[:P279]->(n3:Node)
+RETURN DISTINCT n3.id AS id
+UNION
+MATCH (n0:Node {id: 587})
+WITH DISTINCT n0
+MATCH (n0)-[:P31]->(n1:Node)
+WITH DISTINCT n1
+MATCH (n1)-[:P279]->(n2:Node)
+WITH DISTINCT n2
+MATCH (n2)-[:P279]->(n3:Node)
+WITH DISTINCT n3
+MATCH (n3)-[:P279*1..]->(n4:Node)
+RETURN DISTINCT n4.id AS id;

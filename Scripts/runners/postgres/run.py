@@ -40,6 +40,7 @@ def run(s):
             return {queryid: (plans, calls, planning, execution)
                     for queryid, plans, calls, planning, execution in rows}
 
+        con.execute(f"SET statement_timeout = {s.args.timeout_s * 1000}")
         stats = statement_stats()
         for q in s.queries:
             text = (s.query_dir / f'q{q["id"]}.sql').read_text()

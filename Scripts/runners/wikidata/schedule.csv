@@ -1,0 +1,2667 @@
+engine,id,action,reason,expected_count
+postgres,117,run,error,
+duckdb,117,run,error,
+millenniumdb,117,reuse,cross_engine_count_match,
+jena,117,reuse,cross_engine_count_match,
+neo4j,117,run,error,
+postgres,118,run,error,
+duckdb,118,run,error,
+millenniumdb,118,reuse,awaiting_check,
+jena,118,reuse,timeout,
+neo4j,118,run,error,
+pathrex,121,run,version comparison,
+rpqmatrix,121,run,fixed matrix driver,
+rpqmatrixGB,121,reuse,cross_engine_count_match,
+ring,121,run,timeout,
+postgres,121,run,error,
+duckdb,121,run,error,
+millenniumdb,121,run,error,
+jena,121,reuse,timeout,
+neo4j,121,run,reviewed compact Cypher,
+pathrex-old,121,run,version comparison,
+postgres,122,run,error,
+duckdb,122,reuse,cross_engine_count_match,
+millenniumdb,122,reuse,cross_engine_count_match,
+jena,122,reuse,cross_engine_count_match,
+neo4j,122,run,error,
+postgres,123,run,error,
+duckdb,123,run,error,
+millenniumdb,123,reuse,awaiting_check,
+jena,123,reuse,timeout,
+neo4j,123,run,error,
+pathrex,129,run,version comparison,
+rpqmatrix,129,run,fixed matrix driver,
+rpqmatrixGB,129,reuse,cross_engine_count_match,
+ring,129,run,timeout,
+postgres,129,run,error,
+duckdb,129,run,error,
+millenniumdb,129,run,error,
+jena,129,reuse,timeout,
+neo4j,129,run,error,
+pathrex-old,129,run,version comparison,
+pathrex,134,run,version comparison,
+rpqmatrix,134,run,fixed matrix driver,
+rpqmatrixGB,134,reuse,cross_engine_count_match,
+ring,134,run,timeout,
+postgres,134,run,error,
+duckdb,134,run,error,
+millenniumdb,134,run,error,
+jena,134,reuse,timeout,
+neo4j,134,run,error,
+pathrex-old,134,run,version comparison,
+pathrex,135,run,version comparison,
+rpqmatrix,135,run,fixed matrix driver,
+rpqmatrixGB,135,run,disagreement,
+ring,135,run,disagreement,
+postgres,135,run,disagreement,
+duckdb,135,run,error,
+millenniumdb,135,run,error,
+jena,135,run,disagreement,
+neo4j,135,run,reviewed compact Cypher,
+pathrex-old,135,run,version comparison,
+pathrex,142,run,version comparison,
+rpqmatrix,142,run,fixed matrix driver,
+rpqmatrixGB,142,run,disagreement,
+ring,142,run,timeout,
+postgres,142,run,disagreement,
+duckdb,142,run,error,
+millenniumdb,142,run,error,
+jena,142,reuse,timeout,
+neo4j,142,run,error,
+pathrex-old,142,run,version comparison,
+pathrex,144,run,version comparison,
+rpqmatrix,144,run,fixed matrix driver,
+rpqmatrixGB,144,reuse,cross_engine_count_match,
+ring,144,run,timeout,
+postgres,144,reuse,cross_engine_count_match,
+duckdb,144,run,error,
+millenniumdb,144,run,error,
+jena,144,reuse,timeout,
+neo4j,144,run,error,
+pathrex-old,144,run,version comparison,
+postgres,152,run,error,
+duckdb,152,run,error,
+millenniumdb,152,reuse,awaiting_check,
+jena,152,reuse,timeout,
+neo4j,152,run,reviewed compact Cypher,
+pathrex,155,run,version comparison,
+rpqmatrix,155,run,fixed matrix driver,
+rpqmatrixGB,155,reuse,cross_engine_count_match,
+ring,155,run,timeout,
+postgres,155,run,error,
+duckdb,155,run,error,
+millenniumdb,155,reuse,cross_engine_count_match,
+jena,155,reuse,timeout,
+neo4j,155,run,reviewed compact Cypher,
+pathrex-old,155,run,version comparison,
+pathrex,188,run,version comparison,
+rpqmatrix,188,run,fixed matrix driver,
+rpqmatrixGB,188,run,disagreement,
+ring,188,run,timeout,
+postgres,188,run,error,
+duckdb,188,run,error,
+millenniumdb,188,run,error,
+jena,188,reuse,timeout,
+neo4j,188,run,error,
+pathrex-old,188,run,version comparison,
+pathrex,197,run,version comparison,
+rpqmatrix,197,run,fixed matrix driver,
+rpqmatrixGB,197,reuse,cross_engine_count_match,
+ring,197,run,timeout,
+postgres,197,run,error,
+duckdb,197,run,error,
+millenniumdb,197,run,error,
+jena,197,reuse,timeout,
+neo4j,197,run,error,
+pathrex-old,197,run,version comparison,
+postgres,201,run,error,
+duckdb,201,run,error,
+millenniumdb,201,run,error,
+jena,201,reuse,timeout,
+neo4j,201,run,error,
+pathrex,202,run,version comparison,
+rpqmatrix,202,run,fixed matrix driver,
+rpqmatrixGB,202,reuse,cross_engine_count_match,
+ring,202,run,timeout,
+postgres,202,run,error,
+duckdb,202,run,error,
+millenniumdb,202,run,error,
+jena,202,reuse,timeout,
+neo4j,202,run,error,
+pathrex-old,202,run,version comparison,
+pathrex,211,run,version comparison,
+rpqmatrix,211,run,fixed matrix driver,
+rpqmatrixGB,211,run,disagreement,
+ring,211,run,disagreement,
+postgres,211,run,disagreement,
+duckdb,211,run,error,
+millenniumdb,211,run,error,
+jena,211,run,disagreement,
+neo4j,211,run,reviewed compact Cypher,
+pathrex-old,211,run,version comparison,
+pathrex,212,run,version comparison,
+rpqmatrix,212,run,fixed matrix driver,
+rpqmatrixGB,212,reuse,cross_engine_count_match,
+ring,212,run,timeout,
+postgres,212,run,error,
+duckdb,212,run,error,
+millenniumdb,212,run,error,
+jena,212,reuse,cross_engine_count_match,
+neo4j,212,run,reviewed compact Cypher,
+pathrex-old,212,run,version comparison,
+pathrex,232,run,version comparison,
+rpqmatrix,232,run,fixed matrix driver,
+rpqmatrixGB,232,reuse,cross_engine_count_match,
+ring,232,run,timeout,
+postgres,232,run,error,
+duckdb,232,run,error,
+millenniumdb,232,run,error,
+jena,232,reuse,timeout,
+neo4j,232,run,reviewed compact Cypher,
+pathrex-old,232,run,version comparison,
+pathrex,601,run,version comparison,
+rpqmatrix,601,run,fixed matrix driver,
+rpqmatrixGB,601,reuse,cross_engine_count_match,
+ring,601,run,timeout,
+postgres,601,run,error,
+duckdb,601,run,error,
+millenniumdb,601,run,error,
+jena,601,reuse,timeout,
+neo4j,601,run,reviewed compact Cypher,
+pathrex-old,601,run,version comparison,
+pathrex,606,run,version comparison,
+rpqmatrix,606,run,fixed matrix driver,
+rpqmatrixGB,606,reuse,cross_engine_count_match,
+ring,606,run,timeout,
+postgres,606,run,error,
+duckdb,606,run,error,
+millenniumdb,606,run,error,
+jena,606,reuse,timeout,
+neo4j,606,run,reviewed compact Cypher,
+pathrex-old,606,run,version comparison,
+pathrex,124,run,version comparison,76388701
+rpqmatrix,124,run,fixed matrix driver,76388701
+rpqmatrixGB,124,reuse,oracle_count_match,76388701
+ring,124,reuse,recovered,76388701
+larpq,124,reuse,oracle_count_match,76388701
+postgres,124,run,error,76388701
+duckdb,124,reuse,oracle_count_match,76388701
+millenniumdb,124,run,error,76388701
+jena,124,reuse,timeout,76388701
+neo4j,124,run,reviewed compact Cypher,76388701
+pathrex-old,124,run,version comparison,76388701
+pathrex,125,run,version comparison,27850
+rpqmatrix,125,run,fixed matrix driver,27850
+rpqmatrixGB,125,reuse,oracle_count_match,27850
+ring,125,reuse,oracle_count_match,27850
+larpq,125,reuse,oracle_count_match,27850
+postgres,125,reuse,oracle_count_match,27850
+duckdb,125,reuse,oracle_count_match,27850
+millenniumdb,125,reuse,oracle_count_match,27850
+jena,125,reuse,oracle_count_match,27850
+neo4j,125,run,reviewed compact Cypher,27850
+pathrex-old,125,run,version comparison,27850
+pathrex,126,run,version comparison,9183151
+rpqmatrix,126,run,fixed matrix driver,9183151
+rpqmatrixGB,126,reuse,oracle_count_match,9183151
+ring,126,reuse,recovered,9183151
+larpq,126,reuse,oracle_count_match,9183151
+postgres,126,reuse,oracle_count_match,9183151
+duckdb,126,reuse,oracle_count_match,9183151
+millenniumdb,126,reuse,oracle_count_match,9183151
+jena,126,reuse,oracle_count_match,9183151
+neo4j,126,run,reviewed compact Cypher,9183151
+pathrex-old,126,run,version comparison,9183151
+pathrex,127,run,version comparison,527701
+rpqmatrix,127,run,fixed matrix driver,527701
+rpqmatrixGB,127,reuse,oracle_count_match,527701
+ring,127,reuse,oracle_count_match,527701
+larpq,127,reuse,oracle_count_match,527701
+postgres,127,reuse,oracle_count_match,527701
+duckdb,127,reuse,oracle_count_match,527701
+millenniumdb,127,reuse,oracle_count_match,527701
+jena,127,reuse,oracle_count_match,527701
+neo4j,127,run,reviewed compact Cypher,527701
+pathrex-old,127,run,version comparison,527701
+pathrex,128,run,version comparison,276
+rpqmatrix,128,run,fixed matrix driver,276
+rpqmatrixGB,128,reuse,oracle_count_match,276
+ring,128,reuse,oracle_count_match,276
+larpq,128,reuse,oracle_count_match,276
+postgres,128,reuse,oracle_count_match,276
+duckdb,128,reuse,oracle_count_match,276
+millenniumdb,128,reuse,oracle_count_match,276
+jena,128,reuse,timeout,276
+neo4j,128,run,reviewed compact Cypher,276
+pathrex-old,128,run,version comparison,276
+pathrex,130,run,version comparison,48992
+rpqmatrix,130,run,fixed matrix driver,48992
+rpqmatrixGB,130,reuse,oracle_count_match,48992
+ring,130,reuse,oracle_count_match,48992
+larpq,130,reuse,oracle_count_match,48992
+postgres,130,reuse,oracle_count_match,48992
+duckdb,130,reuse,oracle_count_match,48992
+millenniumdb,130,reuse,oracle_count_match,48992
+jena,130,reuse,oracle_count_match,48992
+neo4j,130,run,error,48992
+pathrex-old,130,run,version comparison,48992
+pathrex,133,run,version comparison,10946931
+rpqmatrix,133,run,fixed matrix driver,10946931
+rpqmatrixGB,133,reuse,oracle_count_match,10946931
+ring,133,reuse,recovered,10946931
+larpq,133,reuse,oracle_count_match,10946931
+postgres,133,reuse,oracle_count_match,10946931
+duckdb,133,reuse,oracle_count_match,10946931
+millenniumdb,133,reuse,oracle_count_match,10946931
+jena,133,reuse,oracle_count_match,10946931
+neo4j,133,run,error,10946931
+pathrex-old,133,run,version comparison,10946931
+pathrex,136,run,version comparison,1246249
+rpqmatrix,136,run,fixed matrix driver,1246249
+rpqmatrixGB,136,reuse,oracle_count_match,1246249
+ring,136,reuse,recovered,1246249
+larpq,136,reuse,oracle_count_match,1246249
+postgres,136,reuse,oracle_count_match,1246249
+duckdb,136,reuse,oracle_count_match,1246249
+millenniumdb,136,reuse,oracle_count_match,1246249
+jena,136,reuse,timeout,1246249
+neo4j,136,run,error,1246249
+pathrex-old,136,run,version comparison,1246249
+pathrex,137,run,version comparison,1008687
+rpqmatrix,137,run,fixed matrix driver,1008687
+rpqmatrixGB,137,reuse,oracle_count_match,1008687
+ring,137,reuse,recovered,1008687
+larpq,137,reuse,oracle_count_match,1008687
+postgres,137,reuse,oracle_count_match,1008687
+duckdb,137,reuse,oracle_count_match,1008687
+millenniumdb,137,run,error,1008687
+jena,137,reuse,oracle_count_match,1008687
+neo4j,137,run,reviewed compact Cypher,1008687
+pathrex-old,137,run,version comparison,1008687
+pathrex,138,run,version comparison,79853
+rpqmatrix,138,run,fixed matrix driver,79853
+rpqmatrixGB,138,reuse,oracle_count_match,79853
+ring,138,reuse,oracle_count_match,79853
+larpq,138,reuse,oracle_count_match,79853
+postgres,138,reuse,oracle_count_match,79853
+duckdb,138,reuse,oracle_count_match,79853
+millenniumdb,138,reuse,oracle_count_match,79853
+jena,138,reuse,oracle_count_match,79853
+neo4j,138,run,reviewed compact Cypher,79853
+pathrex-old,138,run,version comparison,79853
+pathrex,140,run,version comparison,781652
+rpqmatrix,140,run,fixed matrix driver,781652
+rpqmatrixGB,140,reuse,oracle_count_match,781652
+ring,140,reuse,oracle_count_match,781652
+larpq,140,reuse,oracle_count_match,781652
+postgres,140,reuse,oracle_count_match,781652
+duckdb,140,reuse,oracle_count_match,781652
+millenniumdb,140,reuse,oracle_count_match,781652
+jena,140,reuse,oracle_count_match,781652
+neo4j,140,run,error,781652
+pathrex-old,140,run,version comparison,781652
+pathrex,149,run,version comparison,43405
+rpqmatrix,149,run,fixed matrix driver,43405
+rpqmatrixGB,149,reuse,oracle_count_match,43405
+ring,149,reuse,oracle_count_match,43405
+larpq,149,reuse,oracle_count_match,43405
+postgres,149,reuse,oracle_count_match,43405
+duckdb,149,reuse,oracle_count_match,43405
+millenniumdb,149,reuse,oracle_count_match,43405
+jena,149,reuse,oracle_count_match,43405
+neo4j,149,run,reviewed compact Cypher,43405
+pathrex-old,149,run,version comparison,43405
+pathrex,150,run,version comparison,50972
+rpqmatrix,150,run,fixed matrix driver,50972
+rpqmatrixGB,150,reuse,oracle_count_match,50972
+ring,150,reuse,oracle_count_match,50972
+larpq,150,reuse,oracle_count_match,50972
+postgres,150,reuse,oracle_count_match,50972
+duckdb,150,reuse,oracle_count_match,50972
+millenniumdb,150,reuse,oracle_count_match,50972
+jena,150,reuse,oracle_count_match,50972
+neo4j,150,run,reviewed compact Cypher,50972
+pathrex-old,150,run,version comparison,50972
+pathrex,154,run,version comparison,426409
+rpqmatrix,154,run,fixed matrix driver,426409
+rpqmatrixGB,154,reuse,oracle_count_match,426409
+ring,154,reuse,oracle_count_match,426409
+larpq,154,reuse,oracle_count_match,426409
+postgres,154,reuse,oracle_count_match,426409
+duckdb,154,reuse,oracle_count_match,426409
+millenniumdb,154,reuse,oracle_count_match,426409
+jena,154,reuse,oracle_count_match,426409
+neo4j,154,run,reviewed compact Cypher,426409
+pathrex-old,154,run,version comparison,426409
+pathrex,156,run,version comparison,11927180
+rpqmatrix,156,run,fixed matrix driver,11927180
+rpqmatrixGB,156,reuse,oracle_count_match,11927180
+ring,156,reuse,recovered,11927180
+larpq,156,reuse,oracle_count_match,11927180
+postgres,156,reuse,oracle_count_match,11927180
+duckdb,156,reuse,oracle_count_match,11927180
+millenniumdb,156,reuse,oracle_count_match,11927180
+jena,156,reuse,oracle_count_match,11927180
+neo4j,156,run,error,11927180
+pathrex-old,156,run,version comparison,11927180
+pathrex,181,run,version comparison,10713
+rpqmatrix,181,run,fixed matrix driver,10713
+rpqmatrixGB,181,reuse,oracle_count_match,10713
+ring,181,reuse,oracle_count_match,10713
+larpq,181,reuse,oracle_count_match,10713
+postgres,181,reuse,oracle_count_match,10713
+duckdb,181,reuse,oracle_count_match,10713
+millenniumdb,181,reuse,oracle_count_match,10713
+jena,181,reuse,oracle_count_match,10713
+neo4j,181,run,reviewed compact Cypher,10713
+pathrex-old,181,run,version comparison,10713
+pathrex,182,run,version comparison,856400
+rpqmatrix,182,run,fixed matrix driver,856400
+rpqmatrixGB,182,reuse,oracle_count_match,856400
+ring,182,reuse,oracle_count_match,856400
+larpq,182,reuse,oracle_count_match,856400
+postgres,182,reuse,oracle_count_match,856400
+duckdb,182,reuse,oracle_count_match,856400
+millenniumdb,182,reuse,oracle_count_match,856400
+jena,182,reuse,oracle_count_match,856400
+neo4j,182,run,reviewed compact Cypher,856400
+pathrex-old,182,run,version comparison,856400
+pathrex,183,run,version comparison,2657899
+rpqmatrix,183,run,fixed matrix driver,2657899
+rpqmatrixGB,183,reuse,oracle_count_match,2657899
+ring,183,reuse,recovered,2657899
+larpq,183,reuse,oracle_count_match,2657899
+postgres,183,reuse,oracle_count_match,2657899
+duckdb,183,reuse,oracle_count_match,2657899
+millenniumdb,183,reuse,oracle_count_match,2657899
+jena,183,reuse,oracle_count_match,2657899
+neo4j,183,run,reviewed compact Cypher,2657899
+pathrex-old,183,run,version comparison,2657899
+pathrex,184,run,version comparison,2205875
+rpqmatrix,184,run,fixed matrix driver,2205875
+rpqmatrixGB,184,reuse,oracle_count_match,2205875
+ring,184,reuse,recovered,2205875
+larpq,184,reuse,oracle_count_match,2205875
+postgres,184,reuse,oracle_count_match,2205875
+duckdb,184,reuse,oracle_count_match,2205875
+millenniumdb,184,reuse,oracle_count_match,2205875
+jena,184,reuse,oracle_count_match,2205875
+neo4j,184,run,reviewed compact Cypher,2205875
+pathrex-old,184,run,version comparison,2205875
+pathrex,185,run,version comparison,9185192
+rpqmatrix,185,run,fixed matrix driver,9185192
+rpqmatrixGB,185,reuse,oracle_count_match,9185192
+ring,185,reuse,recovered,9185192
+larpq,185,reuse,oracle_count_match,9185192
+postgres,185,run,error,9185192
+duckdb,185,reuse,oracle_count_match,9185192
+millenniumdb,185,reuse,oracle_count_match,9185192
+jena,185,reuse,oracle_count_match,9185192
+neo4j,185,run,reviewed compact Cypher,9185192
+pathrex-old,185,run,version comparison,9185192
+pathrex,186,run,version comparison,10945037
+rpqmatrix,186,run,fixed matrix driver,10945037
+rpqmatrixGB,186,reuse,oracle_count_match,10945037
+ring,186,reuse,recovered,10945037
+larpq,186,reuse,oracle_count_match,10945037
+postgres,186,reuse,oracle_count_match,10945037
+duckdb,186,reuse,oracle_count_match,10945037
+millenniumdb,186,reuse,oracle_count_match,10945037
+jena,186,reuse,oracle_count_match,10945037
+neo4j,186,run,reviewed compact Cypher,10945037
+pathrex-old,186,run,version comparison,10945037
+pathrex,187,run,version comparison,25
+rpqmatrix,187,run,fixed matrix driver,25
+rpqmatrixGB,187,reuse,oracle_count_match,25
+ring,187,reuse,oracle_count_match,25
+larpq,187,reuse,oracle_count_match,25
+postgres,187,reuse,oracle_count_match,25
+duckdb,187,reuse,oracle_count_match,25
+millenniumdb,187,reuse,oracle_count_match,25
+jena,187,reuse,oracle_count_match,25
+neo4j,187,run,reviewed compact Cypher,25
+pathrex-old,187,run,version comparison,25
+pathrex,189,run,version comparison,99648
+rpqmatrix,189,run,fixed matrix driver,99648
+rpqmatrixGB,189,reuse,oracle_count_match,99648
+ring,189,reuse,oracle_count_match,99648
+larpq,189,reuse,oracle_count_match,99648
+postgres,189,reuse,oracle_count_match,99648
+duckdb,189,reuse,oracle_count_match,99648
+millenniumdb,189,reuse,oracle_count_match,99648
+jena,189,reuse,oracle_count_match,99648
+neo4j,189,run,reviewed compact Cypher,99648
+pathrex-old,189,run,version comparison,99648
+pathrex,195,run,version comparison,9182983
+rpqmatrix,195,run,fixed matrix driver,9182983
+rpqmatrixGB,195,reuse,oracle_count_match,9182983
+ring,195,reuse,recovered,9182983
+larpq,195,reuse,oracle_count_match,9182983
+postgres,195,reuse,oracle_count_match,9182983
+duckdb,195,reuse,oracle_count_match,9182983
+millenniumdb,195,reuse,oracle_count_match,9182983
+jena,195,reuse,oracle_count_match,9182983
+neo4j,195,run,error,9182983
+pathrex-old,195,run,version comparison,9182983
+pathrex,196,run,version comparison,197783
+rpqmatrix,196,run,fixed matrix driver,197783
+rpqmatrixGB,196,reuse,oracle_count_match,197783
+ring,196,reuse,oracle_count_match,197783
+larpq,196,reuse,oracle_count_match,197783
+postgres,196,reuse,oracle_count_match,197783
+duckdb,196,reuse,oracle_count_match,197783
+millenniumdb,196,reuse,oracle_count_match,197783
+jena,196,reuse,oracle_count_match,197783
+neo4j,196,run,error,197783
+pathrex-old,196,run,version comparison,197783
+pathrex,200,run,version comparison,6213934
+rpqmatrix,200,run,fixed matrix driver,6213934
+rpqmatrixGB,200,reuse,oracle_count_match,6213934
+ring,200,reuse,recovered,6213934
+larpq,200,reuse,oracle_count_match,6213934
+postgres,200,reuse,oracle_count_match,6213934
+duckdb,200,reuse,oracle_count_match,6213934
+millenniumdb,200,reuse,oracle_count_match,6213934
+jena,200,reuse,oracle_count_match,6213934
+neo4j,200,run,error,6213934
+pathrex-old,200,run,version comparison,6213934
+pathrex,203,run,version comparison,6207926
+rpqmatrix,203,run,fixed matrix driver,6207926
+rpqmatrixGB,203,reuse,oracle_count_match,6207926
+ring,203,reuse,recovered,6207926
+larpq,203,reuse,oracle_count_match,6207926
+postgres,203,reuse,oracle_count_match,6207926
+duckdb,203,reuse,oracle_count_match,6207926
+millenniumdb,203,reuse,oracle_count_match,6207926
+jena,203,reuse,oracle_count_match,6207926
+neo4j,203,run,error,6207926
+pathrex-old,203,run,version comparison,6207926
+pathrex,204,run,version comparison,754
+rpqmatrix,204,run,fixed matrix driver,754
+rpqmatrixGB,204,reuse,oracle_count_match,754
+ring,204,reuse,oracle_count_match,754
+larpq,204,reuse,oracle_count_match,754
+postgres,204,reuse,oracle_count_match,754
+duckdb,204,reuse,oracle_count_match,754
+millenniumdb,204,reuse,oracle_count_match,754
+jena,204,reuse,oracle_count_match,754
+neo4j,204,run,reviewed compact Cypher,754
+pathrex-old,204,run,version comparison,754
+pathrex,209,run,version comparison,14545
+rpqmatrix,209,run,fixed matrix driver,14545
+rpqmatrixGB,209,reuse,oracle_count_match,14545
+ring,209,reuse,oracle_count_match,14545
+larpq,209,reuse,oracle_count_match,14545
+postgres,209,reuse,oracle_count_match,14545
+duckdb,209,reuse,oracle_count_match,14545
+millenniumdb,209,reuse,oracle_count_match,14545
+jena,209,reuse,oracle_count_match,14545
+neo4j,209,run,reviewed compact Cypher,14545
+pathrex-old,209,run,version comparison,14545
+pathrex,213,run,version comparison,7144
+rpqmatrix,213,run,fixed matrix driver,7144
+rpqmatrixGB,213,reuse,oracle_count_match,7144
+ring,213,reuse,oracle_count_match,7144
+larpq,213,reuse,oracle_count_match,7144
+postgres,213,run,error,7144
+duckdb,213,reuse,oracle_count_match,7144
+millenniumdb,213,reuse,oracle_count_match,7144
+jena,213,reuse,oracle_count_match,7144
+neo4j,213,run,reviewed compact Cypher,7144
+pathrex-old,213,run,version comparison,7144
+pathrex,221,run,version comparison,175856
+rpqmatrix,221,run,fixed matrix driver,175856
+rpqmatrixGB,221,reuse,oracle_count_match,175856
+ring,221,reuse,oracle_count_match,175856
+larpq,221,reuse,oracle_count_match,175856
+postgres,221,reuse,oracle_count_match,175856
+duckdb,221,reuse,oracle_count_match,175856
+millenniumdb,221,reuse,oracle_count_match,175856
+jena,221,reuse,oracle_count_match,175856
+neo4j,221,run,reviewed compact Cypher,175856
+pathrex-old,221,run,version comparison,175856
+pathrex,223,run,version comparison,120963
+rpqmatrix,223,run,fixed matrix driver,120963
+rpqmatrixGB,223,reuse,oracle_count_match,120963
+ring,223,reuse,oracle_count_match,120963
+larpq,223,reuse,oracle_count_match,120963
+postgres,223,reuse,oracle_count_match,120963
+duckdb,223,reuse,oracle_count_match,120963
+millenniumdb,223,reuse,oracle_count_match,120963
+jena,223,reuse,oracle_count_match,120963
+neo4j,223,run,reviewed compact Cypher,120963
+pathrex-old,223,run,version comparison,120963
+pathrex,224,run,version comparison,1044293
+rpqmatrix,224,run,fixed matrix driver,1044293
+rpqmatrixGB,224,reuse,oracle_count_match,1044293
+ring,224,reuse,recovered,1044293
+larpq,224,reuse,oracle_count_match,1044293
+postgres,224,reuse,oracle_count_match,1044293
+duckdb,224,reuse,oracle_count_match,1044293
+millenniumdb,224,reuse,oracle_count_match,1044293
+jena,224,reuse,oracle_count_match,1044293
+neo4j,224,run,reviewed compact Cypher,1044293
+pathrex-old,224,run,version comparison,1044293
+pathrex,225,run,version comparison,515234
+rpqmatrix,225,run,fixed matrix driver,515234
+rpqmatrixGB,225,reuse,oracle_count_match,515234
+ring,225,reuse,oracle_count_match,515234
+larpq,225,reuse,oracle_count_match,515234
+postgres,225,reuse,oracle_count_match,515234
+duckdb,225,reuse,oracle_count_match,515234
+millenniumdb,225,reuse,oracle_count_match,515234
+jena,225,reuse,oracle_count_match,515234
+neo4j,225,run,reviewed compact Cypher,515234
+pathrex-old,225,run,version comparison,515234
+pathrex,226,run,version comparison,346494
+rpqmatrix,226,run,fixed matrix driver,346494
+rpqmatrixGB,226,reuse,oracle_count_match,346494
+ring,226,reuse,oracle_count_match,346494
+larpq,226,reuse,oracle_count_match,346494
+postgres,226,reuse,oracle_count_match,346494
+duckdb,226,reuse,oracle_count_match,346494
+millenniumdb,226,reuse,oracle_count_match,346494
+jena,226,reuse,oracle_count_match,346494
+neo4j,226,run,reviewed compact Cypher,346494
+pathrex-old,226,run,version comparison,346494
+pathrex,227,run,version comparison,110668
+rpqmatrix,227,run,fixed matrix driver,110668
+rpqmatrixGB,227,reuse,oracle_count_match,110668
+ring,227,reuse,oracle_count_match,110668
+larpq,227,reuse,oracle_count_match,110668
+postgres,227,reuse,oracle_count_match,110668
+duckdb,227,reuse,oracle_count_match,110668
+millenniumdb,227,reuse,oracle_count_match,110668
+jena,227,reuse,oracle_count_match,110668
+neo4j,227,run,reviewed compact Cypher,110668
+pathrex-old,227,run,version comparison,110668
+pathrex,228,run,version comparison,1246249
+rpqmatrix,228,run,fixed matrix driver,1246249
+rpqmatrixGB,228,reuse,oracle_count_match,1246249
+ring,228,reuse,recovered,1246249
+larpq,228,reuse,oracle_count_match,1246249
+postgres,228,reuse,oracle_count_match,1246249
+duckdb,228,reuse,oracle_count_match,1246249
+millenniumdb,228,reuse,oracle_count_match,1246249
+jena,228,reuse,oracle_count_match,1246249
+neo4j,228,run,reviewed compact Cypher,1246249
+pathrex-old,228,run,version comparison,1246249
+pathrex,229,run,version comparison,330263
+rpqmatrix,229,run,fixed matrix driver,330263
+rpqmatrixGB,229,reuse,oracle_count_match,330263
+ring,229,reuse,oracle_count_match,330263
+larpq,229,reuse,oracle_count_match,330263
+postgres,229,reuse,oracle_count_match,330263
+duckdb,229,reuse,oracle_count_match,330263
+millenniumdb,229,reuse,oracle_count_match,330263
+jena,229,reuse,oracle_count_match,330263
+neo4j,229,run,reviewed compact Cypher,330263
+pathrex-old,229,run,version comparison,330263
+pathrex,230,run,version comparison,10634
+rpqmatrix,230,run,fixed matrix driver,10634
+rpqmatrixGB,230,reuse,oracle_count_match,10634
+ring,230,reuse,oracle_count_match,10634
+larpq,230,reuse,oracle_count_match,10634
+postgres,230,reuse,oracle_count_match,10634
+duckdb,230,reuse,oracle_count_match,10634
+millenniumdb,230,reuse,oracle_count_match,10634
+jena,230,reuse,oracle_count_match,10634
+neo4j,230,run,reviewed compact Cypher,10634
+pathrex-old,230,run,version comparison,10634
+pathrex,231,run,version comparison,707921
+rpqmatrix,231,run,fixed matrix driver,707921
+rpqmatrixGB,231,reuse,oracle_count_match,707921
+ring,231,reuse,oracle_count_match,707921
+larpq,231,reuse,oracle_count_match,707921
+postgres,231,reuse,oracle_count_match,707921
+duckdb,231,reuse,oracle_count_match,707921
+millenniumdb,231,reuse,oracle_count_match,707921
+jena,231,reuse,oracle_count_match,707921
+neo4j,231,run,reviewed compact Cypher,707921
+pathrex-old,231,run,version comparison,707921
+pathrex,233,run,version comparison,137062
+rpqmatrix,233,run,fixed matrix driver,137062
+rpqmatrixGB,233,reuse,oracle_count_match,137062
+ring,233,reuse,oracle_count_match,137062
+larpq,233,reuse,oracle_count_match,137062
+postgres,233,reuse,oracle_count_match,137062
+duckdb,233,reuse,oracle_count_match,137062
+millenniumdb,233,reuse,oracle_count_match,137062
+jena,233,reuse,oracle_count_match,137062
+neo4j,233,run,reviewed compact Cypher,137062
+pathrex-old,233,run,version comparison,137062
+pathrex,309,run,version comparison,42300
+rpqmatrix,309,run,fixed matrix driver,42300
+rpqmatrixGB,309,reuse,oracle_count_match,42300
+ring,309,reuse,oracle_count_match,42300
+larpq,309,reuse,oracle_count_match,42300
+postgres,309,reuse,oracle_count_match,42300
+duckdb,309,reuse,oracle_count_match,42300
+millenniumdb,309,reuse,oracle_count_match,42300
+jena,309,reuse,oracle_count_match,42300
+neo4j,309,run,error,42300
+pathrex-old,309,run,version comparison,42300
+pathrex,310,run,version comparison,89382
+rpqmatrix,310,run,fixed matrix driver,89382
+rpqmatrixGB,310,reuse,oracle_count_match,89382
+ring,310,reuse,oracle_count_match,89382
+larpq,310,reuse,oracle_count_match,89382
+postgres,310,reuse,oracle_count_match,89382
+duckdb,310,reuse,oracle_count_match,89382
+millenniumdb,310,reuse,oracle_count_match,89382
+jena,310,reuse,oracle_count_match,89382
+neo4j,310,run,error,89382
+pathrex-old,310,run,version comparison,89382
+pathrex,311,run,version comparison,781474
+rpqmatrix,311,run,fixed matrix driver,781474
+rpqmatrixGB,311,reuse,oracle_count_match,781474
+ring,311,reuse,oracle_count_match,781474
+larpq,311,reuse,oracle_count_match,781474
+postgres,311,run,error,781474
+duckdb,311,reuse,oracle_count_match,781474
+millenniumdb,311,run,error,781474
+jena,311,reuse,oracle_count_match,781474
+neo4j,311,run,error,781474
+pathrex-old,311,run,version comparison,781474
+pathrex,312,run,version comparison,57781
+rpqmatrix,312,run,fixed matrix driver,57781
+rpqmatrixGB,312,reuse,oracle_count_match,57781
+ring,312,reuse,oracle_count_match,57781
+larpq,312,reuse,oracle_count_match,57781
+postgres,312,reuse,oracle_count_match,57781
+duckdb,312,reuse,oracle_count_match,57781
+millenniumdb,312,reuse,oracle_count_match,57781
+jena,312,reuse,oracle_count_match,57781
+neo4j,312,reuse,oracle_count_match,57781
+pathrex-old,312,run,version comparison,57781
+pathrex,313,run,version comparison,260595
+rpqmatrix,313,run,fixed matrix driver,260595
+rpqmatrixGB,313,reuse,oracle_count_match,260595
+ring,313,reuse,oracle_count_match,260595
+larpq,313,reuse,oracle_count_match,260595
+postgres,313,reuse,oracle_count_match,260595
+duckdb,313,reuse,oracle_count_match,260595
+millenniumdb,313,reuse,oracle_count_match,260595
+jena,313,reuse,oracle_count_match,260595
+neo4j,313,run,error,260595
+pathrex-old,313,run,version comparison,260595
+pathrex,314,run,version comparison,291589
+rpqmatrix,314,run,fixed matrix driver,291589
+rpqmatrixGB,314,reuse,oracle_count_match,291589
+ring,314,reuse,oracle_count_match,291589
+larpq,314,reuse,oracle_count_match,291589
+postgres,314,reuse,oracle_count_match,291589
+duckdb,314,reuse,oracle_count_match,291589
+millenniumdb,314,reuse,oracle_count_match,291589
+jena,314,reuse,oracle_count_match,291589
+neo4j,314,run,reviewed compact Cypher,291589
+pathrex-old,314,run,version comparison,291589
+pathrex,315,run,version comparison,246825
+rpqmatrix,315,run,fixed matrix driver,246825
+rpqmatrixGB,315,reuse,oracle_count_match,246825
+ring,315,reuse,oracle_count_match,246825
+larpq,315,reuse,oracle_count_match,246825
+postgres,315,reuse,oracle_count_match,246825
+duckdb,315,reuse,oracle_count_match,246825
+millenniumdb,315,reuse,oracle_count_match,246825
+jena,315,reuse,oracle_count_match,246825
+neo4j,315,run,reviewed compact Cypher,246825
+pathrex-old,315,run,version comparison,246825
+pathrex,323,run,version comparison,128
+rpqmatrix,323,run,fixed matrix driver,128
+rpqmatrixGB,323,reuse,oracle_count_match,128
+ring,323,reuse,oracle_count_match,128
+larpq,323,reuse,oracle_count_match,128
+postgres,323,reuse,oracle_count_match,128
+duckdb,323,reuse,oracle_count_match,128
+millenniumdb,323,reuse,oracle_count_match,128
+jena,323,reuse,oracle_count_match,128
+neo4j,323,run,reviewed compact Cypher,128
+pathrex-old,323,run,version comparison,128
+pathrex,324,run,version comparison,959
+rpqmatrix,324,run,fixed matrix driver,959
+rpqmatrixGB,324,reuse,oracle_count_match,959
+ring,324,reuse,oracle_count_match,959
+larpq,324,reuse,oracle_count_match,959
+postgres,324,reuse,oracle_count_match,959
+duckdb,324,reuse,oracle_count_match,959
+millenniumdb,324,reuse,oracle_count_match,959
+jena,324,reuse,oracle_count_match,959
+neo4j,324,run,reviewed compact Cypher,959
+pathrex-old,324,run,version comparison,959
+pathrex,359,run,version comparison,192
+rpqmatrix,359,run,fixed matrix driver,192
+rpqmatrixGB,359,reuse,oracle_count_match,192
+ring,359,reuse,oracle_count_match,192
+larpq,359,reuse,oracle_count_match,192
+postgres,359,reuse,oracle_count_match,192
+duckdb,359,reuse,oracle_count_match,192
+millenniumdb,359,reuse,oracle_count_match,192
+jena,359,reuse,oracle_count_match,192
+neo4j,359,run,reviewed compact Cypher,192
+pathrex-old,359,run,version comparison,192
+pathrex,360,run,version comparison,10047
+rpqmatrix,360,run,fixed matrix driver,10047
+rpqmatrixGB,360,reuse,oracle_count_match,10047
+ring,360,reuse,oracle_count_match,10047
+larpq,360,reuse,oracle_count_match,10047
+postgres,360,reuse,oracle_count_match,10047
+duckdb,360,reuse,oracle_count_match,10047
+millenniumdb,360,reuse,oracle_count_match,10047
+jena,360,reuse,oracle_count_match,10047
+neo4j,360,run,reviewed compact Cypher,10047
+pathrex-old,360,run,version comparison,10047
+pathrex,361,run,version comparison,14707
+rpqmatrix,361,run,fixed matrix driver,14707
+rpqmatrixGB,361,reuse,oracle_count_match,14707
+ring,361,reuse,oracle_count_match,14707
+larpq,361,reuse,oracle_count_match,14707
+postgres,361,reuse,oracle_count_match,14707
+duckdb,361,reuse,oracle_count_match,14707
+millenniumdb,361,reuse,oracle_count_match,14707
+jena,361,reuse,oracle_count_match,14707
+neo4j,361,run,reviewed compact Cypher,14707
+pathrex-old,361,run,version comparison,14707
+pathrex,362,run,version comparison,1704
+rpqmatrix,362,run,fixed matrix driver,1704
+rpqmatrixGB,362,reuse,oracle_count_match,1704
+ring,362,reuse,oracle_count_match,1704
+larpq,362,reuse,oracle_count_match,1704
+postgres,362,reuse,oracle_count_match,1704
+duckdb,362,reuse,oracle_count_match,1704
+millenniumdb,362,reuse,oracle_count_match,1704
+jena,362,reuse,oracle_count_match,1704
+neo4j,362,run,reviewed compact Cypher,1704
+pathrex-old,362,run,version comparison,1704
+pathrex,421,run,version comparison,877571
+rpqmatrix,421,run,fixed matrix driver,877571
+rpqmatrixGB,421,reuse,oracle_count_match,877571
+ring,421,reuse,oracle_count_match,877571
+larpq,421,reuse,oracle_count_match,877571
+postgres,421,reuse,oracle_count_match,877571
+duckdb,421,reuse,oracle_count_match,877571
+millenniumdb,421,reuse,oracle_count_match,877571
+jena,421,reuse,oracle_count_match,877571
+neo4j,421,run,error,877571
+pathrex-old,421,run,version comparison,877571
+pathrex,424,run,version comparison,78689
+rpqmatrix,424,run,fixed matrix driver,78689
+rpqmatrixGB,424,reuse,oracle_count_match,78689
+ring,424,reuse,oracle_count_match,78689
+larpq,424,reuse,oracle_count_match,78689
+postgres,424,reuse,oracle_count_match,78689
+duckdb,424,reuse,oracle_count_match,78689
+millenniumdb,424,reuse,oracle_count_match,78689
+jena,424,reuse,oracle_count_match,78689
+neo4j,424,run,reviewed compact Cypher,78689
+pathrex-old,424,run,version comparison,78689
+pathrex,425,run,version comparison,38715
+rpqmatrix,425,run,fixed matrix driver,38715
+rpqmatrixGB,425,reuse,oracle_count_match,38715
+ring,425,reuse,oracle_count_match,38715
+larpq,425,reuse,oracle_count_match,38715
+postgres,425,reuse,oracle_count_match,38715
+duckdb,425,reuse,oracle_count_match,38715
+millenniumdb,425,reuse,oracle_count_match,38715
+jena,425,reuse,oracle_count_match,38715
+neo4j,425,run,reviewed compact Cypher,38715
+pathrex-old,425,run,version comparison,38715
+pathrex,453,run,version comparison,471980
+rpqmatrix,453,run,fixed matrix driver,471980
+rpqmatrixGB,453,reuse,oracle_count_match,471980
+ring,453,reuse,oracle_count_match,471980
+larpq,453,reuse,oracle_count_match,471980
+postgres,453,reuse,oracle_count_match,471980
+duckdb,453,reuse,oracle_count_match,471980
+millenniumdb,453,reuse,oracle_count_match,471980
+jena,453,reuse,oracle_count_match,471980
+neo4j,453,run,reviewed compact Cypher,471980
+pathrex-old,453,run,version comparison,471980
+pathrex,454,run,version comparison,187488
+rpqmatrix,454,run,fixed matrix driver,187488
+rpqmatrixGB,454,reuse,oracle_count_match,187488
+ring,454,reuse,oracle_count_match,187488
+larpq,454,reuse,oracle_count_match,187488
+postgres,454,reuse,oracle_count_match,187488
+duckdb,454,reuse,oracle_count_match,187488
+millenniumdb,454,reuse,oracle_count_match,187488
+jena,454,reuse,oracle_count_match,187488
+neo4j,454,run,reviewed compact Cypher,187488
+pathrex-old,454,run,version comparison,187488
+pathrex,455,run,version comparison,623
+rpqmatrix,455,run,fixed matrix driver,623
+rpqmatrixGB,455,reuse,oracle_count_match,623
+ring,455,reuse,oracle_count_match,623
+larpq,455,reuse,oracle_count_match,623
+postgres,455,reuse,oracle_count_match,623
+duckdb,455,reuse,oracle_count_match,623
+millenniumdb,455,reuse,oracle_count_match,623
+jena,455,reuse,oracle_count_match,623
+neo4j,455,run,reviewed compact Cypher,623
+pathrex-old,455,run,version comparison,623
+pathrex,456,run,version comparison,6603
+rpqmatrix,456,run,fixed matrix driver,6603
+rpqmatrixGB,456,reuse,oracle_count_match,6603
+ring,456,reuse,oracle_count_match,6603
+larpq,456,reuse,oracle_count_match,6603
+postgres,456,reuse,oracle_count_match,6603
+duckdb,456,reuse,oracle_count_match,6603
+millenniumdb,456,reuse,oracle_count_match,6603
+jena,456,reuse,oracle_count_match,6603
+neo4j,456,run,reviewed compact Cypher,6603
+pathrex-old,456,run,version comparison,6603
+pathrex,457,run,version comparison,54309
+rpqmatrix,457,run,fixed matrix driver,54309
+rpqmatrixGB,457,reuse,oracle_count_match,54309
+ring,457,reuse,oracle_count_match,54309
+larpq,457,reuse,oracle_count_match,54309
+postgres,457,reuse,oracle_count_match,54309
+duckdb,457,reuse,oracle_count_match,54309
+millenniumdb,457,reuse,oracle_count_match,54309
+jena,457,reuse,oracle_count_match,54309
+neo4j,457,run,reviewed compact Cypher,54309
+pathrex-old,457,run,version comparison,54309
+pathrex,458,run,version comparison,2312241
+rpqmatrix,458,run,fixed matrix driver,2312241
+rpqmatrixGB,458,reuse,oracle_count_match,2312241
+ring,458,reuse,recovered,2312241
+larpq,458,reuse,oracle_count_match,2312241
+postgres,458,reuse,oracle_count_match,2312241
+duckdb,458,reuse,oracle_count_match,2312241
+millenniumdb,458,reuse,oracle_count_match,2312241
+jena,458,reuse,oracle_count_match,2312241
+neo4j,458,run,reviewed compact Cypher,2312241
+pathrex-old,458,run,version comparison,2312241
+pathrex,459,run,version comparison,907443
+rpqmatrix,459,run,fixed matrix driver,907443
+rpqmatrixGB,459,reuse,oracle_count_match,907443
+ring,459,reuse,oracle_count_match,907443
+larpq,459,reuse,oracle_count_match,907443
+postgres,459,reuse,oracle_count_match,907443
+duckdb,459,reuse,oracle_count_match,907443
+millenniumdb,459,reuse,oracle_count_match,907443
+jena,459,reuse,oracle_count_match,907443
+neo4j,459,run,reviewed compact Cypher,907443
+pathrex-old,459,run,version comparison,907443
+pathrex,460,run,version comparison,58404
+rpqmatrix,460,run,fixed matrix driver,58404
+rpqmatrixGB,460,reuse,oracle_count_match,58404
+ring,460,reuse,oracle_count_match,58404
+larpq,460,reuse,oracle_count_match,58404
+postgres,460,reuse,oracle_count_match,58404
+duckdb,460,reuse,oracle_count_match,58404
+millenniumdb,460,reuse,oracle_count_match,58404
+jena,460,reuse,oracle_count_match,58404
+neo4j,460,run,reviewed compact Cypher,58404
+pathrex-old,460,run,version comparison,58404
+pathrex,461,run,version comparison,323338
+rpqmatrix,461,run,fixed matrix driver,323338
+rpqmatrixGB,461,reuse,oracle_count_match,323338
+ring,461,reuse,oracle_count_match,323338
+larpq,461,reuse,oracle_count_match,323338
+postgres,461,reuse,oracle_count_match,323338
+duckdb,461,reuse,oracle_count_match,323338
+millenniumdb,461,reuse,oracle_count_match,323338
+jena,461,reuse,oracle_count_match,323338
+neo4j,461,run,reviewed compact Cypher,323338
+pathrex-old,461,run,version comparison,323338
+pathrex,462,run,version comparison,114246
+rpqmatrix,462,run,fixed matrix driver,114246
+rpqmatrixGB,462,reuse,oracle_count_match,114246
+ring,462,reuse,oracle_count_match,114246
+larpq,462,reuse,oracle_count_match,114246
+postgres,462,reuse,oracle_count_match,114246
+duckdb,462,reuse,oracle_count_match,114246
+millenniumdb,462,reuse,oracle_count_match,114246
+jena,462,reuse,oracle_count_match,114246
+neo4j,462,run,reviewed compact Cypher,114246
+pathrex-old,462,run,version comparison,114246
+pathrex,463,run,version comparison,332244
+rpqmatrix,463,run,fixed matrix driver,332244
+rpqmatrixGB,463,reuse,oracle_count_match,332244
+ring,463,reuse,oracle_count_match,332244
+larpq,463,reuse,oracle_count_match,332244
+postgres,463,reuse,oracle_count_match,332244
+duckdb,463,reuse,oracle_count_match,332244
+millenniumdb,463,reuse,oracle_count_match,332244
+jena,463,reuse,oracle_count_match,332244
+neo4j,463,run,reviewed compact Cypher,332244
+pathrex-old,463,run,version comparison,332244
+pathrex,464,run,version comparison,10728036
+rpqmatrix,464,run,fixed matrix driver,10728036
+rpqmatrixGB,464,reuse,oracle_count_match,10728036
+ring,464,reuse,recovered,10728036
+larpq,464,reuse,oracle_count_match,10728036
+postgres,464,reuse,oracle_count_match,10728036
+duckdb,464,reuse,oracle_count_match,10728036
+millenniumdb,464,reuse,oracle_count_match,10728036
+jena,464,reuse,oracle_count_match,10728036
+neo4j,464,run,reviewed compact Cypher,10728036
+pathrex-old,464,run,version comparison,10728036
+pathrex,465,run,version comparison,250
+rpqmatrix,465,run,fixed matrix driver,250
+rpqmatrixGB,465,reuse,oracle_count_match,250
+ring,465,reuse,oracle_count_match,250
+larpq,465,reuse,oracle_count_match,250
+postgres,465,reuse,oracle_count_match,250
+duckdb,465,reuse,oracle_count_match,250
+millenniumdb,465,reuse,oracle_count_match,250
+jena,465,reuse,oracle_count_match,250
+neo4j,465,run,reviewed compact Cypher,250
+pathrex-old,465,run,version comparison,250
+pathrex,466,run,version comparison,3172
+rpqmatrix,466,run,fixed matrix driver,3172
+rpqmatrixGB,466,reuse,oracle_count_match,3172
+ring,466,reuse,oracle_count_match,3172
+larpq,466,reuse,oracle_count_match,3172
+postgres,466,reuse,oracle_count_match,3172
+duckdb,466,reuse,oracle_count_match,3172
+millenniumdb,466,reuse,oracle_count_match,3172
+jena,466,reuse,oracle_count_match,3172
+neo4j,466,run,reviewed compact Cypher,3172
+pathrex-old,466,run,version comparison,3172
+pathrex,467,run,version comparison,40641
+rpqmatrix,467,run,fixed matrix driver,40641
+rpqmatrixGB,467,reuse,oracle_count_match,40641
+ring,467,reuse,oracle_count_match,40641
+larpq,467,reuse,oracle_count_match,40641
+postgres,467,reuse,oracle_count_match,40641
+duckdb,467,reuse,oracle_count_match,40641
+millenniumdb,467,reuse,oracle_count_match,40641
+jena,467,reuse,oracle_count_match,40641
+neo4j,467,run,reviewed compact Cypher,40641
+pathrex-old,467,run,version comparison,40641
+pathrex,468,run,version comparison,75658
+rpqmatrix,468,run,fixed matrix driver,75658
+rpqmatrixGB,468,reuse,oracle_count_match,75658
+ring,468,reuse,oracle_count_match,75658
+larpq,468,reuse,oracle_count_match,75658
+postgres,468,reuse,oracle_count_match,75658
+duckdb,468,reuse,oracle_count_match,75658
+millenniumdb,468,reuse,oracle_count_match,75658
+jena,468,reuse,oracle_count_match,75658
+neo4j,468,run,reviewed compact Cypher,75658
+pathrex-old,468,run,version comparison,75658
+pathrex,469,run,version comparison,25297
+rpqmatrix,469,run,fixed matrix driver,25297
+rpqmatrixGB,469,reuse,oracle_count_match,25297
+ring,469,reuse,oracle_count_match,25297
+larpq,469,reuse,oracle_count_match,25297
+postgres,469,reuse,oracle_count_match,25297
+duckdb,469,reuse,oracle_count_match,25297
+millenniumdb,469,reuse,oracle_count_match,25297
+jena,469,reuse,oracle_count_match,25297
+neo4j,469,run,reviewed compact Cypher,25297
+pathrex-old,469,run,version comparison,25297
+pathrex,470,run,version comparison,372911
+rpqmatrix,470,run,fixed matrix driver,372911
+rpqmatrixGB,470,reuse,oracle_count_match,372911
+ring,470,reuse,oracle_count_match,372911
+larpq,470,reuse,oracle_count_match,372911
+postgres,470,reuse,oracle_count_match,372911
+duckdb,470,reuse,oracle_count_match,372911
+millenniumdb,470,reuse,oracle_count_match,372911
+jena,470,reuse,oracle_count_match,372911
+neo4j,470,run,reviewed compact Cypher,372911
+pathrex-old,470,run,version comparison,372911
+pathrex,471,run,version comparison,19764
+rpqmatrix,471,run,fixed matrix driver,19764
+rpqmatrixGB,471,reuse,oracle_count_match,19764
+ring,471,reuse,oracle_count_match,19764
+larpq,471,reuse,oracle_count_match,19764
+postgres,471,reuse,oracle_count_match,19764
+duckdb,471,reuse,oracle_count_match,19764
+millenniumdb,471,reuse,oracle_count_match,19764
+jena,471,reuse,oracle_count_match,19764
+neo4j,471,run,reviewed compact Cypher,19764
+pathrex-old,471,run,version comparison,19764
+pathrex,472,run,version comparison,37325506
+rpqmatrix,472,run,fixed matrix driver,37325506
+rpqmatrixGB,472,reuse,oracle_count_match,37325506
+ring,472,reuse,recovered,37325506
+larpq,472,reuse,oracle_count_match,37325506
+postgres,472,reuse,oracle_count_match,37325506
+duckdb,472,reuse,oracle_count_match,37325506
+millenniumdb,472,run,error,37325506
+jena,472,reuse,oracle_count_match,37325506
+neo4j,472,run,reviewed compact Cypher,37325506
+pathrex-old,472,run,version comparison,37325506
+pathrex,473,run,version comparison,412629
+rpqmatrix,473,run,fixed matrix driver,412629
+rpqmatrixGB,473,reuse,oracle_count_match,412629
+ring,473,reuse,oracle_count_match,412629
+larpq,473,reuse,oracle_count_match,412629
+postgres,473,reuse,oracle_count_match,412629
+duckdb,473,reuse,oracle_count_match,412629
+millenniumdb,473,reuse,oracle_count_match,412629
+jena,473,reuse,oracle_count_match,412629
+neo4j,473,run,reviewed compact Cypher,412629
+pathrex-old,473,run,version comparison,412629
+pathrex,474,run,version comparison,4
+rpqmatrix,474,run,fixed matrix driver,4
+rpqmatrixGB,474,reuse,oracle_count_match,4
+ring,474,reuse,oracle_count_match,4
+larpq,474,reuse,oracle_count_match,4
+postgres,474,reuse,oracle_count_match,4
+duckdb,474,reuse,oracle_count_match,4
+millenniumdb,474,reuse,oracle_count_match,4
+jena,474,reuse,oracle_count_match,4
+neo4j,474,run,reviewed compact Cypher,4
+pathrex-old,474,run,version comparison,4
+pathrex,475,run,version comparison,1389450
+rpqmatrix,475,run,fixed matrix driver,1389450
+rpqmatrixGB,475,reuse,oracle_count_match,1389450
+ring,475,reuse,recovered,1389450
+larpq,475,reuse,oracle_count_match,1389450
+postgres,475,reuse,oracle_count_match,1389450
+duckdb,475,reuse,oracle_count_match,1389450
+millenniumdb,475,reuse,oracle_count_match,1389450
+jena,475,reuse,oracle_count_match,1389450
+neo4j,475,run,reviewed compact Cypher,1389450
+pathrex-old,475,run,version comparison,1389450
+pathrex,476,run,version comparison,3849
+rpqmatrix,476,run,fixed matrix driver,3849
+rpqmatrixGB,476,reuse,oracle_count_match,3849
+ring,476,reuse,oracle_count_match,3849
+larpq,476,reuse,oracle_count_match,3849
+postgres,476,reuse,oracle_count_match,3849
+duckdb,476,reuse,oracle_count_match,3849
+millenniumdb,476,reuse,oracle_count_match,3849
+jena,476,reuse,oracle_count_match,3849
+neo4j,476,run,reviewed compact Cypher,3849
+pathrex-old,476,run,version comparison,3849
+pathrex,477,run,version comparison,720660
+rpqmatrix,477,run,fixed matrix driver,720660
+rpqmatrixGB,477,reuse,oracle_count_match,720660
+ring,477,reuse,oracle_count_match,720660
+larpq,477,reuse,oracle_count_match,720660
+postgres,477,reuse,oracle_count_match,720660
+duckdb,477,reuse,oracle_count_match,720660
+millenniumdb,477,reuse,oracle_count_match,720660
+jena,477,reuse,oracle_count_match,720660
+neo4j,477,run,reviewed compact Cypher,720660
+pathrex-old,477,run,version comparison,720660
+pathrex,478,run,version comparison,7072
+rpqmatrix,478,run,fixed matrix driver,7072
+rpqmatrixGB,478,reuse,oracle_count_match,7072
+ring,478,reuse,oracle_count_match,7072
+larpq,478,reuse,oracle_count_match,7072
+postgres,478,reuse,oracle_count_match,7072
+duckdb,478,reuse,oracle_count_match,7072
+millenniumdb,478,reuse,oracle_count_match,7072
+jena,478,reuse,oracle_count_match,7072
+neo4j,478,run,reviewed compact Cypher,7072
+pathrex-old,478,run,version comparison,7072
+pathrex,479,run,version comparison,196991
+rpqmatrix,479,run,fixed matrix driver,196991
+rpqmatrixGB,479,reuse,oracle_count_match,196991
+ring,479,reuse,oracle_count_match,196991
+larpq,479,reuse,oracle_count_match,196991
+postgres,479,reuse,oracle_count_match,196991
+duckdb,479,reuse,oracle_count_match,196991
+millenniumdb,479,reuse,oracle_count_match,196991
+jena,479,reuse,oracle_count_match,196991
+neo4j,479,run,reviewed compact Cypher,196991
+pathrex-old,479,run,version comparison,196991
+pathrex,480,run,version comparison,1407164
+rpqmatrix,480,run,fixed matrix driver,1407164
+rpqmatrixGB,480,reuse,oracle_count_match,1407164
+ring,480,reuse,recovered,1407164
+larpq,480,reuse,oracle_count_match,1407164
+postgres,480,reuse,oracle_count_match,1407164
+duckdb,480,reuse,oracle_count_match,1407164
+millenniumdb,480,reuse,oracle_count_match,1407164
+jena,480,reuse,oracle_count_match,1407164
+neo4j,480,run,reviewed compact Cypher,1407164
+pathrex-old,480,run,version comparison,1407164
+pathrex,482,run,version comparison,15674
+rpqmatrix,482,run,fixed matrix driver,15674
+rpqmatrixGB,482,reuse,oracle_count_match,15674
+ring,482,reuse,oracle_count_match,15674
+larpq,482,reuse,oracle_count_match,15674
+postgres,482,reuse,oracle_count_match,15674
+duckdb,482,reuse,oracle_count_match,15674
+millenniumdb,482,reuse,oracle_count_match,15674
+jena,482,reuse,oracle_count_match,15674
+neo4j,482,run,reviewed compact Cypher,15674
+pathrex-old,482,run,version comparison,15674
+pathrex,483,run,version comparison,2482606
+rpqmatrix,483,run,fixed matrix driver,2482606
+rpqmatrixGB,483,reuse,oracle_count_match,2482606
+ring,483,reuse,recovered,2482606
+larpq,483,reuse,oracle_count_match,2482606
+postgres,483,reuse,oracle_count_match,2482606
+duckdb,483,reuse,oracle_count_match,2482606
+millenniumdb,483,reuse,oracle_count_match,2482606
+jena,483,reuse,oracle_count_match,2482606
+neo4j,483,run,reviewed compact Cypher,2482606
+pathrex-old,483,run,version comparison,2482606
+pathrex,484,run,version comparison,34
+rpqmatrix,484,run,fixed matrix driver,34
+rpqmatrixGB,484,reuse,oracle_count_match,34
+ring,484,reuse,oracle_count_match,34
+larpq,484,reuse,oracle_count_match,34
+postgres,484,reuse,oracle_count_match,34
+duckdb,484,reuse,oracle_count_match,34
+millenniumdb,484,reuse,oracle_count_match,34
+jena,484,reuse,oracle_count_match,34
+neo4j,484,run,reviewed compact Cypher,34
+pathrex-old,484,run,version comparison,34
+pathrex,485,run,version comparison,14950
+rpqmatrix,485,run,fixed matrix driver,14950
+rpqmatrixGB,485,reuse,oracle_count_match,14950
+ring,485,reuse,oracle_count_match,14950
+larpq,485,reuse,oracle_count_match,14950
+postgres,485,reuse,oracle_count_match,14950
+duckdb,485,reuse,oracle_count_match,14950
+millenniumdb,485,reuse,oracle_count_match,14950
+jena,485,reuse,oracle_count_match,14950
+neo4j,485,run,reviewed compact Cypher,14950
+pathrex-old,485,run,version comparison,14950
+pathrex,486,run,version comparison,3223122
+rpqmatrix,486,run,fixed matrix driver,3223122
+rpqmatrixGB,486,reuse,oracle_count_match,3223122
+ring,486,reuse,recovered,3223122
+larpq,486,reuse,oracle_count_match,3223122
+postgres,486,reuse,oracle_count_match,3223122
+duckdb,486,reuse,oracle_count_match,3223122
+millenniumdb,486,reuse,oracle_count_match,3223122
+jena,486,reuse,oracle_count_match,3223122
+neo4j,486,run,reviewed compact Cypher,3223122
+pathrex-old,486,run,version comparison,3223122
+pathrex,487,run,version comparison,1002697
+rpqmatrix,487,run,fixed matrix driver,1002697
+rpqmatrixGB,487,reuse,oracle_count_match,1002697
+ring,487,reuse,recovered,1002697
+larpq,487,reuse,oracle_count_match,1002697
+postgres,487,reuse,oracle_count_match,1002697
+duckdb,487,reuse,oracle_count_match,1002697
+millenniumdb,487,reuse,oracle_count_match,1002697
+jena,487,reuse,oracle_count_match,1002697
+neo4j,487,run,reviewed compact Cypher,1002697
+pathrex-old,487,run,version comparison,1002697
+pathrex,488,run,version comparison,2806245
+rpqmatrix,488,run,fixed matrix driver,2806245
+rpqmatrixGB,488,reuse,oracle_count_match,2806245
+ring,488,reuse,recovered,2806245
+larpq,488,reuse,oracle_count_match,2806245
+postgres,488,reuse,oracle_count_match,2806245
+duckdb,488,reuse,oracle_count_match,2806245
+millenniumdb,488,reuse,oracle_count_match,2806245
+jena,488,reuse,oracle_count_match,2806245
+neo4j,488,run,reviewed compact Cypher,2806245
+pathrex-old,488,run,version comparison,2806245
+pathrex,489,run,version comparison,46544
+rpqmatrix,489,run,fixed matrix driver,46544
+rpqmatrixGB,489,reuse,oracle_count_match,46544
+ring,489,reuse,oracle_count_match,46544
+larpq,489,reuse,oracle_count_match,46544
+postgres,489,reuse,oracle_count_match,46544
+duckdb,489,reuse,oracle_count_match,46544
+millenniumdb,489,reuse,oracle_count_match,46544
+jena,489,reuse,oracle_count_match,46544
+neo4j,489,run,reviewed compact Cypher,46544
+pathrex-old,489,run,version comparison,46544
+pathrex,490,run,version comparison,298949
+rpqmatrix,490,run,fixed matrix driver,298949
+rpqmatrixGB,490,reuse,oracle_count_match,298949
+ring,490,reuse,oracle_count_match,298949
+larpq,490,reuse,oracle_count_match,298949
+postgres,490,reuse,oracle_count_match,298949
+duckdb,490,reuse,oracle_count_match,298949
+millenniumdb,490,reuse,oracle_count_match,298949
+jena,490,reuse,oracle_count_match,298949
+neo4j,490,run,reviewed compact Cypher,298949
+pathrex-old,490,run,version comparison,298949
+pathrex,491,run,version comparison,20625442
+rpqmatrix,491,run,fixed matrix driver,20625442
+rpqmatrixGB,491,reuse,oracle_count_match,20625442
+ring,491,reuse,recovered,20625442
+larpq,491,reuse,oracle_count_match,20625442
+postgres,491,reuse,oracle_count_match,20625442
+duckdb,491,reuse,oracle_count_match,20625442
+millenniumdb,491,reuse,oracle_count_match,20625442
+jena,491,run,error,20625442
+neo4j,491,run,reviewed compact Cypher,20625442
+pathrex-old,491,run,version comparison,20625442
+pathrex,492,run,version comparison,21673
+rpqmatrix,492,run,fixed matrix driver,21673
+rpqmatrixGB,492,reuse,oracle_count_match,21673
+ring,492,reuse,oracle_count_match,21673
+larpq,492,reuse,oracle_count_match,21673
+postgres,492,reuse,oracle_count_match,21673
+duckdb,492,reuse,oracle_count_match,21673
+millenniumdb,492,reuse,oracle_count_match,21673
+jena,492,reuse,oracle_count_match,21673
+neo4j,492,run,reviewed compact Cypher,21673
+pathrex-old,492,run,version comparison,21673
+pathrex,493,run,version comparison,15654
+rpqmatrix,493,run,fixed matrix driver,15654
+rpqmatrixGB,493,reuse,oracle_count_match,15654
+ring,493,reuse,oracle_count_match,15654
+larpq,493,reuse,oracle_count_match,15654
+postgres,493,reuse,oracle_count_match,15654
+duckdb,493,reuse,oracle_count_match,15654
+millenniumdb,493,reuse,oracle_count_match,15654
+jena,493,reuse,oracle_count_match,15654
+neo4j,493,run,reviewed compact Cypher,15654
+pathrex-old,493,run,version comparison,15654
+pathrex,495,run,version comparison,5007
+rpqmatrix,495,run,fixed matrix driver,5007
+rpqmatrixGB,495,reuse,oracle_count_match,5007
+ring,495,reuse,oracle_count_match,5007
+larpq,495,reuse,oracle_count_match,5007
+postgres,495,reuse,oracle_count_match,5007
+duckdb,495,reuse,oracle_count_match,5007
+millenniumdb,495,reuse,oracle_count_match,5007
+jena,495,reuse,oracle_count_match,5007
+neo4j,495,run,reviewed compact Cypher,5007
+pathrex-old,495,run,version comparison,5007
+pathrex,496,run,version comparison,10669
+rpqmatrix,496,run,fixed matrix driver,10669
+rpqmatrixGB,496,reuse,oracle_count_match,10669
+ring,496,reuse,oracle_count_match,10669
+larpq,496,reuse,oracle_count_match,10669
+postgres,496,reuse,oracle_count_match,10669
+duckdb,496,reuse,oracle_count_match,10669
+millenniumdb,496,reuse,oracle_count_match,10669
+jena,496,reuse,oracle_count_match,10669
+neo4j,496,run,reviewed compact Cypher,10669
+pathrex-old,496,run,version comparison,10669
+pathrex,497,run,version comparison,503
+rpqmatrix,497,run,fixed matrix driver,503
+rpqmatrixGB,497,reuse,oracle_count_match,503
+ring,497,reuse,oracle_count_match,503
+larpq,497,reuse,oracle_count_match,503
+postgres,497,reuse,oracle_count_match,503
+duckdb,497,reuse,oracle_count_match,503
+millenniumdb,497,reuse,oracle_count_match,503
+jena,497,reuse,oracle_count_match,503
+neo4j,497,run,reviewed compact Cypher,503
+pathrex-old,497,run,version comparison,503
+pathrex,498,run,version comparison,0
+rpqmatrix,498,run,fixed matrix driver,0
+rpqmatrixGB,498,reuse,oracle_count_match,0
+ring,498,reuse,oracle_count_match,0
+larpq,498,reuse,oracle_count_match,0
+postgres,498,reuse,oracle_count_match,0
+duckdb,498,reuse,oracle_count_match,0
+millenniumdb,498,reuse,oracle_count_match,0
+jena,498,reuse,oracle_count_match,0
+neo4j,498,run,reviewed compact Cypher,0
+pathrex-old,498,run,version comparison,0
+pathrex,499,run,version comparison,1217
+rpqmatrix,499,run,fixed matrix driver,1217
+rpqmatrixGB,499,reuse,oracle_count_match,1217
+ring,499,reuse,oracle_count_match,1217
+larpq,499,reuse,oracle_count_match,1217
+postgres,499,reuse,oracle_count_match,1217
+duckdb,499,reuse,oracle_count_match,1217
+millenniumdb,499,reuse,oracle_count_match,1217
+jena,499,reuse,oracle_count_match,1217
+neo4j,499,run,reviewed compact Cypher,1217
+pathrex-old,499,run,version comparison,1217
+pathrex,500,run,version comparison,217394
+rpqmatrix,500,run,fixed matrix driver,217394
+rpqmatrixGB,500,reuse,oracle_count_match,217394
+ring,500,reuse,oracle_count_match,217394
+larpq,500,reuse,oracle_count_match,217394
+postgres,500,reuse,oracle_count_match,217394
+duckdb,500,reuse,oracle_count_match,217394
+millenniumdb,500,reuse,oracle_count_match,217394
+jena,500,reuse,oracle_count_match,217394
+neo4j,500,run,reviewed compact Cypher,217394
+pathrex-old,500,run,version comparison,217394
+pathrex,501,run,version comparison,9804
+rpqmatrix,501,run,fixed matrix driver,9804
+rpqmatrixGB,501,reuse,oracle_count_match,9804
+ring,501,reuse,oracle_count_match,9804
+larpq,501,reuse,oracle_count_match,9804
+postgres,501,reuse,oracle_count_match,9804
+duckdb,501,reuse,oracle_count_match,9804
+millenniumdb,501,reuse,oracle_count_match,9804
+jena,501,reuse,oracle_count_match,9804
+neo4j,501,run,reviewed compact Cypher,9804
+pathrex-old,501,run,version comparison,9804
+pathrex,502,run,version comparison,38410384
+rpqmatrix,502,run,fixed matrix driver,38410384
+rpqmatrixGB,502,reuse,oracle_count_match,38410384
+ring,502,reuse,recovered,38410384
+larpq,502,reuse,oracle_count_match,38410384
+postgres,502,reuse,oracle_count_match,38410384
+duckdb,502,reuse,oracle_count_match,38410384
+millenniumdb,502,run,error,38410384
+jena,502,reuse,oracle_count_match,38410384
+neo4j,502,run,reviewed compact Cypher,38410384
+pathrex-old,502,run,version comparison,38410384
+pathrex,503,run,version comparison,120157
+rpqmatrix,503,run,fixed matrix driver,120157
+rpqmatrixGB,503,reuse,oracle_count_match,120157
+ring,503,reuse,oracle_count_match,120157
+larpq,503,reuse,oracle_count_match,120157
+postgres,503,reuse,oracle_count_match,120157
+duckdb,503,reuse,oracle_count_match,120157
+millenniumdb,503,reuse,oracle_count_match,120157
+jena,503,reuse,oracle_count_match,120157
+neo4j,503,run,reviewed compact Cypher,120157
+pathrex-old,503,run,version comparison,120157
+pathrex,504,run,version comparison,67395
+rpqmatrix,504,run,fixed matrix driver,67395
+rpqmatrixGB,504,reuse,oracle_count_match,67395
+ring,504,reuse,oracle_count_match,67395
+larpq,504,reuse,oracle_count_match,67395
+postgres,504,reuse,oracle_count_match,67395
+duckdb,504,reuse,oracle_count_match,67395
+millenniumdb,504,reuse,oracle_count_match,67395
+jena,504,reuse,oracle_count_match,67395
+neo4j,504,run,reviewed compact Cypher,67395
+pathrex-old,504,run,version comparison,67395
+pathrex,505,run,version comparison,1
+rpqmatrix,505,run,fixed matrix driver,1
+rpqmatrixGB,505,reuse,oracle_count_match,1
+ring,505,reuse,oracle_count_match,1
+larpq,505,reuse,oracle_count_match,1
+postgres,505,reuse,oracle_count_match,1
+duckdb,505,reuse,oracle_count_match,1
+millenniumdb,505,reuse,oracle_count_match,1
+jena,505,reuse,oracle_count_match,1
+neo4j,505,run,reviewed compact Cypher,1
+pathrex-old,505,run,version comparison,1
+pathrex,506,run,version comparison,4606
+rpqmatrix,506,run,fixed matrix driver,4606
+rpqmatrixGB,506,reuse,oracle_count_match,4606
+ring,506,reuse,oracle_count_match,4606
+larpq,506,reuse,oracle_count_match,4606
+postgres,506,reuse,oracle_count_match,4606
+duckdb,506,reuse,oracle_count_match,4606
+millenniumdb,506,reuse,oracle_count_match,4606
+jena,506,reuse,oracle_count_match,4606
+neo4j,506,run,reviewed compact Cypher,4606
+pathrex-old,506,run,version comparison,4606
+pathrex,507,run,version comparison,13685
+rpqmatrix,507,run,fixed matrix driver,13685
+rpqmatrixGB,507,reuse,oracle_count_match,13685
+ring,507,reuse,oracle_count_match,13685
+larpq,507,reuse,oracle_count_match,13685
+postgres,507,reuse,oracle_count_match,13685
+duckdb,507,reuse,oracle_count_match,13685
+millenniumdb,507,reuse,oracle_count_match,13685
+jena,507,reuse,oracle_count_match,13685
+neo4j,507,run,reviewed compact Cypher,13685
+pathrex-old,507,run,version comparison,13685
+pathrex,508,run,version comparison,304233
+rpqmatrix,508,run,fixed matrix driver,304233
+rpqmatrixGB,508,reuse,oracle_count_match,304233
+ring,508,reuse,oracle_count_match,304233
+larpq,508,reuse,oracle_count_match,304233
+postgres,508,reuse,oracle_count_match,304233
+duckdb,508,reuse,oracle_count_match,304233
+millenniumdb,508,reuse,oracle_count_match,304233
+jena,508,reuse,oracle_count_match,304233
+neo4j,508,run,reviewed compact Cypher,304233
+pathrex-old,508,run,version comparison,304233
+pathrex,509,run,version comparison,44
+rpqmatrix,509,run,fixed matrix driver,44
+rpqmatrixGB,509,reuse,oracle_count_match,44
+ring,509,reuse,oracle_count_match,44
+larpq,509,reuse,oracle_count_match,44
+postgres,509,reuse,oracle_count_match,44
+duckdb,509,reuse,oracle_count_match,44
+millenniumdb,509,reuse,oracle_count_match,44
+jena,509,reuse,oracle_count_match,44
+neo4j,509,run,reviewed compact Cypher,44
+pathrex-old,509,run,version comparison,44
+pathrex,510,run,version comparison,7431
+rpqmatrix,510,run,fixed matrix driver,7431
+rpqmatrixGB,510,reuse,oracle_count_match,7431
+ring,510,reuse,oracle_count_match,7431
+larpq,510,reuse,oracle_count_match,7431
+postgres,510,reuse,oracle_count_match,7431
+duckdb,510,reuse,oracle_count_match,7431
+millenniumdb,510,reuse,oracle_count_match,7431
+jena,510,reuse,oracle_count_match,7431
+neo4j,510,run,reviewed compact Cypher,7431
+pathrex-old,510,run,version comparison,7431
+pathrex,511,run,version comparison,0
+rpqmatrix,511,run,fixed matrix driver,0
+rpqmatrixGB,511,reuse,oracle_count_match,0
+ring,511,reuse,oracle_count_match,0
+larpq,511,reuse,oracle_count_match,0
+postgres,511,reuse,oracle_count_match,0
+duckdb,511,reuse,oracle_count_match,0
+millenniumdb,511,reuse,oracle_count_match,0
+jena,511,reuse,oracle_count_match,0
+neo4j,511,run,reviewed compact Cypher,0
+pathrex-old,511,run,version comparison,0
+pathrex,512,run,version comparison,18895
+rpqmatrix,512,run,fixed matrix driver,18895
+rpqmatrixGB,512,reuse,oracle_count_match,18895
+ring,512,reuse,oracle_count_match,18895
+larpq,512,reuse,oracle_count_match,18895
+postgres,512,reuse,oracle_count_match,18895
+duckdb,512,reuse,oracle_count_match,18895
+millenniumdb,512,reuse,oracle_count_match,18895
+jena,512,reuse,oracle_count_match,18895
+neo4j,512,run,reviewed compact Cypher,18895
+pathrex-old,512,run,version comparison,18895
+pathrex,513,run,version comparison,619721
+rpqmatrix,513,run,fixed matrix driver,619721
+rpqmatrixGB,513,reuse,oracle_count_match,619721
+ring,513,reuse,oracle_count_match,619721
+larpq,513,reuse,oracle_count_match,619721
+postgres,513,reuse,oracle_count_match,619721
+duckdb,513,reuse,oracle_count_match,619721
+millenniumdb,513,reuse,oracle_count_match,619721
+jena,513,reuse,oracle_count_match,619721
+neo4j,513,run,reviewed compact Cypher,619721
+pathrex-old,513,run,version comparison,619721
+pathrex,514,run,version comparison,10939242
+rpqmatrix,514,run,fixed matrix driver,10939242
+rpqmatrixGB,514,reuse,oracle_count_match,10939242
+ring,514,reuse,recovered,10939242
+larpq,514,reuse,oracle_count_match,10939242
+postgres,514,reuse,oracle_count_match,10939242
+duckdb,514,reuse,oracle_count_match,10939242
+millenniumdb,514,reuse,oracle_count_match,10939242
+jena,514,reuse,oracle_count_match,10939242
+neo4j,514,run,reviewed compact Cypher,10939242
+pathrex-old,514,run,version comparison,10939242
+pathrex,515,run,version comparison,31279152
+rpqmatrix,515,run,fixed matrix driver,31279152
+rpqmatrixGB,515,reuse,oracle_count_match,31279152
+ring,515,reuse,recovered,31279152
+larpq,515,reuse,oracle_count_match,31279152
+postgres,515,reuse,oracle_count_match,31279152
+duckdb,515,reuse,oracle_count_match,31279152
+millenniumdb,515,run,error,31279152
+jena,515,reuse,oracle_count_match,31279152
+neo4j,515,run,reviewed compact Cypher,31279152
+pathrex-old,515,run,version comparison,31279152
+pathrex,516,run,version comparison,99335
+rpqmatrix,516,run,fixed matrix driver,99335
+rpqmatrixGB,516,reuse,oracle_count_match,99335
+ring,516,reuse,oracle_count_match,99335
+larpq,516,reuse,oracle_count_match,99335
+postgres,516,reuse,oracle_count_match,99335
+duckdb,516,reuse,oracle_count_match,99335
+millenniumdb,516,reuse,oracle_count_match,99335
+jena,516,reuse,oracle_count_match,99335
+neo4j,516,run,reviewed compact Cypher,99335
+pathrex-old,516,run,version comparison,99335
+pathrex,517,run,version comparison,299672
+rpqmatrix,517,run,fixed matrix driver,299672
+rpqmatrixGB,517,reuse,oracle_count_match,299672
+ring,517,reuse,oracle_count_match,299672
+larpq,517,reuse,oracle_count_match,299672
+postgres,517,reuse,oracle_count_match,299672
+duckdb,517,reuse,oracle_count_match,299672
+millenniumdb,517,reuse,oracle_count_match,299672
+jena,517,reuse,oracle_count_match,299672
+neo4j,517,run,reviewed compact Cypher,299672
+pathrex-old,517,run,version comparison,299672
+pathrex,518,run,version comparison,28466
+rpqmatrix,518,run,fixed matrix driver,28466
+rpqmatrixGB,518,reuse,oracle_count_match,28466
+ring,518,reuse,oracle_count_match,28466
+larpq,518,reuse,oracle_count_match,28466
+postgres,518,reuse,oracle_count_match,28466
+duckdb,518,reuse,oracle_count_match,28466
+millenniumdb,518,reuse,oracle_count_match,28466
+jena,518,reuse,oracle_count_match,28466
+neo4j,518,run,reviewed compact Cypher,28466
+pathrex-old,518,run,version comparison,28466
+pathrex,519,run,version comparison,168371
+rpqmatrix,519,run,fixed matrix driver,168371
+rpqmatrixGB,519,reuse,oracle_count_match,168371
+ring,519,reuse,oracle_count_match,168371
+larpq,519,reuse,oracle_count_match,168371
+postgres,519,reuse,oracle_count_match,168371
+duckdb,519,reuse,oracle_count_match,168371
+millenniumdb,519,reuse,oracle_count_match,168371
+jena,519,reuse,oracle_count_match,168371
+neo4j,519,run,reviewed compact Cypher,168371
+pathrex-old,519,run,version comparison,168371
+pathrex,520,run,version comparison,47822521
+rpqmatrix,520,run,fixed matrix driver,47822521
+rpqmatrixGB,520,reuse,oracle_count_match,47822521
+ring,520,reuse,recovered,47822521
+larpq,520,reuse,oracle_count_match,47822521
+postgres,520,reuse,oracle_count_match,47822521
+duckdb,520,reuse,oracle_count_match,47822521
+millenniumdb,520,run,error,47822521
+jena,520,reuse,timeout,47822521
+neo4j,520,run,reviewed compact Cypher,47822521
+pathrex-old,520,run,version comparison,47822521
+pathrex,521,run,version comparison,535787
+rpqmatrix,521,run,fixed matrix driver,535787
+rpqmatrixGB,521,reuse,oracle_count_match,535787
+ring,521,reuse,oracle_count_match,535787
+larpq,521,reuse,oracle_count_match,535787
+postgres,521,reuse,oracle_count_match,535787
+duckdb,521,reuse,oracle_count_match,535787
+millenniumdb,521,reuse,oracle_count_match,535787
+jena,521,reuse,oracle_count_match,535787
+neo4j,521,run,reviewed compact Cypher,535787
+pathrex-old,521,run,version comparison,535787
+pathrex,522,run,version comparison,11773978
+rpqmatrix,522,run,fixed matrix driver,11773978
+rpqmatrixGB,522,reuse,oracle_count_match,11773978
+ring,522,reuse,recovered,11773978
+larpq,522,reuse,oracle_count_match,11773978
+postgres,522,reuse,oracle_count_match,11773978
+duckdb,522,reuse,oracle_count_match,11773978
+millenniumdb,522,reuse,oracle_count_match,11773978
+jena,522,reuse,oracle_count_match,11773978
+neo4j,522,run,reviewed compact Cypher,11773978
+pathrex-old,522,run,version comparison,11773978
+pathrex,523,run,version comparison,412629
+rpqmatrix,523,run,fixed matrix driver,412629
+rpqmatrixGB,523,reuse,oracle_count_match,412629
+ring,523,reuse,oracle_count_match,412629
+larpq,523,reuse,oracle_count_match,412629
+postgres,523,reuse,oracle_count_match,412629
+duckdb,523,reuse,oracle_count_match,412629
+millenniumdb,523,reuse,oracle_count_match,412629
+jena,523,reuse,oracle_count_match,412629
+neo4j,523,run,reviewed compact Cypher,412629
+pathrex-old,523,run,version comparison,412629
+pathrex,524,run,version comparison,38542
+rpqmatrix,524,run,fixed matrix driver,38542
+rpqmatrixGB,524,reuse,oracle_count_match,38542
+ring,524,reuse,oracle_count_match,38542
+larpq,524,reuse,oracle_count_match,38542
+postgres,524,reuse,oracle_count_match,38542
+duckdb,524,reuse,oracle_count_match,38542
+millenniumdb,524,reuse,oracle_count_match,38542
+jena,524,reuse,oracle_count_match,38542
+neo4j,524,run,reviewed compact Cypher,38542
+pathrex-old,524,run,version comparison,38542
+pathrex,525,run,version comparison,9
+rpqmatrix,525,run,fixed matrix driver,9
+rpqmatrixGB,525,reuse,oracle_count_match,9
+ring,525,reuse,oracle_count_match,9
+larpq,525,reuse,oracle_count_match,9
+postgres,525,reuse,oracle_count_match,9
+duckdb,525,reuse,oracle_count_match,9
+millenniumdb,525,reuse,oracle_count_match,9
+jena,525,reuse,oracle_count_match,9
+neo4j,525,run,reviewed compact Cypher,9
+pathrex-old,525,run,version comparison,9
+pathrex,526,run,version comparison,12049
+rpqmatrix,526,run,fixed matrix driver,12049
+rpqmatrixGB,526,reuse,oracle_count_match,12049
+ring,526,reuse,oracle_count_match,12049
+larpq,526,reuse,oracle_count_match,12049
+postgres,526,reuse,oracle_count_match,12049
+duckdb,526,reuse,oracle_count_match,12049
+millenniumdb,526,reuse,oracle_count_match,12049
+jena,526,reuse,oracle_count_match,12049
+neo4j,526,run,reviewed compact Cypher,12049
+pathrex-old,526,run,version comparison,12049
+pathrex,527,run,version comparison,46
+rpqmatrix,527,run,fixed matrix driver,46
+rpqmatrixGB,527,reuse,oracle_count_match,46
+ring,527,reuse,oracle_count_match,46
+larpq,527,reuse,oracle_count_match,46
+postgres,527,reuse,oracle_count_match,46
+duckdb,527,reuse,oracle_count_match,46
+millenniumdb,527,reuse,oracle_count_match,46
+jena,527,reuse,oracle_count_match,46
+neo4j,527,run,reviewed compact Cypher,46
+pathrex-old,527,run,version comparison,46
+pathrex,528,run,version comparison,6312
+rpqmatrix,528,run,fixed matrix driver,6312
+rpqmatrixGB,528,reuse,oracle_count_match,6312
+ring,528,reuse,oracle_count_match,6312
+larpq,528,reuse,oracle_count_match,6312
+postgres,528,reuse,oracle_count_match,6312
+duckdb,528,reuse,oracle_count_match,6312
+millenniumdb,528,reuse,oracle_count_match,6312
+jena,528,reuse,oracle_count_match,6312
+neo4j,528,run,reviewed compact Cypher,6312
+pathrex-old,528,run,version comparison,6312
+pathrex,529,run,version comparison,24
+rpqmatrix,529,run,fixed matrix driver,24
+rpqmatrixGB,529,reuse,oracle_count_match,24
+ring,529,reuse,oracle_count_match,24
+larpq,529,reuse,oracle_count_match,24
+postgres,529,reuse,oracle_count_match,24
+duckdb,529,reuse,oracle_count_match,24
+millenniumdb,529,reuse,oracle_count_match,24
+jena,529,reuse,oracle_count_match,24
+neo4j,529,run,reviewed compact Cypher,24
+pathrex-old,529,run,version comparison,24
+pathrex,531,run,version comparison,3331
+rpqmatrix,531,run,fixed matrix driver,3331
+rpqmatrixGB,531,reuse,oracle_count_match,3331
+ring,531,reuse,oracle_count_match,3331
+larpq,531,reuse,oracle_count_match,3331
+postgres,531,reuse,oracle_count_match,3331
+duckdb,531,reuse,oracle_count_match,3331
+millenniumdb,531,reuse,oracle_count_match,3331
+jena,531,reuse,oracle_count_match,3331
+neo4j,531,run,reviewed compact Cypher,3331
+pathrex-old,531,run,version comparison,3331
+pathrex,532,run,version comparison,2043472
+rpqmatrix,532,run,fixed matrix driver,2043472
+rpqmatrixGB,532,reuse,oracle_count_match,2043472
+ring,532,reuse,recovered,2043472
+larpq,532,reuse,oracle_count_match,2043472
+postgres,532,reuse,oracle_count_match,2043472
+duckdb,532,reuse,oracle_count_match,2043472
+millenniumdb,532,reuse,oracle_count_match,2043472
+jena,532,reuse,oracle_count_match,2043472
+neo4j,532,run,reviewed compact Cypher,2043472
+pathrex-old,532,run,version comparison,2043472
+pathrex,533,run,version comparison,440
+rpqmatrix,533,run,fixed matrix driver,440
+rpqmatrixGB,533,reuse,oracle_count_match,440
+ring,533,reuse,oracle_count_match,440
+larpq,533,reuse,oracle_count_match,440
+postgres,533,reuse,oracle_count_match,440
+duckdb,533,reuse,oracle_count_match,440
+millenniumdb,533,reuse,oracle_count_match,440
+jena,533,reuse,oracle_count_match,440
+neo4j,533,run,reviewed compact Cypher,440
+pathrex-old,533,run,version comparison,440
+pathrex,534,run,version comparison,419
+rpqmatrix,534,run,fixed matrix driver,419
+rpqmatrixGB,534,reuse,oracle_count_match,419
+ring,534,reuse,oracle_count_match,419
+larpq,534,reuse,oracle_count_match,419
+postgres,534,reuse,oracle_count_match,419
+duckdb,534,reuse,oracle_count_match,419
+millenniumdb,534,reuse,oracle_count_match,419
+jena,534,reuse,oracle_count_match,419
+neo4j,534,run,reviewed compact Cypher,419
+pathrex-old,534,run,version comparison,419
+pathrex,535,run,version comparison,547067
+rpqmatrix,535,run,fixed matrix driver,547067
+rpqmatrixGB,535,reuse,oracle_count_match,547067
+ring,535,reuse,oracle_count_match,547067
+larpq,535,reuse,oracle_count_match,547067
+postgres,535,reuse,oracle_count_match,547067
+duckdb,535,reuse,oracle_count_match,547067
+millenniumdb,535,reuse,oracle_count_match,547067
+jena,535,reuse,oracle_count_match,547067
+neo4j,535,run,reviewed compact Cypher,547067
+pathrex-old,535,run,version comparison,547067
+pathrex,536,run,version comparison,58191
+rpqmatrix,536,run,fixed matrix driver,58191
+rpqmatrixGB,536,reuse,oracle_count_match,58191
+ring,536,reuse,oracle_count_match,58191
+larpq,536,reuse,oracle_count_match,58191
+postgres,536,reuse,oracle_count_match,58191
+duckdb,536,reuse,oracle_count_match,58191
+millenniumdb,536,reuse,oracle_count_match,58191
+jena,536,reuse,oracle_count_match,58191
+neo4j,536,run,reviewed compact Cypher,58191
+pathrex-old,536,run,version comparison,58191
+pathrex,537,run,version comparison,8765836
+rpqmatrix,537,run,fixed matrix driver,8765836
+rpqmatrixGB,537,reuse,oracle_count_match,8765836
+ring,537,reuse,recovered,8765836
+larpq,537,reuse,oracle_count_match,8765836
+postgres,537,reuse,oracle_count_match,8765836
+duckdb,537,reuse,oracle_count_match,8765836
+millenniumdb,537,reuse,oracle_count_match,8765836
+jena,537,reuse,oracle_count_match,8765836
+neo4j,537,run,reviewed compact Cypher,8765836
+pathrex-old,537,run,version comparison,8765836
+pathrex,538,run,version comparison,679117
+rpqmatrix,538,run,fixed matrix driver,679117
+rpqmatrixGB,538,reuse,oracle_count_match,679117
+ring,538,reuse,oracle_count_match,679117
+larpq,538,reuse,oracle_count_match,679117
+postgres,538,reuse,oracle_count_match,679117
+duckdb,538,reuse,oracle_count_match,679117
+millenniumdb,538,reuse,oracle_count_match,679117
+jena,538,reuse,oracle_count_match,679117
+neo4j,538,run,reviewed compact Cypher,679117
+pathrex-old,538,run,version comparison,679117
+pathrex,539,run,version comparison,18635
+rpqmatrix,539,run,fixed matrix driver,18635
+rpqmatrixGB,539,reuse,oracle_count_match,18635
+ring,539,reuse,oracle_count_match,18635
+larpq,539,reuse,oracle_count_match,18635
+postgres,539,reuse,oracle_count_match,18635
+duckdb,539,reuse,oracle_count_match,18635
+millenniumdb,539,reuse,oracle_count_match,18635
+jena,539,reuse,oracle_count_match,18635
+neo4j,539,run,reviewed compact Cypher,18635
+pathrex-old,539,run,version comparison,18635
+pathrex,540,run,version comparison,90321703
+rpqmatrix,540,run,fixed matrix driver,90321703
+rpqmatrixGB,540,reuse,oracle_count_match,90321703
+ring,540,reuse,recovered,90321703
+larpq,540,reuse,oracle_count_match,90321703
+postgres,540,run,error,90321703
+duckdb,540,reuse,oracle_count_match,90321703
+millenniumdb,540,run,error,90321703
+jena,540,reuse,timeout,90321703
+neo4j,540,run,reviewed compact Cypher,90321703
+pathrex-old,540,run,version comparison,90321703
+pathrex,541,run,version comparison,856148
+rpqmatrix,541,run,fixed matrix driver,856148
+rpqmatrixGB,541,reuse,oracle_count_match,856148
+ring,541,reuse,oracle_count_match,856148
+larpq,541,reuse,oracle_count_match,856148
+postgres,541,reuse,oracle_count_match,856148
+duckdb,541,reuse,oracle_count_match,856148
+millenniumdb,541,reuse,oracle_count_match,856148
+jena,541,reuse,oracle_count_match,856148
+neo4j,541,run,reviewed compact Cypher,856148
+pathrex-old,541,run,version comparison,856148
+pathrex,542,run,version comparison,6630
+rpqmatrix,542,run,fixed matrix driver,6630
+rpqmatrixGB,542,reuse,oracle_count_match,6630
+ring,542,reuse,oracle_count_match,6630
+larpq,542,reuse,oracle_count_match,6630
+postgres,542,reuse,oracle_count_match,6630
+duckdb,542,reuse,oracle_count_match,6630
+millenniumdb,542,reuse,oracle_count_match,6630
+jena,542,reuse,oracle_count_match,6630
+neo4j,542,run,reviewed compact Cypher,6630
+pathrex-old,542,run,version comparison,6630
+pathrex,543,run,version comparison,353
+rpqmatrix,543,run,fixed matrix driver,353
+rpqmatrixGB,543,reuse,oracle_count_match,353
+ring,543,reuse,oracle_count_match,353
+larpq,543,reuse,oracle_count_match,353
+postgres,543,reuse,oracle_count_match,353
+duckdb,543,reuse,oracle_count_match,353
+millenniumdb,543,reuse,oracle_count_match,353
+jena,543,reuse,oracle_count_match,353
+neo4j,543,run,reviewed compact Cypher,353
+pathrex-old,543,run,version comparison,353
+pathrex,544,run,version comparison,1980
+rpqmatrix,544,run,fixed matrix driver,1980
+rpqmatrixGB,544,reuse,oracle_count_match,1980
+ring,544,reuse,oracle_count_match,1980
+larpq,544,reuse,oracle_count_match,1980
+postgres,544,reuse,oracle_count_match,1980
+duckdb,544,reuse,oracle_count_match,1980
+millenniumdb,544,reuse,oracle_count_match,1980
+jena,544,reuse,oracle_count_match,1980
+neo4j,544,run,reviewed compact Cypher,1980
+pathrex-old,544,run,version comparison,1980
+pathrex,545,run,version comparison,55722209
+rpqmatrix,545,run,fixed matrix driver,55722209
+rpqmatrixGB,545,reuse,oracle_count_match,55722209
+ring,545,reuse,recovered,55722209
+larpq,545,reuse,oracle_count_match,55722209
+postgres,545,run,error,55722209
+duckdb,545,reuse,oracle_count_match,55722209
+millenniumdb,545,run,error,55722209
+jena,545,reuse,timeout,55722209
+neo4j,545,run,reviewed compact Cypher,55722209
+pathrex-old,545,run,version comparison,55722209
+pathrex,546,run,version comparison,35915
+rpqmatrix,546,run,fixed matrix driver,35915
+rpqmatrixGB,546,reuse,oracle_count_match,35915
+ring,546,reuse,oracle_count_match,35915
+larpq,546,reuse,oracle_count_match,35915
+postgres,546,reuse,oracle_count_match,35915
+duckdb,546,reuse,oracle_count_match,35915
+millenniumdb,546,reuse,oracle_count_match,35915
+jena,546,reuse,oracle_count_match,35915
+neo4j,546,run,reviewed compact Cypher,35915
+pathrex-old,546,run,version comparison,35915
+pathrex,547,run,version comparison,439163
+rpqmatrix,547,run,fixed matrix driver,439163
+rpqmatrixGB,547,reuse,oracle_count_match,439163
+ring,547,reuse,oracle_count_match,439163
+larpq,547,reuse,oracle_count_match,439163
+postgres,547,reuse,oracle_count_match,439163
+duckdb,547,reuse,oracle_count_match,439163
+millenniumdb,547,reuse,oracle_count_match,439163
+jena,547,reuse,oracle_count_match,439163
+neo4j,547,run,reviewed compact Cypher,439163
+pathrex-old,547,run,version comparison,439163
+pathrex,548,run,version comparison,16711
+rpqmatrix,548,run,fixed matrix driver,16711
+rpqmatrixGB,548,reuse,oracle_count_match,16711
+ring,548,reuse,oracle_count_match,16711
+larpq,548,reuse,oracle_count_match,16711
+postgres,548,reuse,oracle_count_match,16711
+duckdb,548,reuse,oracle_count_match,16711
+millenniumdb,548,reuse,oracle_count_match,16711
+jena,548,reuse,oracle_count_match,16711
+neo4j,548,run,reviewed compact Cypher,16711
+pathrex-old,548,run,version comparison,16711
+pathrex,549,run,version comparison,47444
+rpqmatrix,549,run,fixed matrix driver,47444
+rpqmatrixGB,549,reuse,oracle_count_match,47444
+ring,549,reuse,oracle_count_match,47444
+larpq,549,reuse,oracle_count_match,47444
+postgres,549,reuse,oracle_count_match,47444
+duckdb,549,reuse,oracle_count_match,47444
+millenniumdb,549,reuse,oracle_count_match,47444
+jena,549,reuse,oracle_count_match,47444
+neo4j,549,run,reviewed compact Cypher,47444
+pathrex-old,549,run,version comparison,47444
+pathrex,550,run,version comparison,402620
+rpqmatrix,550,run,fixed matrix driver,402620
+rpqmatrixGB,550,reuse,oracle_count_match,402620
+ring,550,reuse,oracle_count_match,402620
+larpq,550,reuse,oracle_count_match,402620
+postgres,550,reuse,oracle_count_match,402620
+duckdb,550,reuse,oracle_count_match,402620
+millenniumdb,550,reuse,oracle_count_match,402620
+jena,550,reuse,oracle_count_match,402620
+neo4j,550,run,reviewed compact Cypher,402620
+pathrex-old,550,run,version comparison,402620
+pathrex,551,run,version comparison,1978576
+rpqmatrix,551,run,fixed matrix driver,1978576
+rpqmatrixGB,551,reuse,oracle_count_match,1978576
+ring,551,reuse,recovered,1978576
+larpq,551,reuse,oracle_count_match,1978576
+postgres,551,reuse,oracle_count_match,1978576
+duckdb,551,reuse,oracle_count_match,1978576
+millenniumdb,551,reuse,oracle_count_match,1978576
+jena,551,reuse,oracle_count_match,1978576
+neo4j,551,run,reviewed compact Cypher,1978576
+pathrex-old,551,run,version comparison,1978576
+pathrex,552,run,version comparison,2500603
+rpqmatrix,552,run,fixed matrix driver,2500603
+rpqmatrixGB,552,reuse,oracle_count_match,2500603
+ring,552,reuse,recovered,2500603
+larpq,552,reuse,oracle_count_match,2500603
+postgres,552,reuse,oracle_count_match,2500603
+duckdb,552,reuse,oracle_count_match,2500603
+millenniumdb,552,reuse,oracle_count_match,2500603
+jena,552,reuse,oracle_count_match,2500603
+neo4j,552,run,reviewed compact Cypher,2500603
+pathrex-old,552,run,version comparison,2500603
+pathrex,553,run,version comparison,268452
+rpqmatrix,553,run,fixed matrix driver,268452
+rpqmatrixGB,553,reuse,oracle_count_match,268452
+ring,553,reuse,oracle_count_match,268452
+larpq,553,reuse,oracle_count_match,268452
+postgres,553,reuse,oracle_count_match,268452
+duckdb,553,reuse,oracle_count_match,268452
+millenniumdb,553,reuse,oracle_count_match,268452
+jena,553,reuse,oracle_count_match,268452
+neo4j,553,run,reviewed compact Cypher,268452
+pathrex-old,553,run,version comparison,268452
+pathrex,554,run,version comparison,406072
+rpqmatrix,554,run,fixed matrix driver,406072
+rpqmatrixGB,554,reuse,oracle_count_match,406072
+ring,554,reuse,oracle_count_match,406072
+larpq,554,reuse,oracle_count_match,406072
+postgres,554,reuse,oracle_count_match,406072
+duckdb,554,reuse,oracle_count_match,406072
+millenniumdb,554,reuse,oracle_count_match,406072
+jena,554,reuse,oracle_count_match,406072
+neo4j,554,run,reviewed compact Cypher,406072
+pathrex-old,554,run,version comparison,406072
+pathrex,555,run,version comparison,40268
+rpqmatrix,555,run,fixed matrix driver,40268
+rpqmatrixGB,555,reuse,oracle_count_match,40268
+ring,555,reuse,oracle_count_match,40268
+larpq,555,reuse,oracle_count_match,40268
+postgres,555,reuse,oracle_count_match,40268
+duckdb,555,reuse,oracle_count_match,40268
+millenniumdb,555,reuse,oracle_count_match,40268
+jena,555,reuse,oracle_count_match,40268
+neo4j,555,run,reviewed compact Cypher,40268
+pathrex-old,555,run,version comparison,40268
+pathrex,556,run,version comparison,2651800
+rpqmatrix,556,run,fixed matrix driver,2651800
+rpqmatrixGB,556,reuse,oracle_count_match,2651800
+ring,556,reuse,recovered,2651800
+larpq,556,reuse,oracle_count_match,2651800
+postgres,556,reuse,oracle_count_match,2651800
+duckdb,556,reuse,oracle_count_match,2651800
+millenniumdb,556,reuse,oracle_count_match,2651800
+jena,556,reuse,oracle_count_match,2651800
+neo4j,556,run,reviewed compact Cypher,2651800
+pathrex-old,556,run,version comparison,2651800
+pathrex,557,run,version comparison,75238748
+rpqmatrix,557,run,fixed matrix driver,75238748
+rpqmatrixGB,557,reuse,oracle_count_match,75238748
+ring,557,reuse,recovered,75238748
+larpq,557,reuse,oracle_count_match,75238748
+postgres,557,run,error,75238748
+duckdb,557,reuse,oracle_count_match,75238748
+millenniumdb,557,run,error,75238748
+jena,557,reuse,timeout,75238748
+neo4j,557,run,reviewed compact Cypher,75238748
+pathrex-old,557,run,version comparison,75238748
+pathrex,558,run,version comparison,363518
+rpqmatrix,558,run,fixed matrix driver,363518
+rpqmatrixGB,558,reuse,oracle_count_match,363518
+ring,558,reuse,oracle_count_match,363518
+larpq,558,reuse,oracle_count_match,363518
+postgres,558,reuse,oracle_count_match,363518
+duckdb,558,reuse,oracle_count_match,363518
+millenniumdb,558,reuse,oracle_count_match,363518
+jena,558,reuse,oracle_count_match,363518
+neo4j,558,run,reviewed compact Cypher,363518
+pathrex-old,558,run,version comparison,363518
+pathrex,559,run,version comparison,126
+rpqmatrix,559,run,fixed matrix driver,126
+rpqmatrixGB,559,reuse,oracle_count_match,126
+ring,559,reuse,oracle_count_match,126
+larpq,559,reuse,oracle_count_match,126
+postgres,559,reuse,oracle_count_match,126
+duckdb,559,reuse,oracle_count_match,126
+millenniumdb,559,reuse,oracle_count_match,126
+jena,559,reuse,oracle_count_match,126
+neo4j,559,run,reviewed compact Cypher,126
+pathrex-old,559,run,version comparison,126
+pathrex,560,run,version comparison,27850
+rpqmatrix,560,run,fixed matrix driver,27850
+rpqmatrixGB,560,reuse,oracle_count_match,27850
+ring,560,reuse,oracle_count_match,27850
+larpq,560,reuse,oracle_count_match,27850
+postgres,560,reuse,oracle_count_match,27850
+duckdb,560,reuse,oracle_count_match,27850
+millenniumdb,560,reuse,oracle_count_match,27850
+jena,560,reuse,oracle_count_match,27850
+neo4j,560,run,reviewed compact Cypher,27850
+pathrex-old,560,run,version comparison,27850
+pathrex,561,run,version comparison,1242624
+rpqmatrix,561,run,fixed matrix driver,1242624
+rpqmatrixGB,561,reuse,oracle_count_match,1242624
+ring,561,reuse,recovered,1242624
+larpq,561,reuse,oracle_count_match,1242624
+postgres,561,reuse,oracle_count_match,1242624
+duckdb,561,reuse,oracle_count_match,1242624
+millenniumdb,561,reuse,oracle_count_match,1242624
+jena,561,reuse,oracle_count_match,1242624
+neo4j,561,run,reviewed compact Cypher,1242624
+pathrex-old,561,run,version comparison,1242624
+pathrex,562,run,version comparison,550791
+rpqmatrix,562,run,fixed matrix driver,550791
+rpqmatrixGB,562,reuse,oracle_count_match,550791
+ring,562,reuse,oracle_count_match,550791
+larpq,562,reuse,oracle_count_match,550791
+postgres,562,reuse,oracle_count_match,550791
+duckdb,562,reuse,oracle_count_match,550791
+millenniumdb,562,reuse,oracle_count_match,550791
+jena,562,reuse,oracle_count_match,550791
+neo4j,562,run,reviewed compact Cypher,550791
+pathrex-old,562,run,version comparison,550791
+pathrex,563,run,version comparison,70830
+rpqmatrix,563,run,fixed matrix driver,70830
+rpqmatrixGB,563,reuse,oracle_count_match,70830
+ring,563,reuse,oracle_count_match,70830
+larpq,563,reuse,oracle_count_match,70830
+postgres,563,reuse,oracle_count_match,70830
+duckdb,563,reuse,oracle_count_match,70830
+millenniumdb,563,reuse,oracle_count_match,70830
+jena,563,reuse,oracle_count_match,70830
+neo4j,563,run,reviewed compact Cypher,70830
+pathrex-old,563,run,version comparison,70830
+pathrex,564,run,version comparison,7318
+rpqmatrix,564,run,fixed matrix driver,7318
+rpqmatrixGB,564,reuse,oracle_count_match,7318
+ring,564,reuse,oracle_count_match,7318
+larpq,564,reuse,oracle_count_match,7318
+postgres,564,reuse,oracle_count_match,7318
+duckdb,564,reuse,oracle_count_match,7318
+millenniumdb,564,reuse,oracle_count_match,7318
+jena,564,reuse,oracle_count_match,7318
+neo4j,564,run,reviewed compact Cypher,7318
+pathrex-old,564,run,version comparison,7318
+pathrex,565,run,version comparison,2197996
+rpqmatrix,565,run,fixed matrix driver,2197996
+rpqmatrixGB,565,reuse,oracle_count_match,2197996
+ring,565,reuse,recovered,2197996
+larpq,565,reuse,oracle_count_match,2197996
+postgres,565,reuse,oracle_count_match,2197996
+duckdb,565,reuse,oracle_count_match,2197996
+millenniumdb,565,reuse,oracle_count_match,2197996
+jena,565,reuse,oracle_count_match,2197996
+neo4j,565,run,reviewed compact Cypher,2197996
+pathrex-old,565,run,version comparison,2197996
+pathrex,566,run,version comparison,82820
+rpqmatrix,566,run,fixed matrix driver,82820
+rpqmatrixGB,566,reuse,oracle_count_match,82820
+ring,566,reuse,oracle_count_match,82820
+larpq,566,reuse,oracle_count_match,82820
+postgres,566,reuse,oracle_count_match,82820
+duckdb,566,reuse,oracle_count_match,82820
+millenniumdb,566,reuse,oracle_count_match,82820
+jena,566,reuse,oracle_count_match,82820
+neo4j,566,run,reviewed compact Cypher,82820
+pathrex-old,566,run,version comparison,82820
+pathrex,567,run,version comparison,223
+rpqmatrix,567,run,fixed matrix driver,223
+rpqmatrixGB,567,reuse,oracle_count_match,223
+ring,567,reuse,oracle_count_match,223
+larpq,567,reuse,oracle_count_match,223
+postgres,567,reuse,oracle_count_match,223
+duckdb,567,reuse,oracle_count_match,223
+millenniumdb,567,reuse,oracle_count_match,223
+jena,567,reuse,oracle_count_match,223
+neo4j,567,run,reviewed compact Cypher,223
+pathrex-old,567,run,version comparison,223
+pathrex,568,run,version comparison,62734
+rpqmatrix,568,run,fixed matrix driver,62734
+rpqmatrixGB,568,reuse,oracle_count_match,62734
+ring,568,reuse,oracle_count_match,62734
+larpq,568,reuse,oracle_count_match,62734
+postgres,568,reuse,oracle_count_match,62734
+duckdb,568,reuse,oracle_count_match,62734
+millenniumdb,568,reuse,oracle_count_match,62734
+jena,568,reuse,oracle_count_match,62734
+neo4j,568,run,reviewed compact Cypher,62734
+pathrex-old,568,run,version comparison,62734
+pathrex,569,run,version comparison,9182055
+rpqmatrix,569,run,fixed matrix driver,9182055
+rpqmatrixGB,569,reuse,oracle_count_match,9182055
+ring,569,reuse,recovered,9182055
+larpq,569,reuse,oracle_count_match,9182055
+postgres,569,reuse,oracle_count_match,9182055
+duckdb,569,reuse,oracle_count_match,9182055
+millenniumdb,569,reuse,oracle_count_match,9182055
+jena,569,reuse,oracle_count_match,9182055
+neo4j,569,run,reviewed compact Cypher,9182055
+pathrex-old,569,run,version comparison,9182055
+pathrex,570,run,version comparison,10915035
+rpqmatrix,570,run,fixed matrix driver,10915035
+rpqmatrixGB,570,reuse,oracle_count_match,10915035
+ring,570,reuse,recovered,10915035
+larpq,570,reuse,oracle_count_match,10915035
+postgres,570,reuse,oracle_count_match,10915035
+duckdb,570,reuse,oracle_count_match,10915035
+millenniumdb,570,reuse,oracle_count_match,10915035
+jena,570,reuse,oracle_count_match,10915035
+neo4j,570,run,reviewed compact Cypher,10915035
+pathrex-old,570,run,version comparison,10915035
+pathrex,571,run,version comparison,490
+rpqmatrix,571,run,fixed matrix driver,490
+rpqmatrixGB,571,reuse,oracle_count_match,490
+ring,571,reuse,oracle_count_match,490
+larpq,571,reuse,oracle_count_match,490
+postgres,571,reuse,oracle_count_match,490
+duckdb,571,reuse,oracle_count_match,490
+millenniumdb,571,reuse,oracle_count_match,490
+jena,571,reuse,oracle_count_match,490
+neo4j,571,run,reviewed compact Cypher,490
+pathrex-old,571,run,version comparison,490
+pathrex,572,run,version comparison,10331
+rpqmatrix,572,run,fixed matrix driver,10331
+rpqmatrixGB,572,reuse,oracle_count_match,10331
+ring,572,reuse,oracle_count_match,10331
+larpq,572,reuse,oracle_count_match,10331
+postgres,572,reuse,oracle_count_match,10331
+duckdb,572,reuse,oracle_count_match,10331
+millenniumdb,572,reuse,oracle_count_match,10331
+jena,572,reuse,oracle_count_match,10331
+neo4j,572,run,reviewed compact Cypher,10331
+pathrex-old,572,run,version comparison,10331
+pathrex,573,run,version comparison,10609468
+rpqmatrix,573,run,fixed matrix driver,10609468
+rpqmatrixGB,573,reuse,oracle_count_match,10609468
+ring,573,reuse,recovered,10609468
+larpq,573,reuse,oracle_count_match,10609468
+postgres,573,reuse,oracle_count_match,10609468
+duckdb,573,reuse,oracle_count_match,10609468
+millenniumdb,573,reuse,oracle_count_match,10609468
+jena,573,reuse,oracle_count_match,10609468
+neo4j,573,run,reviewed compact Cypher,10609468
+pathrex-old,573,run,version comparison,10609468
+pathrex,574,run,version comparison,75043
+rpqmatrix,574,run,fixed matrix driver,75043
+rpqmatrixGB,574,reuse,oracle_count_match,75043
+ring,574,reuse,oracle_count_match,75043
+larpq,574,reuse,oracle_count_match,75043
+postgres,574,reuse,oracle_count_match,75043
+duckdb,574,reuse,oracle_count_match,75043
+millenniumdb,574,reuse,oracle_count_match,75043
+jena,574,reuse,oracle_count_match,75043
+neo4j,574,run,reviewed compact Cypher,75043
+pathrex-old,574,run,version comparison,75043
+pathrex,575,run,version comparison,58080849
+rpqmatrix,575,run,fixed matrix driver,58080849
+rpqmatrixGB,575,reuse,oracle_count_match,58080849
+ring,575,reuse,recovered,58080849
+larpq,575,reuse,oracle_count_match,58080849
+postgres,575,run,error,58080849
+duckdb,575,reuse,oracle_count_match,58080849
+millenniumdb,575,run,error,58080849
+jena,575,reuse,timeout,58080849
+neo4j,575,run,reviewed compact Cypher,58080849
+pathrex-old,575,run,version comparison,58080849
+pathrex,577,run,version comparison,4349
+rpqmatrix,577,run,fixed matrix driver,4349
+rpqmatrixGB,577,reuse,oracle_count_match,4349
+ring,577,reuse,oracle_count_match,4349
+larpq,577,reuse,oracle_count_match,4349
+postgres,577,reuse,oracle_count_match,4349
+duckdb,577,reuse,oracle_count_match,4349
+millenniumdb,577,reuse,oracle_count_match,4349
+jena,577,reuse,oracle_count_match,4349
+neo4j,577,run,reviewed compact Cypher,4349
+pathrex-old,577,run,version comparison,4349
+pathrex,578,run,version comparison,15293
+rpqmatrix,578,run,fixed matrix driver,15293
+rpqmatrixGB,578,reuse,oracle_count_match,15293
+ring,578,reuse,oracle_count_match,15293
+larpq,578,reuse,oracle_count_match,15293
+postgres,578,reuse,oracle_count_match,15293
+duckdb,578,reuse,oracle_count_match,15293
+millenniumdb,578,reuse,oracle_count_match,15293
+jena,578,reuse,oracle_count_match,15293
+neo4j,578,run,reviewed compact Cypher,15293
+pathrex-old,578,run,version comparison,15293
+pathrex,579,run,version comparison,109733
+rpqmatrix,579,run,fixed matrix driver,109733
+rpqmatrixGB,579,reuse,oracle_count_match,109733
+ring,579,reuse,oracle_count_match,109733
+larpq,579,reuse,oracle_count_match,109733
+postgres,579,reuse,oracle_count_match,109733
+duckdb,579,reuse,oracle_count_match,109733
+millenniumdb,579,reuse,oracle_count_match,109733
+jena,579,reuse,oracle_count_match,109733
+neo4j,579,run,reviewed compact Cypher,109733
+pathrex-old,579,run,version comparison,109733
+pathrex,580,run,version comparison,586513
+rpqmatrix,580,run,fixed matrix driver,586513
+rpqmatrixGB,580,reuse,oracle_count_match,586513
+ring,580,reuse,oracle_count_match,586513
+larpq,580,reuse,oracle_count_match,586513
+postgres,580,reuse,oracle_count_match,586513
+duckdb,580,reuse,oracle_count_match,586513
+millenniumdb,580,reuse,oracle_count_match,586513
+jena,580,reuse,oracle_count_match,586513
+neo4j,580,run,reviewed compact Cypher,586513
+pathrex-old,580,run,version comparison,586513
+pathrex,581,run,version comparison,2334221
+rpqmatrix,581,run,fixed matrix driver,2334221
+rpqmatrixGB,581,reuse,oracle_count_match,2334221
+ring,581,reuse,recovered,2334221
+larpq,581,reuse,oracle_count_match,2334221
+postgres,581,reuse,oracle_count_match,2334221
+duckdb,581,reuse,oracle_count_match,2334221
+millenniumdb,581,reuse,oracle_count_match,2334221
+jena,581,reuse,oracle_count_match,2334221
+neo4j,581,run,reviewed compact Cypher,2334221
+pathrex-old,581,run,version comparison,2334221
+pathrex,582,run,version comparison,4094002
+rpqmatrix,582,run,fixed matrix driver,4094002
+rpqmatrixGB,582,reuse,oracle_count_match,4094002
+ring,582,reuse,recovered,4094002
+larpq,582,reuse,oracle_count_match,4094002
+postgres,582,reuse,oracle_count_match,4094002
+duckdb,582,reuse,oracle_count_match,4094002
+millenniumdb,582,reuse,oracle_count_match,4094002
+jena,582,reuse,oracle_count_match,4094002
+neo4j,582,run,reviewed compact Cypher,4094002
+pathrex-old,582,run,version comparison,4094002
+pathrex,583,run,version comparison,50518
+rpqmatrix,583,run,fixed matrix driver,50518
+rpqmatrixGB,583,reuse,oracle_count_match,50518
+ring,583,reuse,oracle_count_match,50518
+larpq,583,reuse,oracle_count_match,50518
+postgres,583,reuse,oracle_count_match,50518
+duckdb,583,reuse,oracle_count_match,50518
+millenniumdb,583,reuse,oracle_count_match,50518
+jena,583,reuse,oracle_count_match,50518
+neo4j,583,run,reviewed compact Cypher,50518
+pathrex-old,583,run,version comparison,50518
+pathrex,584,run,version comparison,17155132
+rpqmatrix,584,run,fixed matrix driver,17155132
+rpqmatrixGB,584,reuse,oracle_count_match,17155132
+ring,584,reuse,recovered,17155132
+larpq,584,reuse,oracle_count_match,17155132
+postgres,584,reuse,oracle_count_match,17155132
+duckdb,584,reuse,oracle_count_match,17155132
+millenniumdb,584,reuse,oracle_count_match,17155132
+jena,584,reuse,oracle_count_match,17155132
+neo4j,584,run,reviewed compact Cypher,17155132
+pathrex-old,584,run,version comparison,17155132
+pathrex,585,run,version comparison,5920180
+rpqmatrix,585,run,fixed matrix driver,5920180
+rpqmatrixGB,585,reuse,oracle_count_match,5920180
+ring,585,reuse,recovered,5920180
+larpq,585,reuse,oracle_count_match,5920180
+postgres,585,reuse,oracle_count_match,5920180
+duckdb,585,reuse,oracle_count_match,5920180
+millenniumdb,585,reuse,oracle_count_match,5920180
+jena,585,reuse,oracle_count_match,5920180
+neo4j,585,run,reviewed compact Cypher,5920180
+pathrex-old,585,run,version comparison,5920180
+pathrex,586,run,version comparison,630275
+rpqmatrix,586,run,fixed matrix driver,630275
+rpqmatrixGB,586,reuse,oracle_count_match,630275
+ring,586,reuse,oracle_count_match,630275
+larpq,586,reuse,oracle_count_match,630275
+postgres,586,reuse,oracle_count_match,630275
+duckdb,586,reuse,oracle_count_match,630275
+millenniumdb,586,reuse,oracle_count_match,630275
+jena,586,reuse,oracle_count_match,630275
+neo4j,586,run,reviewed compact Cypher,630275
+pathrex-old,586,run,version comparison,630275
+pathrex,587,run,version comparison,26160
+rpqmatrix,587,run,fixed matrix driver,26160
+rpqmatrixGB,587,reuse,oracle_count_match,26160
+ring,587,reuse,oracle_count_match,26160
+larpq,587,reuse,oracle_count_match,26160
+postgres,587,reuse,oracle_count_match,26160
+duckdb,587,reuse,oracle_count_match,26160
+millenniumdb,587,reuse,oracle_count_match,26160
+jena,587,reuse,oracle_count_match,26160
+neo4j,587,run,reviewed compact Cypher,26160
+pathrex-old,587,run,version comparison,26160
+pathrex,588,run,version comparison,795778
+rpqmatrix,588,run,fixed matrix driver,795778
+rpqmatrixGB,588,reuse,oracle_count_match,795778
+ring,588,reuse,oracle_count_match,795778
+larpq,588,reuse,oracle_count_match,795778
+postgres,588,reuse,oracle_count_match,795778
+duckdb,588,reuse,oracle_count_match,795778
+millenniumdb,588,reuse,oracle_count_match,795778
+jena,588,reuse,oracle_count_match,795778
+neo4j,588,run,reviewed compact Cypher,795778
+pathrex-old,588,run,version comparison,795778
+pathrex,589,run,version comparison,2261878
+rpqmatrix,589,run,fixed matrix driver,2261878
+rpqmatrixGB,589,reuse,oracle_count_match,2261878
+ring,589,reuse,recovered,2261878
+larpq,589,reuse,oracle_count_match,2261878
+postgres,589,reuse,oracle_count_match,2261878
+duckdb,589,reuse,oracle_count_match,2261878
+millenniumdb,589,reuse,oracle_count_match,2261878
+jena,589,reuse,oracle_count_match,2261878
+neo4j,589,run,reviewed compact Cypher,2261878
+pathrex-old,589,run,version comparison,2261878
+pathrex,590,run,version comparison,199106
+rpqmatrix,590,run,fixed matrix driver,199106
+rpqmatrixGB,590,reuse,oracle_count_match,199106
+ring,590,reuse,oracle_count_match,199106
+larpq,590,reuse,oracle_count_match,199106
+postgres,590,reuse,oracle_count_match,199106
+duckdb,590,reuse,oracle_count_match,199106
+millenniumdb,590,reuse,oracle_count_match,199106
+jena,590,reuse,oracle_count_match,199106
+neo4j,590,run,reviewed compact Cypher,199106
+pathrex-old,590,run,version comparison,199106
+pathrex,591,run,version comparison,527700
+rpqmatrix,591,run,fixed matrix driver,527700
+rpqmatrixGB,591,reuse,oracle_count_match,527700
+ring,591,reuse,oracle_count_match,527700
+larpq,591,reuse,oracle_count_match,527700
+postgres,591,reuse,oracle_count_match,527700
+duckdb,591,reuse,oracle_count_match,527700
+millenniumdb,591,reuse,oracle_count_match,527700
+jena,591,reuse,oracle_count_match,527700
+neo4j,591,run,reviewed compact Cypher,527700
+pathrex-old,591,run,version comparison,527700
+pathrex,592,run,version comparison,125051
+rpqmatrix,592,run,fixed matrix driver,125051
+rpqmatrixGB,592,reuse,oracle_count_match,125051
+ring,592,reuse,oracle_count_match,125051
+larpq,592,reuse,oracle_count_match,125051
+postgres,592,reuse,oracle_count_match,125051
+duckdb,592,reuse,oracle_count_match,125051
+millenniumdb,592,reuse,oracle_count_match,125051
+jena,592,reuse,oracle_count_match,125051
+neo4j,592,run,reviewed compact Cypher,125051
+pathrex-old,592,run,version comparison,125051
+pathrex,593,run,version comparison,45892
+rpqmatrix,593,run,fixed matrix driver,45892
+rpqmatrixGB,593,reuse,oracle_count_match,45892
+ring,593,reuse,oracle_count_match,45892
+larpq,593,reuse,oracle_count_match,45892
+postgres,593,reuse,oracle_count_match,45892
+duckdb,593,reuse,oracle_count_match,45892
+millenniumdb,593,reuse,oracle_count_match,45892
+jena,593,reuse,oracle_count_match,45892
+neo4j,593,run,reviewed compact Cypher,45892
+pathrex-old,593,run,version comparison,45892
+pathrex,594,run,version comparison,104
+rpqmatrix,594,run,fixed matrix driver,104
+rpqmatrixGB,594,reuse,oracle_count_match,104
+ring,594,reuse,oracle_count_match,104
+larpq,594,reuse,oracle_count_match,104
+postgres,594,reuse,oracle_count_match,104
+duckdb,594,reuse,oracle_count_match,104
+millenniumdb,594,reuse,oracle_count_match,104
+jena,594,reuse,oracle_count_match,104
+neo4j,594,run,reviewed compact Cypher,104
+pathrex-old,594,run,version comparison,104
+pathrex,595,run,version comparison,13303
+rpqmatrix,595,run,fixed matrix driver,13303
+rpqmatrixGB,595,reuse,oracle_count_match,13303
+ring,595,reuse,oracle_count_match,13303
+larpq,595,reuse,oracle_count_match,13303
+postgres,595,reuse,oracle_count_match,13303
+duckdb,595,reuse,oracle_count_match,13303
+millenniumdb,595,reuse,oracle_count_match,13303
+jena,595,reuse,oracle_count_match,13303
+neo4j,595,run,reviewed compact Cypher,13303
+pathrex-old,595,run,version comparison,13303
+pathrex,596,run,version comparison,15015
+rpqmatrix,596,run,fixed matrix driver,15015
+rpqmatrixGB,596,reuse,oracle_count_match,15015
+ring,596,reuse,oracle_count_match,15015
+larpq,596,reuse,oracle_count_match,15015
+postgres,596,reuse,oracle_count_match,15015
+duckdb,596,reuse,oracle_count_match,15015
+millenniumdb,596,reuse,oracle_count_match,15015
+jena,596,reuse,oracle_count_match,15015
+neo4j,596,run,reviewed compact Cypher,15015
+pathrex-old,596,run,version comparison,15015
+pathrex,597,run,version comparison,802694
+rpqmatrix,597,run,fixed matrix driver,802694
+rpqmatrixGB,597,reuse,oracle_count_match,802694
+ring,597,reuse,oracle_count_match,802694
+larpq,597,reuse,oracle_count_match,802694
+postgres,597,reuse,oracle_count_match,802694
+duckdb,597,reuse,oracle_count_match,802694
+millenniumdb,597,reuse,oracle_count_match,802694
+jena,597,reuse,oracle_count_match,802694
+neo4j,597,run,reviewed compact Cypher,802694
+pathrex-old,597,run,version comparison,802694
+pathrex,598,run,version comparison,90422
+rpqmatrix,598,run,fixed matrix driver,90422
+rpqmatrixGB,598,reuse,oracle_count_match,90422
+ring,598,reuse,oracle_count_match,90422
+larpq,598,reuse,oracle_count_match,90422
+postgres,598,reuse,oracle_count_match,90422
+duckdb,598,reuse,oracle_count_match,90422
+millenniumdb,598,reuse,oracle_count_match,90422
+jena,598,reuse,oracle_count_match,90422
+neo4j,598,run,reviewed compact Cypher,90422
+pathrex-old,598,run,version comparison,90422
+pathrex,599,run,version comparison,1605
+rpqmatrix,599,run,fixed matrix driver,1605
+rpqmatrixGB,599,reuse,oracle_count_match,1605
+ring,599,reuse,oracle_count_match,1605
+larpq,599,reuse,oracle_count_match,1605
+postgres,599,reuse,oracle_count_match,1605
+duckdb,599,reuse,oracle_count_match,1605
+millenniumdb,599,reuse,oracle_count_match,1605
+jena,599,reuse,oracle_count_match,1605
+neo4j,599,run,reviewed compact Cypher,1605
+pathrex-old,599,run,version comparison,1605
+pathrex,602,run,version comparison,10725156
+rpqmatrix,602,run,fixed matrix driver,10725156
+rpqmatrixGB,602,reuse,oracle_count_match,10725156
+ring,602,reuse,recovered,10725156
+larpq,602,reuse,oracle_count_match,10725156
+postgres,602,reuse,oracle_count_match,10725156
+duckdb,602,reuse,oracle_count_match,10725156
+millenniumdb,602,reuse,oracle_count_match,10725156
+jena,602,reuse,oracle_count_match,10725156
+neo4j,602,run,reviewed compact Cypher,10725156
+pathrex-old,602,run,version comparison,10725156
+pathrex,603,run,version comparison,95401
+rpqmatrix,603,run,fixed matrix driver,95401
+rpqmatrixGB,603,reuse,oracle_count_match,95401
+ring,603,reuse,oracle_count_match,95401
+larpq,603,reuse,oracle_count_match,95401
+postgres,603,reuse,oracle_count_match,95401
+duckdb,603,reuse,oracle_count_match,95401
+millenniumdb,603,reuse,oracle_count_match,95401
+jena,603,reuse,oracle_count_match,95401
+neo4j,603,run,reviewed compact Cypher,95401
+pathrex-old,603,run,version comparison,95401
+pathrex,604,run,version comparison,17215
+rpqmatrix,604,run,fixed matrix driver,17215
+rpqmatrixGB,604,reuse,oracle_count_match,17215
+ring,604,reuse,oracle_count_match,17215
+larpq,604,reuse,oracle_count_match,17215
+postgres,604,reuse,oracle_count_match,17215
+duckdb,604,reuse,oracle_count_match,17215
+millenniumdb,604,reuse,oracle_count_match,17215
+jena,604,reuse,oracle_count_match,17215
+neo4j,604,run,reviewed compact Cypher,17215
+pathrex-old,604,run,version comparison,17215
+pathrex,605,run,version comparison,5916824
+rpqmatrix,605,run,fixed matrix driver,5916824
+rpqmatrixGB,605,reuse,oracle_count_match,5916824
+ring,605,reuse,recovered,5916824
+larpq,605,reuse,oracle_count_match,5916824
+postgres,605,reuse,oracle_count_match,5916824
+duckdb,605,reuse,oracle_count_match,5916824
+millenniumdb,605,reuse,oracle_count_match,5916824
+jena,605,reuse,oracle_count_match,5916824
+neo4j,605,run,reviewed compact Cypher,5916824
+pathrex-old,605,run,version comparison,5916824
+pathrex,609,run,version comparison,2980689
+rpqmatrix,609,run,fixed matrix driver,2980689
+rpqmatrixGB,609,reuse,oracle_count_match,2980689
+ring,609,reuse,recovered,2980689
+larpq,609,reuse,oracle_count_match,2980689
+postgres,609,reuse,oracle_count_match,2980689
+duckdb,609,reuse,oracle_count_match,2980689
+millenniumdb,609,reuse,oracle_count_match,2980689
+jena,609,reuse,oracle_count_match,2980689
+neo4j,609,run,error,2980689
+pathrex-old,609,run,version comparison,2980689
+pathrex,624,run,version comparison,577627
+rpqmatrix,624,run,fixed matrix driver,577627
+rpqmatrixGB,624,reuse,oracle_count_match,577627
+ring,624,reuse,oracle_count_match,577627
+larpq,624,reuse,oracle_count_match,577627
+postgres,624,reuse,oracle_count_match,577627
+duckdb,624,reuse,oracle_count_match,577627
+millenniumdb,624,reuse,oracle_count_match,577627
+jena,624,reuse,oracle_count_match,577627
+neo4j,624,reuse,oracle_count_match,577627
+pathrex-old,624,run,version comparison,577627
+pathrex,625,run,version comparison,27850
+rpqmatrix,625,run,fixed matrix driver,27850
+rpqmatrixGB,625,reuse,oracle_count_match,27850
+ring,625,reuse,oracle_count_match,27850
+larpq,625,reuse,oracle_count_match,27850
+postgres,625,reuse,oracle_count_match,27850
+duckdb,625,reuse,oracle_count_match,27850
+millenniumdb,625,reuse,oracle_count_match,27850
+jena,625,reuse,oracle_count_match,27850
+neo4j,625,reuse,oracle_count_match,27850
+pathrex-old,625,run,version comparison,27850
+pathrex,626,run,version comparison,9182055
+rpqmatrix,626,run,fixed matrix driver,9182055
+rpqmatrixGB,626,reuse,oracle_count_match,9182055
+ring,626,reuse,recovered,9182055
+larpq,626,reuse,oracle_count_match,9182055
+postgres,626,reuse,oracle_count_match,9182055
+duckdb,626,reuse,oracle_count_match,9182055
+millenniumdb,626,reuse,oracle_count_match,9182055
+jena,626,reuse,oracle_count_match,9182055
+neo4j,626,run,error,9182055
+pathrex-old,626,run,version comparison,9182055
+pathrex,627,run,version comparison,14027
+rpqmatrix,627,run,fixed matrix driver,14027
+rpqmatrixGB,627,reuse,oracle_count_match,14027
+ring,627,reuse,oracle_count_match,14027
+larpq,627,reuse,oracle_count_match,14027
+postgres,627,reuse,oracle_count_match,14027
+duckdb,627,reuse,oracle_count_match,14027
+millenniumdb,627,reuse,oracle_count_match,14027
+jena,627,reuse,oracle_count_match,14027
+neo4j,627,reuse,oracle_count_match,14027
+pathrex-old,627,run,version comparison,14027
+pathrex,651,run,version comparison,211
+rpqmatrix,651,run,fixed matrix driver,211
+rpqmatrixGB,651,reuse,oracle_count_match,211
+ring,651,reuse,oracle_count_match,211
+larpq,651,reuse,oracle_count_match,211
+postgres,651,reuse,oracle_count_match,211
+duckdb,651,reuse,oracle_count_match,211
+millenniumdb,651,reuse,oracle_count_match,211
+jena,651,reuse,oracle_count_match,211
+neo4j,651,run,reviewed compact Cypher,211
+pathrex-old,651,run,version comparison,211
+pathrex,4,run,version comparison,16
+rpqmatrix,4,reuse,first16,16
+rpqmatrixGB,4,reuse,first16,16
+ring,4,reuse,first16,16
+larpq,4,reuse,first16,16
+postgres,4,reuse,first16,16
+duckdb,4,reuse,first16,16
+millenniumdb,4,reuse,first16,16
+jena,4,reuse,first16,16
+neo4j,4,reuse,first16,16
+pathrex-old,4,run,version comparison,16
+pathrex,5,run,version comparison,18
+rpqmatrix,5,reuse,first16,18
+rpqmatrixGB,5,reuse,first16,18
+ring,5,reuse,first16,18
+larpq,5,reuse,first16,18
+postgres,5,reuse,first16,18
+duckdb,5,reuse,first16,18
+millenniumdb,5,reuse,first16,18
+jena,5,reuse,first16,18
+neo4j,5,run,reviewed compact Cypher,18
+pathrex-old,5,run,version comparison,18
+pathrex,6,run,version comparison,17
+rpqmatrix,6,reuse,first16,17
+rpqmatrixGB,6,reuse,first16,17
+ring,6,reuse,first16,17
+larpq,6,reuse,first16,17
+postgres,6,reuse,first16,17
+duckdb,6,reuse,first16,17
+millenniumdb,6,reuse,first16,17
+jena,6,reuse,first16,17
+neo4j,6,run,reviewed compact Cypher,17
+pathrex-old,6,run,version comparison,17
+pathrex,7,run,version comparison,63
+rpqmatrix,7,reuse,first16,63
+rpqmatrixGB,7,reuse,first16,63
+ring,7,reuse,first16,63
+larpq,7,reuse,first16,63
+postgres,7,reuse,first16,63
+duckdb,7,reuse,first16,63
+millenniumdb,7,reuse,first16,63
+jena,7,reuse,first16,63
+neo4j,7,reuse,first16,63
+pathrex-old,7,run,version comparison,63
+pathrex,10,run,version comparison,42
+rpqmatrix,10,reuse,first16,42
+rpqmatrixGB,10,reuse,first16,42
+ring,10,reuse,first16,42
+larpq,10,reuse,first16,42
+postgres,10,reuse,first16,42
+duckdb,10,reuse,first16,42
+millenniumdb,10,reuse,first16,42
+jena,10,reuse,first16,42
+neo4j,10,run,reviewed compact Cypher,42
+pathrex-old,10,run,version comparison,42
+pathrex,21,run,version comparison,7
+rpqmatrix,21,run,fixed matrix driver,7
+rpqmatrixGB,21,reuse,first16,7
+ring,21,reuse,first16,7
+larpq,21,reuse,first16,7
+postgres,21,reuse,first16,7
+duckdb,21,reuse,first16,7
+millenniumdb,21,reuse,first16,7
+jena,21,reuse,first16,7
+neo4j,21,reuse,first16,7
+pathrex-old,21,run,version comparison,7
+pathrex,59,run,version comparison,16
+rpqmatrix,59,reuse,first16,16
+rpqmatrixGB,59,reuse,first16,16
+ring,59,reuse,first16,16
+larpq,59,reuse,first16,16
+postgres,59,reuse,first16,16
+duckdb,59,reuse,first16,16
+millenniumdb,59,reuse,first16,16
+jena,59,reuse,first16,16
+neo4j,59,reuse,first16,16
+pathrex-old,59,run,version comparison,16
+pathrex,60,run,version comparison,20
+rpqmatrix,60,reuse,first16,20
+rpqmatrixGB,60,reuse,first16,20
+ring,60,reuse,first16,20
+larpq,60,reuse,first16,20
+postgres,60,reuse,first16,20
+duckdb,60,reuse,first16,20
+millenniumdb,60,reuse,first16,20
+jena,60,reuse,first16,20
+neo4j,60,run,reviewed compact Cypher,20
+pathrex-old,60,run,version comparison,20
+pathrex,61,run,version comparison,19
+rpqmatrix,61,reuse,first16,19
+rpqmatrixGB,61,reuse,first16,19
+ring,61,reuse,first16,19
+larpq,61,reuse,first16,19
+postgres,61,reuse,first16,19
+duckdb,61,reuse,first16,19
+millenniumdb,61,reuse,first16,19
+jena,61,reuse,first16,19
+neo4j,61,run,reviewed compact Cypher,19
+pathrex-old,61,run,version comparison,19
+pathrex,64,run,version comparison,113
+rpqmatrix,64,reuse,first16,113
+rpqmatrixGB,64,reuse,first16,113
+ring,64,reuse,first16,113
+larpq,64,reuse,first16,113
+postgres,64,reuse,first16,113
+duckdb,64,reuse,first16,113
+millenniumdb,64,reuse,first16,113
+jena,64,reuse,first16,113
+neo4j,64,run,reviewed compact Cypher,113
+pathrex-old,64,run,version comparison,113
+pathrex,84,run,version comparison,22
+rpqmatrix,84,reuse,first16,22
+rpqmatrixGB,84,reuse,first16,22
+ring,84,reuse,first16,22
+larpq,84,reuse,first16,22
+postgres,84,reuse,first16,22
+duckdb,84,reuse,first16,22
+millenniumdb,84,reuse,first16,22
+jena,84,reuse,first16,22
+neo4j,84,run,reviewed compact Cypher,22
+pathrex-old,84,run,version comparison,22
+pathrex,93,run,version comparison,30
+rpqmatrix,93,reuse,first16,30
+rpqmatrixGB,93,reuse,first16,30
+ring,93,reuse,first16,30
+larpq,93,reuse,first16,30
+postgres,93,reuse,first16,30
+duckdb,93,reuse,first16,30
+millenniumdb,93,reuse,first16,30
+jena,93,reuse,first16,30
+neo4j,93,reuse,first16,30
+pathrex-old,93,run,version comparison,30
+pathrex,94,run,version comparison,30
+rpqmatrix,94,run,fixed matrix driver,30
+rpqmatrixGB,94,reuse,first16,30
+ring,94,reuse,first16,30
+larpq,94,reuse,first16,30
+postgres,94,reuse,first16,30
+duckdb,94,reuse,first16,30
+millenniumdb,94,reuse,first16,30
+jena,94,reuse,first16,30
+neo4j,94,reuse,first16,30
+pathrex-old,94,run,version comparison,30
+pathrex,95,run,version comparison,20
+rpqmatrix,95,reuse,first16,20
+rpqmatrixGB,95,reuse,first16,20
+ring,95,reuse,first16,20
+larpq,95,reuse,first16,20
+postgres,95,reuse,first16,20
+duckdb,95,reuse,first16,20
+millenniumdb,95,reuse,first16,20
+jena,95,reuse,first16,20
+neo4j,95,reuse,first16,20
+pathrex-old,95,run,version comparison,20
+pathrex,101,run,version comparison,18
+rpqmatrix,101,reuse,first16,18
+rpqmatrixGB,101,reuse,first16,18
+ring,101,reuse,first16,18
+larpq,101,reuse,first16,18
+postgres,101,reuse,first16,18
+duckdb,101,reuse,first16,18
+millenniumdb,101,reuse,first16,18
+jena,101,reuse,first16,18
+neo4j,101,reuse,first16,18
+pathrex-old,101,run,version comparison,18
+pathrex,108,run,version comparison,71
+rpqmatrix,108,reuse,first16,71
+rpqmatrixGB,108,reuse,first16,71
+ring,108,reuse,first16,71
+larpq,108,reuse,first16,71
+postgres,108,reuse,first16,71
+duckdb,108,reuse,first16,71
+millenniumdb,108,reuse,first16,71
+jena,108,reuse,first16,71
+neo4j,108,run,reviewed compact Cypher,71
+pathrex-old,108,run,version comparison,71

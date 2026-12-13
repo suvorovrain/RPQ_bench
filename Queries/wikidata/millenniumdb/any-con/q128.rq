@@ -1,0 +1,1 @@
+BASE <http://example.org/> SELECT DISTINCT ?s WHERE { ?s (((<P1142>)*/(<P1387>)*)/(<P361>)*) <Q7264> }

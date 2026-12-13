@@ -2,10 +2,11 @@ from ..cypher import run_bolt
 
 
 def measure(s, session, q, query):
+    from neo4j import Query
     first = []
     last = []
     for iteration in range(-s.args.warmups, s.args.runs):
-        result = session.run(query)
+        result = session.run(Query(query, timeout=s.args.timeout_s))
         s.check(q, [record["id"] for record in result])
         summary = result.consume()
         if iteration >= 0:

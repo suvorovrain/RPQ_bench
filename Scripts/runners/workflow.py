@@ -59,6 +59,7 @@ def main(default_engine=None, default_dataset="rpq_250k"):
     parser.add_argument("--name", default="benchmark")
     parser.add_argument("--runs", type=int)
     parser.add_argument("--warmups", type=int)
+    parser.add_argument("--timeout-s", type=int, help="Query execution limit in seconds, per iteration")
     parser.add_argument("--threads", help="CPU budget, or all")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
@@ -77,7 +78,10 @@ def main(default_engine=None, default_dataset="rpq_250k"):
         cpus = sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else list(range(os.cpu_count() or 1))
         args.all_cpus = requested == "all"
         args.threads = len(cpus) if args.all_cpus else int(requested)
-        args.timeout_s = defaults["timeout_s"]
+        if args.timeout_s is None:
+            args.timeout_s = defaults["timeout_s"]
+        if type(args.timeout_s) is not int or not 1 <= args.timeout_s <= 2147483:
+            raise ValueError("timeout_s must be positive and fit in milliseconds in a signed 32-bit integer")
         args.docker_memory = defaults.get("docker_memory")
         if args.runs < 1 or args.warmups < 0 or not 1 <= args.threads <= len(cpus):
             raise ValueError("Invalid run, warmup or thread count")
@@ -99,7 +103,7 @@ def main(default_engine=None, default_dataset="rpq_250k"):
     metadata = {
         "started": started, "dataset": args.dataset, "prepared": str(data), "graph": str(graph),
         "manifest": str(data / "manifest.json"), "source_sha256": manifest.get("source_sha256"),
-        "config": str(args.config.resolve()), "runs": args.runs, "warmups": args.warmups,
+        "timeout_s": args.timeout_s, "config": str(args.config.resolve()), "runs": args.runs, "warmups": args.warmups,
         "threads_requested": args.threads, "cpu_affinity": cpus, "docker_cpu_quota": None if args.all_cpus else args.threads,
         "docker_memory": args.docker_memory, "host": platform.node(), "platform": platform.platform(),
         "commit": git_output("rev-parse", "HEAD"), "submodules": git_output("submodule", "status", "--recursive"),
@@ -109,7 +113,7 @@ def main(default_engine=None, default_dataset="rpq_250k"):
     (folder / "config.json").write_text(json.dumps(config, indent=2) + "\n")
     info = folder / "info.txt"
     info.write_text(f"Started {started}\nDataset {args.dataset}\nHost {metadata['host']}\n"
-                    f"Runs {args.runs}, warmups {args.warmups}, requested threads {args.threads}\n"
+                    f"Query timeout {args.timeout_s}s per execution\nRuns {args.runs}, warmups {args.warmups}, requested threads {args.threads}\n"
                     "Engine-specific timing boundaries are recorded in result.json.\n")
     failures = []
     for selection in selections:
@@ -128,6 +132,9 @@ def main(default_engine=None, default_dataset="rpq_250k"):
             if any(check["status"] != "pass" for check in benchmark.result["checks"]):
                 raise ValueError(f"Answer checks failed: {benchmark.result['checks']}")
             benchmark.result["status"] = "completed"
+        except TimeoutError as error:
+            benchmark.result.update(status="timeout", error=str(error))
+            failures.append(selection.engine)
         except Exception as error:
             benchmark.result.update(status="failed", error=str(error))
             failures.append(selection.engine)

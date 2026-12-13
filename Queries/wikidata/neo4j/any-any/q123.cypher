@@ -1,0 +1,14 @@
+MATCH (n0:Node)
+WITH DISTINCT n0
+MATCH (n0)-[:P31]->(n1:Node)
+WITH DISTINCT n0, n1
+MATCH (n1)-[:P279]->(n2:Node)
+WITH DISTINCT n0, n2
+MATCH (n2)-[:P279]->(n3:Node)
+WITH DISTINCT n0, n3
+MATCH (n3)-[:P279]->(n4:Node)
+WITH DISTINCT n0, n4
+MATCH (n4)-[:P279]->(n5:Node)
+WITH DISTINCT n0, n5
+WHERE n0 = n5
+RETURN DISTINCT n0.id AS id;

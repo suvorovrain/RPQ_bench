@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <inttypes.h>
 #include <time.h>
+#include <unistd.h>
 #include <string.h>
 #include "LAGraph.h"
 #include "LAGraphX.h"
@@ -19,6 +20,8 @@ int main(int argc, char **argv) {
     if (argc != 5 && argc != 6 && !bench) { fprintf(stderr,"usage: larpq-smoke graph.dat queries.tsv vertices labels [extended | --bench runs warmups]\n"); return 2; }
     size_t runs=bench?strtoull(argv[6],NULL,10):1, warmups=bench?strtoull(argv[7],NULL,10):0;
     if(bench && (!runs || strcmp(argv[5],"--bench")!=0)) return 2;
+    const char *limit = getenv("RPQ_QUERY_TIMEOUT_S");
+    unsigned int timeout_seconds = limit ? (unsigned int)strtoul(limit, NULL, 10) : 0;
     GrB_Index vertices=strtoull(argv[3],NULL,10);
     size_t nl=strtoull(argv[4],NULL,10);
     CHECK(LAGraph_Init(msg));
@@ -76,6 +79,10 @@ int main(int argc, char **argv) {
         /* R is already reversed for any-con. Invert graph labels only, not R. */
         for(size_t i=0;i<nl;i++) inverse[i]=(reverse!=0);
         for(size_t repetition=0;repetition<warmups+runs;repetition++) {
+            if (timeout_seconds) {
+                fprintf(stderr, "query %"PRIu64", iteration %zu\n", id, repetition + 1);
+                alarm(timeout_seconds);
+            }
             if(result) CHECK(GrB_Vector_free(&result));
             struct timespec begin,end;
             if(bench) clock_gettime(CLOCK_MONOTONIC,&begin);
@@ -87,6 +94,7 @@ int main(int argc, char **argv) {
                 if(repetition>=warmups) printf("TIMING;%"PRIu64";%zu;%.9f;%"PRIu64"\n",id,repetition-warmups,
                     (end.tv_sec-begin.tv_sec)*1000.0+(end.tv_nsec-begin.tv_nsec)/1e6,(uint64_t)count);
             }
+            if (timeout_seconds) alarm(0);
         }
         GrB_Index n=0;
         CHECK(GrB_Vector_nvals(&n,result));

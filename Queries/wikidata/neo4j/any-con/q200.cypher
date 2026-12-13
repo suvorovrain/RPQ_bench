@@ -1,0 +1,8 @@
+MATCH (n0:Node {id: 2226167})
+WITH DISTINCT n0
+MATCH (n0)<-[:P279*0..]-(n1:Node)
+WITH DISTINCT n1
+MATCH (n1)<-[:P31]-(n2:Node)
+WITH DISTINCT n2
+MATCH (n2)<-[:P31]-(n3:Node)
+RETURN DISTINCT n3.id AS id;

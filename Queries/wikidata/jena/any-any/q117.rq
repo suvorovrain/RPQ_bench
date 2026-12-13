@@ -1,0 +1,1 @@
+BASE <http://example.org/> SELECT DISTINCT ?s WHERE { ?s (((((<P279>/<P279>)/<P279>)/<P279>)/<P279>)/<P279>) ?s }

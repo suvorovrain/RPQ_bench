@@ -28,7 +28,8 @@ def run_bolt(s, measure):
         extra += ["-e", "NEO4J_AUTH=none", "-e", "NEO4J_server_memory_heap_initial__size=256m",
                   "-e", "NEO4J_server_memory_heap_max__size=512m", "-e", "NEO4J_server_memory_pagecache_size=256m",
                   "-e", "NEO4J_server_directories_import=/input/csv"]
-    s.docker(image, extra)
+    command = [f"--query-execution-timeout-sec={s.args.timeout_s}"] if memgraph else []
+    s.docker(image, extra, command)
     driver = GraphDatabase.driver(f"bolt://127.0.0.1:{port}", auth=None, connection_timeout=3)
     for attempt in range(50):
         try:

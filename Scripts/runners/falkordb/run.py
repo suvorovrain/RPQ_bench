@@ -9,8 +9,8 @@ INTERNAL_TIME = re.compile(rb"Query internal execution time: ([0-9.]+) milliseco
 
 def run(s):
     import redis
-    s.docker("falkordb/falkordb:latest", ["-p", "127.0.0.1:16389:6379"])
-    client = redis.Redis(host="127.0.0.1", port=16389, socket_timeout=60)
+    s.docker("falkordb", ["-p", "127.0.0.1:16389:6379"])
+    client = redis.Redis(host="127.0.0.1", port=16389, socket_timeout=s.args.timeout_s + 5)
     for _ in range(40):
         try:
             client.ping()
@@ -18,8 +18,8 @@ def run(s):
         except Exception:
             time.sleep(1)
     s.result["version"] = str(client.execute_command("MODULE", "LIST"))
-    def query(text):
-        return client.execute_command("GRAPH.QUERY", "rpq250k", text, "--compact")
+    def query(text, *options):
+        return client.execute_command("GRAPH.QUERY", "rpq250k", text, "--compact", *options)
     query("CREATE INDEX FOR (n:Node) ON (n.id)")
     with (s.data / "csv/nodes.csv").open() as f:
         rows = list(csv.DictReader(f))
@@ -40,7 +40,7 @@ def run(s):
         (s.query_dir / f'q{q["id"]}.falkordb.cypher').write_text(text + ";\n")
         samples = []
         for iteration in range(-s.args.warmups, s.args.runs):
-            _, rows, stats = query(text)
+            _, rows, stats = query(text, "TIMEOUT", s.args.timeout_s * 1000)
             s.check(q, [row[0][1] for row in rows])
             timings = [match for field in stats if (match := INTERNAL_TIME.fullmatch(field))]
             require(len(timings) == 1, f"Unexpected FalkorDB statistics: {stats!r}")
