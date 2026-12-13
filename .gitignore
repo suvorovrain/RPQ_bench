@@ -11,6 +11,7 @@ __pycache__/
 # Benchmark inputs stay on the machine where they are generated or prepared.
 /Datasets/*/
 /Queries/*/
+!/Queries/wikidata/
 
 /t.txt
 

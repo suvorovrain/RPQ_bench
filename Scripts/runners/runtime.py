@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import secrets
 import shlex
+import signal
 import subprocess
 from datetime import datetime, timezone
 
@@ -38,21 +39,23 @@ class Benchmark:
         self.log = (folder / "run.log").open("w")
         self.result = {
             "engine": self.engine, "started": now(), "runs": args.runs,
-            "warmups": args.warmups, "query_ids": [q["id"] for q in self.queries],
+            "timeout_s": args.timeout_s, "warmups": args.warmups, "query_ids": [q["id"] for q in self.queries],
             "options": self.options, "commands": [], "checks": [], "measurements": {},
         }
 
-    def run(self, args, timeout=None, input=None, cwd=ROOT, *, unlimited=False):
+    def run(self, args, timeout=None, input=None, cwd=ROOT):
         command = list(map(str, args))
         self.result["commands"].append({"argv": command, "cwd": str(cwd)})
         print("$", shlex.join(command), file=self.log, flush=True)
         env = {**os.environ, "OMP_NUM_THREADS": str(self.threads),
+               "RPQ_QUERY_TIMEOUT_S": str(self.args.timeout_s),
                "OMP_DYNAMIC": "FALSE", "OMP_PROC_BIND": "FALSE"}
-        limit = None if unlimited else (self.args.timeout_s if timeout is None else timeout)
         completed = subprocess.run(command, cwd=cwd, env=env, input=input,
-                                   text=True, capture_output=True, timeout=limit)
+                                   text=True, capture_output=True, timeout=timeout)
         self.log.write(completed.stdout + completed.stderr)
         self.log.flush()
+        if completed.returncode == -signal.SIGALRM or (self.engine == "jena" and completed.returncode == 124):
+            raise TimeoutError(f"{self.engine} query exceeded {self.args.timeout_s}s; see run.log")
         if completed.returncode:
             raise RuntimeError(f"{command[0]} exited with {completed.returncode}: {completed.stderr[-600:]}")
         return completed.stdout

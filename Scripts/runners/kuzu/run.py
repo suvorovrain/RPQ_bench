@@ -9,6 +9,7 @@ def run(s):
     for label in s.manifest["labels"].values():
         con.execute(f"CREATE REL TABLE {label}(FROM Node TO Node)")
         con.execute(f"COPY {label} FROM '{s.data}/csv/edges_{label}.csv' (HEADER=true)")
+    con.set_query_timeout(s.args.timeout_s * 1000)
     for q in s.queries:
         query = query_text(q)
         if query is None:

@@ -1,19 +1,33 @@
 from pathlib import Path
 from ..config import ROOT
 from ..runtime import require
-def run(s):
+def build_driver(build, runtime, timeout_s, run_command):
     # Isolated instrumented copy: upstream source remains unchanged. Its old
     # timer truncates to integer microseconds then applies an incorrect scale.
     source=(ROOT/"Databases/ring-rpq/src/query-index-basic.cpp").read_text()
     source=source.replace('#include <iostream>','#include <iostream>\n#include <iomanip>')
+    # Ring's built-in cutoff returns partial answers. Let the per-sample
+    # process alarm expire first, including on handlers that never poll a clock.
+    source = ('#include <unistd.h>\n#include <cstdint>\n#include "query_config.hpp"\n'
+              '#undef TIME_OUT\n#define TIME_OUT UINT32_MAX\n' + source)
+    source = source.replace("start = high_resolution_clock::now();",
+                            f'cerr << "Ring input row " << q << endl; alarm({timeout_s}); '
+                            'start = high_resolution_clock::now();')
+    source = source.replace("stop = high_resolution_clock::now();",
+                            "stop = high_resolution_clock::now(); alarm(0);")
     original='cout << q << ";" << query_output.size() << ";" << (uint64_t) (total_time * 1000000000ULL) << endl;'
     require(source.count(original)==1, "Pinned Ring timer source no longer matches")
     source=source.replace(original,'cout << q << ";" << query_output.size() << ";" << std::setprecision(12) << std::chrono::duration<double, std::milli>(stop-start).count() << endl;')
-    cpp=s.folder/"build/ring-bench.cpp";cpp.write_text(source)
-    sdsl=s.runtime/"tools/sdsl-install";binary=s.folder/"build/ring-bench"
-    s.run(["g++","-O3","-DNDEBUG","-std=c++11","-fpermissive","-msse4.2",cpp,"-o",binary,
+    cpp=build/"ring-bench.cpp";cpp.write_text(source)
+    sdsl=runtime/"tools/sdsl-install";binary=build/"ring-bench"
+    run_command(["g++","-O3","-DNDEBUG","-std=c++11","-fpermissive","-msse4.2",cpp,"-o",binary,
            f"-I{ROOT}/Databases/ring-rpq/src",f"-I{ROOT}/Databases/ring-rpq/nfa/include",f"-I{sdsl}/include",
-           f"-L{sdsl}/lib","-lsdsl","-ldivsufsort","-ldivsufsort64",s.runtime/"build/ring/nfa/libnfa.a"])
+           f"-L{sdsl}/lib","-lsdsl","-ldivsufsort","-ldivsufsort64",runtime/"build/ring/nfa/libnfa.a"])
+    return binary
+
+
+def run(s):
+    binary = build_driver(s.folder / "build", s.runtime, s.args.timeout_s, s.run)
     s.result["build_note"]="Standalone -O3 driver; existing pinned SDSL and nfa static library reused"
     lines=(s.query_dir/"ring.tsv").read_text().splitlines()
     repeated=s.folder/"ring-repeated.tsv"

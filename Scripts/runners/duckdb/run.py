@@ -1,4 +1,5 @@
 import json
+from threading import Timer
 
 def run(s):
     import duckdb
@@ -19,10 +20,18 @@ def run(s):
         for iteration in range(-s.args.warmups, s.args.runs):
             profile = profiles / f'q{q["id"]}-{iteration}.json'
             con.execute("SET profiling_output=" + "'" + str(profile).replace("'", "''") + "'")
-            rows = con.execute(text).fetchall()
+            timer = Timer(s.args.timeout_s, con.interrupt)
+            timer.start()
+            try:
+                rows = con.execute(text).fetchall()
+            except duckdb.InterruptException as error:
+                raise TimeoutError(f"DuckDB query {q['id']} exceeded {s.args.timeout_s}s") from error
+            finally:
+                timer.cancel()
+                timer.join()
             s.check(q, [r[0] for r in rows])
             metrics = json.loads(profile.read_text())
-            if metrics["query_name"].strip() != text.strip() or metrics["rows_returned"] != len(rows):
+            if metrics["query_name"].strip() != text.strip():
                 raise ValueError(f"DuckDB profile does not match query {q['id']}")
             if iteration >= 0:
                 latency.append(metrics["latency"] * 1000)

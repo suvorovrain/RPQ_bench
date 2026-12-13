@@ -1,0 +1,1 @@
+BASE <http://example.org/> SELECT DISTINCT ?s ?t WHERE { ?s ((<P1376>)*/(<P1376>)*) ?t }

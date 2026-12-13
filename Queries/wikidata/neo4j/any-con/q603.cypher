@@ -1,0 +1,2 @@
+MATCH (s:Node)-[:P31]->()-[:P279*1..]->(t:Node {id: 11465})
+RETURN DISTINCT s.id AS id;

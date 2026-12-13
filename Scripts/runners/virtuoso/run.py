@@ -10,6 +10,7 @@ def run(s):
     state.mkdir()
     s.docker("openlink/virtuoso-opensource-7:latest",
              ["-p", "127.0.0.1:18891:8890", "-e", "DBA_PASSWORD=rpq-smoke-local",
+              "-e", f"VIRT_SPARQL_MaxQueryExecutionTime={s.args.timeout_s}",
               "-e", "VIRT_Parameters_DirsAllowed=/input,/database", "-e", "VIRT_Parameters_NumberOfBuffers=10000",
               "-e", "VIRT_Parameters_MaxDirtyBuffers=6000", "-v", f"{state}:/database"])
     def sql(statement, timeout=None):
@@ -36,7 +37,7 @@ def run(s):
         text = q["sparql"].replace("WHERE", "FROM <http://example.org/rpq250k> WHERE", 1)
         (s.query_dir / f'q{q["id"]}.virtuoso.rq').write_text(text+"\n")
         for iteration in range(-s.args.warmups, s.args.runs):
-            s.check(q, target_ids(sparql_http(url, text), ids))
+            s.check(q, target_ids(sparql_http(url, text, socket_timeout=s.args.timeout_s + 5, timeout=s.args.timeout_s * 1000), ids))
             requests.append((q, iteration, text))
     sql("prof_enable(0);")
     output = sql("""

@@ -37,7 +37,7 @@ log4j.appender.query.layout.ConversionPattern=%m%n
     url = "http://127.0.0.1:19999/blazegraph/namespace/kb/sparql"
     for attempt in range(40):
         try:
-            sparql_http(url, "ASK {}")
+            sparql_http(url, "ASK {}", socket_timeout=3)
             break
         except Exception:
             if attempt == 39:
@@ -55,7 +55,8 @@ log4j.appender.query.layout.ConversionPattern=%m%n
         for iteration in range(-s.args.warmups, s.args.runs):
             token = str(uuid.uuid4())
             hint = f'<http://www.bigdata.com/queryHints#Query> <http://www.bigdata.com/queryHints#queryId> "{token}" .'
-            response = sparql_http(url, f"{start}{{ {hint} {body}")
+            response = sparql_http(url, f"{start}{{ {hint} {body}", socket_timeout=s.args.timeout_s + 5,
+                                   maxQueryTimeMillis=s.args.timeout_s * 1000)
             s.check(q, target_ids(response, ids))
             tokens[q["id"]].append(token)
     (s.folder / "query-log-ids.json").write_text(json.dumps(tokens, indent=2) + "\n")

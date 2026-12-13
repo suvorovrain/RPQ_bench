@@ -40,11 +40,11 @@ def run(s):
     state = s.folder / f"millenniumdb-db-{time.time_ns()}"
     s.result["version"] = s.run([exe, "--help"]).splitlines()[0]
     s.run([exe, "import", s.data / "rdf/graph.nt", state,
-           "--buffer-strings", "256MB", "--buffer-tensors", "256MB"], unlimited=True)
+           "--buffer-strings", "256MB", "--buffer-tensors", "256MB"])
     log_path = s.folder / "server.log"
     log = log_path.open("w")
     requests = []
-    args = list(map(str, [exe, "server", state, "--port", "12345", "--browser", "false", "--threads", s.threads,
+    args = list(map(str, [exe, "server", state, "--timeout", s.args.timeout_s, "--port", "12345", "--browser", "false", "--threads", s.threads,
                          "--strings-dynamic", "64MB", "--strings-static", "64MB", "--tensors-dynamic", "64MB",
                          "--tensors-static", "64MB", "--private-buffer", "64MB", "--versioned-buffer", "64MB"]))
     s.result["commands"].append({"argv": args, "cwd": str(s.folder)})
@@ -65,7 +65,7 @@ def run(s):
         for q in s.queries:
             request = urllib.request.Request(url, data=q["sparql"].encode(), headers={"Content-Type":"application/sparql-query", "Accept":"text/csv"})
             for iteration in range(-s.args.warmups, s.args.runs):
-                with urllib.request.urlopen(request, timeout=60) as response:
+                with urllib.request.urlopen(request, timeout=s.args.timeout_s + 5) as response:
                     output = response.read().decode()
                 rows = list(csv.reader(io.StringIO(output)))
                 require(rows and rows[0] in (["t"], ["?t"]), f"Unexpected MillenniumDB CSV header for {q['id']}")

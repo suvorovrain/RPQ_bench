@@ -1,0 +1,20 @@
+MATCH (n0:Node)
+WITH DISTINCT n0
+MATCH (n0)-[:P131]->(n1:Node)
+WITH DISTINCT n0, n1
+MATCH (n1)-[:P131*0..]->(n2:Node)
+RETURN DISTINCT n0.id AS s, n2.id AS t
+UNION
+MATCH (n0:Node)
+WITH DISTINCT n0
+MATCH (n0)-[:P361]->(n1:Node)
+WITH DISTINCT n0, n1
+MATCH (n1)-[:P361*0..]->(n2:Node)
+RETURN DISTINCT n0.id AS s, n2.id AS t
+UNION
+MATCH (n0:Node)
+WITH DISTINCT n0
+MATCH (n0)-[:P279]->(n1:Node)
+WITH DISTINCT n0, n1
+MATCH (n1)-[:P279*0..]->(n2:Node)
+RETURN DISTINCT n0.id AS s, n2.id AS t;
