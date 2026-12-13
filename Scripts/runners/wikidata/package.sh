@@ -28,4 +28,7 @@ for engine in pathrex pathrex-old; do
     printf '%s\n' "$rev" > "$dir/REVISION"
     printf '%s\n' "$la_rev" > "$dir/LAGRAPH_REVISION"
     cp "$destination/code/Scripts/runners/wikidata/Cargo.lock" "$dir/Cargo.lock"
+    if [[ $engine == pathrex-old ]]; then
+        patch --silent "$dir/Cargo.lock" < "$destination/code/Scripts/runners/wikidata/old-lock.patch"
+    fi
 done
