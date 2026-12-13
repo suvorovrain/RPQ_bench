@@ -1,0 +1,10 @@
+--- Cargo.lock
++++ Cargo.lock
+@@ -817,6 +817,7 @@
+  "oxrdf",
+  "oxttl",
+  "pathrex-sys",
++ "rand",
+  "rayon",
+  "rustfst",
+  "serde",

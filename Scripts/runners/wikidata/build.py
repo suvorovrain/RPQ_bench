@@ -41,6 +41,21 @@ def pathrex(dest, name, rev):
             anchor = "    /// Optional checkpoint file path."
             assert text.count(anchor) == 1
             args.write_text(text.replace(anchor, "    #[arg(long)]\n    pub results_jsonl: Option<String>,\n\n" + anchor))
+    runner = source / "pathrex/src/cli/bench/runner.rs"
+    anchor = "    let mut results = Vec::with_capacity(queries.len());"
+    text = runner.read_text()
+    if "Wikidata GraphBLAS thread budget" not in text:
+        assert text.count(anchor) == 1
+        runner.write_text(text.replace(anchor, """    // Set the same execution budget after graph loading on both versions.
+    let msg = std::ptr::null_mut();
+    let (mut outer, mut inner) = (0, 0);
+    unsafe {
+        assert_eq!(crate::lagraph_sys::LAGraph_SetNumThreads(1, 16, msg), 0);
+        assert_eq!(crate::lagraph_sys::LAGraph_GetNumThreads(&mut outer, &mut inner, msg), 0);
+    }
+    assert_eq!((outer, inner), (1, 16));
+    eprintln!("Wikidata GraphBLAS thread budget: {outer} x {inner}");
+""" + anchor))
     command("cargo", "build", "--release", "--features", "bench", "--locked", "-j", "8", cwd=source)
     shutil.copy2(source / "target/release/pathrex", dest / "bin" / name)
 
