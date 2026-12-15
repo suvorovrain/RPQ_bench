@@ -19,7 +19,15 @@ def run(e,items):
                 con.execute(f'SET statement_timeout = {TIMEOUT_S * 1000}')
                 con.execute("SET temp_file_limit = '32GB'")
                 def stats():
-                    return {k:(plans,calls,p,x) for k,plans,calls,p,x in con.execute("SELECT queryid,plans,calls,total_plan_time,total_exec_time FROM pg_stat_statements WHERE dbid=(SELECT oid FROM pg_database WHERE datname=current_database()) AND toplevel AND query NOT LIKE '%pg_stat_statements%'")}
+                    # Monitoring connections also update the database-wide counters.
+                    rows = con.execute("""
+                        SELECT queryid, plans, calls, total_plan_time, total_exec_time
+                        FROM pg_stat_statements
+                        WHERE dbid = (SELECT oid FROM pg_database WHERE datname = current_database())
+                          AND toplevel AND query ILIKE 'WITH RECURSIVE %'
+                    """)
+                    return {key: (plans, calls, plan_ms, exec_ms)
+                            for key, plans, calls, plan_ms, exec_ms in rows}
                 def call(q,i):
                     before=stats()
                     with con.cursor() as cur:
