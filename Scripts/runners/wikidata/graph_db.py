@@ -7,6 +7,7 @@ def wait(call):
             time.sleep(1)
 def run(e,items):
     from neo4j import GraphDatabase,Query
+    from neo4j.exceptions import Neo4jError
     name='wiki-final-neo'
     if not (extra/'db/full/neo4j/store/databases').is_dir():
         raise FileNotFoundError('Imported Neo4j data directory missing')
@@ -16,8 +17,13 @@ def run(e,items):
             wait(driver.verify_connectivity)
             with driver.session() as session:
                 def call(q,i):
-                    rs=session.run(Query(q[e],timeout=TIMEOUT_S))
-                    n=sum(1 for _ in rs);m=rs.consume()
+                    try:
+                        rs=session.run(Query(q[e],timeout=TIMEOUT_S))
+                        n=sum(1 for _ in rs);m=rs.consume()
+                    except Neo4jError as exc:
+                        if exc.code.rsplit('.',1)[-1] in ('TransactionTimedOut','TransactionTimedOutClientConfiguration'):
+                            raise QueryDeadline(str(exc)) from exc
+                        raise
                     a=m.result_available_after;c=m.result_consumed_after
                     return n,dict(ms=a+c,available_ms=a,consumed_ms=c)
                 iterate(e,items,call,'Bolt available+consumed')
