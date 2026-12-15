@@ -24,7 +24,12 @@ def run(e,items):
                     before=stats()
                     with con.cursor() as cur:
                         # Keep result size bounded client-side while consuming all returned rows.
-                        n=sum(1 for _ in cur.stream(q['sql'],size=8192))
+                        try:
+                            n=sum(1 for _ in cur.stream(q['sql'],size=8192))
+                        except psycopg.errors.QueryCanceled as exc:
+                            if "statement timeout" in (exc.diag.message_primary or str(exc)):
+                                raise QueryDeadline(str(exc)) from exc
+                            raise
                     after=stats()
                     changes=[k for k,v in after.items() if v[1]-before.get(k,(0,0,0,0))[1]==1]
                     assert len(changes)==1, changes
@@ -47,6 +52,8 @@ def run(e,items):
             try:
                 cur=con.execute(q['sql']);n=0
                 while rows:=cur.fetchmany(8192): n+=len(rows)
+            except duckdb.InterruptException as exc:
+                raise QueryDeadline(f'DuckDB interrupted at {TIMEOUT_S}s') from exc
             finally: t.cancel();t.join()
             m=json.loads(target.read_text());assert m['query_name']==q['sql']
             return n,dict(ms=m['latency']*1000)

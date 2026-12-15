@@ -1,6 +1,6 @@
 from common import *
 from graph_db import wait
-import csv,io,re,uuid,urllib.request,urllib.parse
+import csv,io,re,uuid,urllib.request,urllib.parse,urllib.error
 def http(url,text):
     data=text.encode()
     req=urllib.request.Request(url,data=data,headers={'Accept':'text/csv','Content-Type':'application/sparql-query'})
@@ -25,12 +25,26 @@ def mdb(e,items):
             wait(lambda:http(url,'ASK {}'))
             def call(q,i):
                 off=f.stat().st_size
-                n=http(url,q['sparql'])
+                http_error = None
+                try:
+                    n=http(url,q['sparql'])
+                except urllib.error.HTTPError as exc:
+                    if exc.code == 408:
+                        raise QueryDeadline('MillenniumDB returned HTTP 408') from exc
+                    http_error = exc
+                except Exception as exc:
+                    # A timeout after sending HTTP 200 can truncate the CSV stream.
+                    http_error = exc
                 for j in range(60):
                     with f.open() as stream:stream.seek(off);s=stream.read()
+                    timeout = re.search(r'Worker \d+ timed out after \d+ ms',s)
+                    if timeout:
+                        raise QueryDeadline(timeout.group()) from http_error
                     m=re.search(r'Worker \d+ results: (\d+)\s+Parser\s*: ([\d.eE+-]+) ms\s+Optimizer\s*: ([\d.eE+-]+) ms\s+Execution\s*: ([\d.eE+-]+) ms',s)
                     if m:break
                     time.sleep(.05)
+                if http_error is not None:
+                    raise http_error
                 assert m and q['sparql'] in s and int(m[1])==n,s[-1000:]
                 a,b,c=map(float,m.groups()[1:]);return n,dict(ms=b+c,parser_ms=a,optimizer_ms=b,execution_ms=c)
             iterate(e,items,call,'MillenniumDB Optimizer+Execution')

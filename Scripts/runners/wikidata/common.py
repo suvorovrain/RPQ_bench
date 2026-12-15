@@ -33,10 +33,20 @@ def measured(e,q,rows,scope):
     assert len(rows)==10 and len(set(n for n,ph in rows))==1
     assert all(math.isfinite(ph['ms']) and ph['ms']>=0 for _,ph in rows)
     save(e,q,'measured',count=rows[0][0],scope=scope,samples=[ph for _,ph in rows[2:]])
+class QueryDeadline(Exception):
+    """The engine or the benchmark timer cancelled this execution."""
+
+
 def iterate(e,items,call,scope):
     for q in items:
         active(e,q)
-        try: measured(e,q,[call(q,i) for i in range(10)],scope)
+        rows = []
+        try:
+            for i in range(10):
+                rows.append(call(q,i))
+            measured(e,q,rows,scope)
+        except QueryDeadline as x:
+            save(e,q,'timeout',iteration=len(rows),limit_seconds=TIMEOUT_S,reason=str(x))
         except Exception as x: save(e,q,'error',reason=repr(x)[:1500])
 def unique(pattern):
     v=list(base.glob(pattern));assert len(v)==1,(pattern,v);return v[0]
