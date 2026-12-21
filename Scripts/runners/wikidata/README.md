@@ -21,11 +21,10 @@ RPQ_QUERY_TIMEOUT_S=600 OMP_NUM_THREADS=16 \
   Databases/pathrex/target/release/pathrex bench \
   -g Datasets/wiki/pathrex --format mm -q "$out/queries.txt" \
   --base-iri=http://example.org/ -a rpqmatrix -p pang-hybrid \
-  --warm-up-runs 2 --runs 8 --checkpoint "$out/checkpoint.json" \
-  --results-jsonl "$out/samples.jsonl" -o "$out/summary.json"
+  --warm-up-runs 2 --runs 8 -o "$out/summary.json"
 ```
 
-Set the thread budget for your machine. The CLI appends completed queries to `samples.jsonl`. Use `samples.total_ns` for preparation plus execution. An alarm can terminate the process. For an interrupted run, keep the same files and query order and repeat the benchmark command with `--resume`. A timed-out query can time out again.
+Set the thread budget for your machine. After the run finishes, read `total_ns` in `summary.runs.json` for preparation plus execution. The CLI measures `ffi_only_ns` in a separate series. If an alarm interrupts the process, rerun the batch to collect all samples.
 
 The stock CLI reports distinct reachable targets. For any-con and any-any queries this can differ from the pair count used in the historical experiment.
 

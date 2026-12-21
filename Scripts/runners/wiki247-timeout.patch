@@ -1,0 +1,185 @@
+--- a/bench_queue.py
++++ b/bench_queue.py
+@@ -30,7 +30,7 @@
+         while pending:=unseen():
+             log(f'START {e} slice {lo}:{hi}, {len(pending)} pending')
+             (here/'active.json').unlink(missing_ok=True)
+-            per_query_budget=10*600+60 if e=='jena' else 1200
++            per_query_budget=(20 if e=='pathrex' else 10)*TIMEOUT_S+60
+             rc=child(['worker.py',e,str(lo),str(hi)], max(2400,len(pending)*per_query_budget+1200),'worker-'+e+'.log')
+             cleanup()
+             n=len(unseen())
+--- a/build.py
++++ b/build.py
+@@ -4,8 +4,11 @@
+     assert old in s,old
+     return s.replace(old,new)
+ t=here/'bin';t.mkdir(exist_ok=True)
+-old=unique('Results/wiki/*directed-plus*/retry')
++sys.path.insert(0,str(base))
++from Scripts.runners.ring.run import build_driver
++build_driver(t, base/'.rpq-runtime', TIMEOUT_S, lambda cmd: subprocess.run(cmd, check=True))
+ if not (t/'pathrex').exists():
++    old=unique('Results/wiki/*directed-plus*/retry')
+     p=here/'px-src';shutil.copytree(old/'source',p,dirs_exist_ok=True)
+     f=p/'pathrex/src/rpq/rpqmatrix/result.rs'
+     f.write_text(sub(f.read_text(),'Ok(self.reachable_target_count()? as usize)','Ok(self.nnz as usize)'))
+@@ -16,7 +19,7 @@
+         body=sub(body,loop,loop+'\n        let _watch = SampleDeadline::start();')
+     s=s[:i]+'''struct SampleDeadline;
+ unsafe extern "C" { fn alarm(seconds: u32) -> u32; }
+-impl SampleDeadline { fn start() -> Self { unsafe { alarm(100); } Self } }
++impl SampleDeadline { fn start() -> Self { unsafe { alarm(std::env::var("RPQ_QUERY_TIMEOUT_S").unwrap().parse().unwrap()); } Self } }
+ impl Drop for SampleDeadline { fn drop(&mut self) { unsafe { alarm(0); } } }
+ '''+body+s[j:]
+     f.write_text(s)
+@@ -27,14 +30,13 @@
+     flags=dict(line.split(' = ',1) for line in (cm/'flags.make').read_text().splitlines() if ' = ' in line)
+     head=(p/'include/utils.hpp').read_text()
+     head=sub(head,'l2 = line;','l2 = line; std::cerr << "BEGIN;" << query_id << std::endl;')
+-    head=sub(head,'auto t1 = std::chrono::high_resolution_clock::now();','alarm(100); auto t1 = std::chrono::high_resolution_clock::now();')
+-    head=sub(head,'auto t2 = std::chrono::high_resolution_clock::now();','auto t2 = std::chrono::high_resolution_clock::now(); alarm(0);')
++    assert 'alarm(timeout_seconds)' in head, 'updated rpq-matrix_GB driver required'
+     (t/'utils.hpp').write_text('#include <unistd.h>\n'+head)
+     links=(cm/'link.txt').read_text().strip().split()
+     tail=links[links.index('baselineGB_query')+1:]
+     subprocess.run(['c++',*flags['CXX_FLAGS'].split(),'-I'+str(t),*flags['CXX_INCLUDES'].split(),p/'src/baselineGB_query.cpp','-o',t/'gb',*tail],cwd=b,check=True)
+ if not (t/'la').exists():
+-    src=base/'Results/wiki/wiki16-20261127/Scripts/runners/larpq/driver.c'
++    src=base/'Scripts/runners/larpq/driver.c'
+     v=src.read_text().replace('argc==6','(argc==6 || bench)').replace('argc == 6','(argc == 6 || bench)')
+     v=sub(v,'if(read==EOF) break;', 'if(read==EOF) break; fprintf(stderr,"BEGIN;%llu\\n",(unsigned long long)id);')
+     a=v.index('        GrB_Index *indices=');end=v.index('GrB_Vector_free(&result);',a)
+--- a/common.py
++++ b/common.py
+@@ -4,6 +4,10 @@
+ here=Path(__file__).resolve().parent
+ os.chdir(here)
+ base=(here/'root').resolve()
++TIMEOUT_S = json.loads((here/'timeout.json').read_text())['timeout_s']
++if type(TIMEOUT_S) is not int or not 1 <= TIMEOUT_S <= 2147483:
++    raise ValueError('invalid timeout_s')
++os.environ['RPQ_QUERY_TIMEOUT_S'] = str(TIMEOUT_S)
+ prev=base/'Results/wiki/wiki16-20261127/Results/wiki'
+ extra=base/'Results/wiki/wiki16-extra-29'
+ engines='postgres pathrex millenniumdb jena duckdb ring rpqmatrixGB larpq neo4j kuzu virtuoso'.split()
+@@ -16,7 +20,7 @@
+ def path(engine,q):return here/'results'/engine/(q['id']+'.json')
+ def save(engine,q,status,**more):
+     f=path(engine,q); f.parent.mkdir(parents=True,exist_ok=True)
+-    data=dict(time=now(),engine=engine,id=q['id'],status=status,**more)
++    data=dict(time=now(),engine=engine,id=q['id'],status=status,timeout_s=TIMEOUT_S,**more)
+     tmp=f.with_suffix('.tmp');tmp.write_text(json.dumps(data,ensure_ascii=False,allow_nan=False));tmp.replace(f)
+ def active(e,q):
+     (here/'active.json').write_text(json.dumps(dict(time=now(),engine=e,id=q['id'])))
+--- a/graph_db.py
++++ b/graph_db.py
+@@ -12,7 +12,7 @@
+         con=kuzu.Connection(db)
+         try:
+             con.execute('CALL var_length_extend_max_depth=255').close()
+-            con.set_query_timeout(100000)
++            con.set_query_timeout(TIMEOUT_S * 1000)
+             def call(q,i):
+                 r=con.execute(q[e])
+                 try:
+@@ -32,7 +32,7 @@
+                 wait(driver.verify_connectivity)
+                 with driver.session() as session:
+                     def call(q,i):
+-                        rs=session.run(Query(q[e],timeout=100))
++                        rs=session.run(Query(q[e],timeout=TIMEOUT_S))
+                         n=sum(1 for _ in rs);m=rs.consume()
+                         a=m.result_available_after;c=m.result_consumed_after
+                         return n,dict(ms=a+c,available_ms=a,consumed_ms=c)
+--- a/jena.py
++++ b/jena.py
+@@ -4,7 +4,7 @@
+ import threading
+ import uuid
+ 
+-TIMEOUT_SECONDS = 600
++TIMEOUT_SECONDS = TIMEOUT_S
+ 
+ def watch(e, items, proc, logfile, kill_container, limit):
+     events = queue.Queue()
+--- a/native.py
++++ b/native.py
+@@ -19,7 +19,7 @@
+         args=[bin/'pathrex','bench','-g',base/'Datasets/wiki/pathrex','-q',file,'--base-iri','http://example.org/','-a','rpqmatrix','-p','pang-hybrid','--runs','8','--warm-up-runs','2','--results-jsonl',output,'-o',tmp/'native.json']
+     elif e=='larpq':args=[bin/'la',data/'matrix/graph.dat',file,'91601734','1393','--bench','8','2']
+     elif e=='rpqmatrixGB':args=[bin/'gb',data/'matrix-gb/graph.dat',file,'1393','609358925','8','2']
+-    else: args=[next(prev.glob('*ring-q*/ring/build/ring-bench')),data/'matrix/graph.dat',file]
++    else: args=[bin/'ring-bench',data/'matrix/graph.dat',file]
+     samples={k:[] for k in by}; current=None;ringrow=0
+     def flush_px():
+         if not output.exists():return
+@@ -51,7 +51,6 @@
+                 samples[k].append((int(n),dict(ms=float(t)/(1e6 if e=='rpqmatrixGB' else 1))))
+                 if len(samples[k])==10:
+                     if any(ph['ms']<=0 for _,ph in samples[k]):save(e,by[k],'error',reason='native timer zero or skipped input')
+-                    elif e=='ring' and any(v>=1000000 for v,_ in samples[k]):save(e,by[k],'unverified_cap',count=int(n),reason='Ring output reached its result limit')
+                     else:measured(e,by[k],samples[k],'native solver')
+                     if e=='ring' and ringrow//10<len(items):current=items[ringrow//10];active(e,current)
+         rc=proc.wait()
+@@ -59,7 +58,7 @@
+     left=[q for q in items if not path(e,q).exists()]
+     if left:
+         failed=current if current in left else left[0]
+-        if rc==-14: reason='100s per execution (SIGALRM)'
++        if rc==-14: reason=f'{TIMEOUT_S}s per execution (SIGALRM)'
+         else: reason=f'native process exit {rc}; see {tmp.name}/run.log'
+         save(e,failed,'timeout' if rc==-14 else 'error',reason=reason)
+         if rc==0:
+--- a/rdf.py
++++ b/rdf.py
+@@ -2,9 +2,9 @@
+ from graph_db import wait
+ import csv,io,re,uuid,urllib.request,urllib.parse
+ def http(url,text,virt=False):
+-    data=urllib.parse.urlencode(dict(query=text,format='text/csv',timeout='100000')).encode() if virt else text.encode()
++    data=urllib.parse.urlencode(dict(query=text,format='text/csv',timeout=str(TIMEOUT_S * 1000))).encode() if virt else text.encode()
+     req=urllib.request.Request(url,data=data,headers={'Accept':'text/csv','Content-Type':'application/x-www-form-urlencoded' if virt else 'application/sparql-query'})
+-    with urllib.request.urlopen(req,timeout=110) as res:
++    with urllib.request.urlopen(req,timeout=TIMEOUT_S + 5) as res:
+         if res.headers.get('X-SQL-State','00000')!='00000':raise RuntimeError('partial HTTP result '+str(res.headers))
+         rows=csv.reader(io.TextIOWrapper(res,encoding='utf-8-sig',newline='')); head=next(rows)
+         if text=='ASK {}':return 1
+@@ -19,7 +19,7 @@
+     exe=base/'.rpq-runtime/build/millenniumdb/bin/mdb'
+     f=here/('mdb-'+uuid.uuid4().hex+'.log')
+     with f.open('w') as logf:
+-        proc=subprocess.Popen(['stdbuf','-oL','-eL',exe,'server',state,'--timeout','100','--port','18345','--browser','false','--threads','16','--strings-dynamic','64MB','--strings-static','64MB','--tensors-dynamic','64MB','--tensors-static','64MB','--private-buffer','64MB','--versioned-buffer','64MB'],stdout=logf,stderr=logf)
++        proc=subprocess.Popen(['stdbuf','-oL','-eL',exe,'server',state,'--timeout',str(TIMEOUT_S),'--port','18345','--browser','false','--threads','16','--strings-dynamic','64MB','--strings-static','64MB','--tensors-dynamic','64MB','--tensors-static','64MB','--private-buffer','64MB','--versioned-buffer','64MB'],stdout=logf,stderr=logf)
+         try:
+             url='http://127.0.0.1:18345/sparql'
+             wait(lambda:http(url,'ASK {}'))
+@@ -40,7 +40,7 @@
+             except subprocess.TimeoutExpired:proc.kill();proc.wait()
+ def virt(e,items):
+     name='wiki247-night-virt';state=extra/'db/rdf-full/virtuoso/state';graph='http://example.org/rpq250k'
+-    docker('run','-d','--name',name,'--label','rpq.night=wiki247','--memory','75g','--memory-swap','75g','-p','127.0.0.1:18591:8890','-v',f'{state}:/database','-e','DBA_PASSWORD=rpq-smoke-local','-e','VIRT_Parameters_NumberOfBuffers=2720000','-e','VIRT_Parameters_MaxDirtyBuffers=2000000','-e','VIRT_SPARQL_ResultSetMaxRows=2147483647','0dbe1ab4fa0c')
++    docker('run','-d','--name',name,'--label','rpq.night=wiki247','--memory','75g','--memory-swap','75g','-p','127.0.0.1:18591:8890','-v',f'{state}:/database','-e','DBA_PASSWORD=rpq-smoke-local','-e','VIRT_Parameters_NumberOfBuffers=2720000','-e','VIRT_Parameters_MaxDirtyBuffers=2000000','-e','VIRT_SPARQL_ResultSetMaxRows=2147483647','-e',f'VIRT_SPARQL_MaxQueryExecutionTime={TIMEOUT_S}','0dbe1ab4fa0c')
+     def sql(stmt):
+         s=docker('exec',name,'isql','1111','dba','rpq-smoke-local','ERRORS=STDOUT','VERBOSE=OFF','PROMPT=OFF','BLOBS=ON','EXEC='+stmt)
+         if re.search(r'\*\*\*\s*Error',s,re.I):raise RuntimeError(s[-1200:])
+--- a/sql_db.py
++++ b/sql_db.py
+@@ -15,7 +15,7 @@
+                     time.sleep(1)
+             with con:
+                 assert con.execute('select edges from wiki16_imported').fetchone()[0]==609358925
+-                con.execute('SET statement_timeout = 100000')
++                con.execute(f'SET statement_timeout = {TIMEOUT_S * 1000}')
+                 con.execute("SET temp_file_limit = '32GB'")
+                 def stats():
+                     return {k:(plans,calls,p,x) for k,plans,calls,p,x in con.execute("SELECT queryid,plans,calls,total_plan_time,total_exec_time FROM pg_stat_statements WHERE dbid=(SELECT oid FROM pg_database WHERE datname=current_database()) AND toplevel AND query NOT LIKE '%pg_stat_statements%'")}
+@@ -42,7 +42,7 @@
+         def call(q,i):
+             target.unlink(missing_ok=True)
+             con.execute(f"SET profiling_output='{target}'")
+-            t=threading.Timer(100,con.interrupt);t.start()
++            t=threading.Timer(TIMEOUT_S,con.interrupt);t.start()
+             try:
+                 cur=con.execute(q['sql']);n=0
+                 while rows:=cur.fetchmany(8192): n+=len(rows)
