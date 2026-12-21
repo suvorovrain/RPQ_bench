@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Stage a new run from the downloaded Wikidata protocol and query catalog.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/../.." && pwd)
+source_dir="$root/Results/wiki/20261130-wiki247-night"
+destination=${1:?Usage: prepare_wiki247 NEW_RUN_DIRECTORY}
+mkdir -- "$destination"
+cp -- "$source_dir"/{bench_queue.py,build.py,catalog.json,common.py,graph_db.py,jena.py,native.py,NightJena.java,oracle.cpp,oracle.py,rdf.py,sql_db.py,status.py,worker.py} "$destination/"
+ln -s -- "$root" "$destination/root"
+patch --silent --batch -d "$destination" -p1 < "$root/Scripts/runners/wiki247-timeout.patch"
+python3 - "$root/Scripts/runners/config.json" "$destination/timeout.json" <<'PYTHON'
+import json
+import sys
+from pathlib import Path
+seconds = json.loads(Path(sys.argv[1]).read_text())["defaults"]["timeout_s"]
+Path(sys.argv[2]).write_text(json.dumps({"timeout_s": seconds}) + "\n")
+PYTHON

@@ -214,7 +214,7 @@ def run_batch(args):
         prefix=phase/('batch-'+engine);query=prefix.with_suffix('.query');result=prefix.with_suffix('.json')
         if engine=='pang-hybrid':
             query.write_text(''.join(q['id']+','+q['pattern']+'\n' for q in queries))
-            native=[str(args.pathrex),'bench','-g',str(args.graph),'-q',str(query),'--base-iri','http://example.org/','-a','rpqmatrix','-p','pang-hybrid','--runs',str(args.runs),'--warm-up-runs',str(args.warmups),'-o',str(result),'--results-jsonl',str(prefix.with_suffix('.partial.jsonl'))]
+            native=[str(args.pathrex),'bench','-g',str(args.graph),'-q',str(query),'--base-iri','http://example.org/','-a','rpqmatrix','-p','pang-hybrid','--runs',str(args.runs),'--warm-up-runs',str(args.warmups),'-o',str(result)]
         elif engine=='gb':
             query.write_text(''.join(q['id']+' '+q['pattern']+'#\n' for q in queries))
             native=[str(args.gb),str(args.gb_dataset),str(query),'9','150144666',str(args.runs),str(args.warmups)]

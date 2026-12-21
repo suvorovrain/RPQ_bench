@@ -1,6 +1,6 @@
 # RPQ Bench
 
-Benchmark regular path queries on [15 engines](Databases/README.md). Use RPQBench for a local run or [Wikidata](Datasets/README.md#wikidata) for the reviewed workload.
+Benchmark regular path queries on [15 engines](Databases/README.md).
 
 ## Get the code and queries
 

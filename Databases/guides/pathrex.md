@@ -8,6 +8,6 @@ Scripts/runners/run_rpq250k --engines pathrex --name pathrex-smoke
 
 **Inputs.** Reads `pathrex/vertices.txt`, `edges.txt` and one matrix per label. `pathrex.txt` contains `id,pattern` lines. The stock CLI counts distinct targets.
 
-**Timing.** Use `total_ns` from the fixed-run CLI. At the pinned revision, `prepare_ns` and `ffi_only_ns` come from the same iteration. The adapter exposes the latter as an auxiliary series. Older binaries may measure it separately.
+**Timing.** Use `total_ns` from the fixed-run CLI for preparation plus execution. The adapter exposes `ffi_only_ns` as an auxiliary series. The current CLI measures it in separate runs, so the two arrays cannot be subtracted element by element to estimate preparation time.
 
 [Adapter](../../Scripts/runners/pathrex/run.py) · [Run options](../../Scripts/runners/README.md) · [All engines](../README.md)
