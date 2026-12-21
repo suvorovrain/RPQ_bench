@@ -9,9 +9,30 @@ __pycache__/
 /Scripts/benchmarks/benchmark_results/
 
 # Benchmark inputs stay on the machine where they are generated or prepared.
-/Datasets/*/
-/Queries/*/
-!/Queries/wikidata/
+/Datasets/*
+!/Datasets/README.md
+/Queries/*
+!/Queries/README.md
+/wikidata-queries.txt
+/rpqbench-templates.txt
+/wikidata-cypher-queries*.txt
+/patterns.txt
+/wikidata.tar.gz
+
+# Local reports and academic material.
+/7sem_report/
+/suvorov_pres/
+/suvorov_text/
+/docs/
+/Databases/reachability.md
+/Databases/guides/benchmark*.md
+/Databases/guides/contract.md
+/Databases/guides/contract-*.json
+/Databases/guides/conversion-audit.json
+/Databases/guides/review-*.json
+/Databases/guides/review-*.md
+/Databases/guides/smoke-results.json
+/Databases/guides/smoke-results.md
 
 /t.txt
 

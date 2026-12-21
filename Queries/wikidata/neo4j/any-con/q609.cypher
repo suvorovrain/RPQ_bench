@@ -1,6 +1,0 @@
-MATCH (n0:Node {id: 728})
-WITH DISTINCT n0
-MATCH (n0)<-[:P31*0..]-(n1:Node)
-WITH DISTINCT n1
-MATCH (n1)<-[:P31]-(n2:Node)
-RETURN DISTINCT n2.id AS id;

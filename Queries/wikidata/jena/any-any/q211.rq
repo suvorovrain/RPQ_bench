@@ -1,1 +1,0 @@
-BASE <http://example.org/> SELECT DISTINCT ?s ?t WHERE { ?s ((<P460>|<P2888>)|<P2959>) ?t }

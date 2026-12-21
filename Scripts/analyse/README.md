@@ -1,22 +1,20 @@
-# Анализ прогона
+# Summarize a run
+
+Use the [Python environment](../../README.md#get-the-code-and-queries). Pass one [run directory](../runners/README.md#timeouts-and-output) containing `metadata.json`.
 
 ```bash
-python -m pip install -r Scripts/analyse/requirements.txt
-python -m Scripts.analyse.report Results/rpq_250k/<run>
+python -m Scripts.analyse.report Results/rpq_250k/*-first-run
 ```
 
-Пишет таблицу статистик `summary.csv`, таблицу сырых измерений
-`samples.csv`, машинную сводку `summary.json` и диаграммы `timings-*.png` по запросам
-в подпапку `analysis`. `--tables-only` отключает графики.
-На диаграммах движки расположены по X, время в миллисекундах — по Y
-на логарифмической шкале. Столбцы показывают медианы, точки — отдельные замеры.
-В таблицах есть и дополнительные фазы, например парсинг и оптимизация
-MillenniumDB. Поле `chart` отмечает основную серию каждого движка.
-Нулевые показания отображаются счётчиком рядом с медианой и сохраняются в CSV.
-Границы таймеров описаны в [раннерах](../runners/README.md#что-измеряет-каждый-раннер).
-Неуспешные движки включаются в список ошибок, а независимая серия
-подготовленного Pathrex сохраняется с отдельной меткой в таблицах.
+Use `--tables-only` to skip plots or `--output DIR` to change the default `analysis/` destination.
 
-Старые анализаторы и результаты Wikidata физически сохранены в
-`archive/benchmarks/benchmark_results`. Новый анализатор читает новый
-формат прогона.
+| File | Contents |
+| --- | --- |
+| `summary.csv` | Per engine, query and timer scope, including mean, median, standard deviation, min and max in ms |
+| `samples.csv` | Individual measurements |
+| `summary.json` | Summary and failures |
+| `timings-*.png` | Per-query plots by engine, with a logarithmic time axis |
+
+Filter `chart=True` for the main series. Other rows contain auxiliary timings. Check `verification`, `count_metric` and [timer boundaries](../../Databases/README.md) before comparing. Millisecond-resolution clocks can report zero. Keep these samples in the tables. A missing result is never a zero.
+
+The [historical Wikidata queue](../runners/wikidata/README.md) uses a separate per-ID result format.
