@@ -1,1 +1,0 @@
-BASE <http://example.org/> SELECT DISTINCT ?s WHERE { ?s (<P180>/(<P279>)*) <Q154> }

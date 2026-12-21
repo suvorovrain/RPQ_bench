@@ -1,3 +1,0 @@
-\selectlanguage *{russian}
-\xpginauxfiletrue 
-\selectlanguage *{russian}

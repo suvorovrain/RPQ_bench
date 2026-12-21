@@ -1,11 +1,15 @@
-# Скрипты RPQBench
+# Benchmark workflow
 
-- [converters](converters/README.md) — источник графа, общие форматы входов и отдельные пакеты запросов для движков.
-- [runners](runners/README.md) — запуск одного или нескольких движков и конфигурация эксперимента.
-- [analyse](analyse/README.md) — таблицы и гистограммы по сохранённым выборкам.
+Run commands from the repository root in the [Python environment](../README.md#get-the-code-and-queries).
 
-Исторические файлы находятся локально в `Scripts/archive/`, `Scripts/converters/archive/`,
-`Scripts/runners/archive/` и `Scripts/analyse/archive/benchmarks/`.
-В последнем каталоге сохранён весь бывший `Scripts/benchmarks`, включая
-`benchmark_results/wikidata*`. Старые прогоны находятся в `Results/archive/`.
-Архивы исключены из Git. Старые скрипты могут ссылаться на прежние пути.
+| Step | Guide |
+| --- | --- |
+| 1. Get the graph and original patterns | [Sources](../Datasets/README.md) |
+| 2. Prepare inputs and expected answers | [Converters](converters/README.md) |
+| 3. Install selected engines | [Builds and runtimes](../Databases/README.md) |
+| 4. Run a generated suite | [Runner](runners/README.md) |
+| 5. Compare samples | [Reports](analyse/README.md) |
+
+The [reviewed Wikidata workload](runners/wikidata/README.md) has its own layout and runner.
+
+Local archives are excluded from Git. Look for earlier scripts in the `archive/` directories under `Scripts/`, `converters/` and `runners/`. Old Wikidata benchmarks are under `Scripts/analyse/archive/benchmarks/benchmark_results/wikidata*`. Earlier runs are under `Results/archive/`.
